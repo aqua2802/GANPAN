@@ -239,24 +239,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mini-date{height:32px;border:0;border-radius:10px;background:var(--sunken);font:inherit;font-size:13px;font-weight:600;padding:0 8px;color:var(--ink)}
 input[type=range]{accent-color:var(--ink);width:110px}
 
-.pw-head{background:var(--ink);color:#fff;padding:18px 22px 24px;border-radius:0 0 32px 32px;position:relative}
-.pw-close{position:absolute;right:16px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
-.pw-prev{display:flex;gap:8px;margin:18px -22px 0;padding:0 22px;overflow-x:auto;scrollbar-width:none}
-.pw-prev .mini{width:92px;height:122px;border-radius:14px;overflow:hidden;flex:none;background:#000}
-.pw-prev svg{width:100%;height:100%;display:block}
-.perk{display:flex;gap:10px;align-items:center;font-size:14px;margin:9px 0;color:#c9c9c9}
-.perk svg{color:var(--accent);width:18px;height:18px;stroke-width:2.4}
-.perk b{color:#fff;font-weight:600}
-.plan{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border-radius:18px;margin-bottom:10px;background:var(--surface);position:relative;box-shadow:inset 0 0 0 1px var(--line-2);transition:box-shadow .2s}
-.plan.sel{box-shadow:inset 0 0 0 2px var(--ink)}
-.plan .radio{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-2);flex:none;transition:.2s}
-.plan.sel .radio{box-shadow:inset 0 0 0 7px var(--ink)}
-.plan .nm{font-weight:700}
-.plan .sub{font-size:12.5px;color:var(--ink-3)}
-.plan .p{margin-left:auto;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.plan .p small{display:block;font-weight:500;color:var(--ink-3);font-size:12px}
-.plan .badge{position:absolute;top:-10px;left:50px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
-
 .sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.32);z-index:70;opacity:0;pointer-events:none;transition:.25s}
 .sheet-bg.show{opacity:1;pointer-events:auto}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 20px 32px;z-index:71;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -408,7 +390,7 @@ input[type=range]{accent-color:var(--ink);width:110px}
       <div class="title">Settings</div>
       <div class="section" style="margin-top:16px"><h2>Learning</h2></div>
       <div class="group">
-        <div class="r"><div>Daily new signs<small id="goalRange">Free plan: 5–10</small></div><div class="stepper"><button data-goal="-1" aria-label="Fewer">−</button><b id="setGoal">10</b><button data-goal="1" aria-label="More">+</button></div></div>
+        <div class="r"><div>Daily new signs<small id="goalRange">5–30 a day</small></div><div class="stepper"><button data-goal="-1" aria-label="Fewer">−</button><b id="setGoal">10</b><button data-goal="1" aria-label="More">+</button></div></div>
         <div class="r"><div>Trip date<small id="tripSmall">Not set</small></div><input type="date" class="mini-date" id="setTrip"></div>
         <div class="r"><div>Target memory<small>Higher means more reviews</small></div><div style="display:flex;align-items:center;gap:8px"><input type="range" min="80" max="95" value="90" id="retention"><b id="retVal" style="width:38px;font-variant-numeric:tabular-nums">90%</b></div></div>
         <div class="r"><div>Auto-play pronunciation<small>Off: sound only when you tap play</small></div><button class="tg" data-set="autoAudio" aria-label="Auto-play"></button></div>
@@ -422,8 +404,6 @@ input[type=range]{accent-color:var(--ink);width:110px}
       <div class="section"><h2>Account</h2></div>
       <div class="group">
         <div class="r"><div>Guest account<small>Link to keep progress across devices</small></div><button class="chipbtn" id="linkAcc">Link</button></div>
-        <div class="r"><div>Premium<small id="premState">Free plan</small></div><button class="chipbtn" data-go="paywall">Upgrade</button></div>
-        <div class="r"><div>Restore purchases</div><button class="chipbtn" id="restore">Restore</button></div>
         <div class="r"><div>Meaning language</div><span style="color:var(--ink-3)">English</span></div>
         <div class="r"><div style="color:var(--dont)">Delete account and data</div><button class="chipbtn" id="delAcc">Delete</button></div>
       </div>
@@ -431,26 +411,6 @@ input[type=range]{accent-color:var(--ink);width:110px}
       <p class="body" style="font-size:12px;text-align:center;color:var(--ink-3);margin-top:12px">Voice: Typecast · 부끄</p>
     </div>
     <nav class="tabbar" data-tab="settings"></nav>
-  </section>
-
-  <!-- PAYWALL -->
-  <section class="screen" id="s-paywall">
-    <div class="pw-head">
-      <button class="pw-close" id="pwClose" aria-label="Close"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <span class="pill" style="background:var(--accent);color:#fff">Premium</span>
-      <div class="title" style="color:#fff;margin-top:12px" id="pwTitle">Unlock every street in Korea</div>
-      <div class="perk"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>All 7 decks</b>, 300 signs incl. subway &amp; bus</span></div>
-      <div class="perk"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Up to 30</b> new signs a day (free: 10)</span></div>
-      <div class="perk"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Offline packs</b> for every deck</span></div>
-      <div class="pw-prev" id="pwPrev"></div>
-    </div>
-    <div class="scroll" style="padding-top:22px">
-      <button class="plan" data-plan="trip"><span class="radio"></span><span><span class="nm">Trip Pass</span><br><span class="sub">30 days, never auto-renews</span></span><span class="p">$6.99<small>one time</small></span></button>
-      <button class="plan sel" data-plan="year"><span class="badge">Best value</span><span class="radio"></span><span><span class="nm">Yearly</span><br><span class="sub">$2.50 a month</span></span><span class="p">$29.99<small>per year</small></span></button>
-      <button class="plan" data-plan="month"><span class="radio"></span><span class="nm">Monthly</span><span class="p">$4.99<small>per month</small></span></button>
-      <button class="btn accent" id="buyBtn" style="margin-top:8px">Continue</button>
-      <div style="display:flex;justify-content:center;gap:4px;margin-top:6px"><button class="textbtn" id="restore2">Restore</button><span class="textbtn">Terms</span><span class="textbtn">Privacy</span></div>
-    </div>
   </section>
 
   <div class="sheet-bg" id="sheetBg"></div>
@@ -472,7 +432,6 @@ const I={
   check:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
   x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   bookmark:'<svg class="i" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>',
-  lock:'<svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
   bulb:'<svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>',
   flag:'<svg class="i" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
 };
@@ -483,15 +442,15 @@ const I={
    total = planned MVP card count; the prototype carries a sample.
    ========================================================= */
 const DECKS=[
-  {id:'eat',      name:'Eat & Drink',     ko:'먹기',           tier:'free',    total:80},
-  {id:'health',   name:'Health & Help',   ko:'건강·응급',      tier:'free',    total:30},
-  {id:'signs',    name:'Signs & Notices', ko:'표지·경고',      tier:'free',    total:40},
-  {id:'transit',  name:'Subway & Bus',    ko:'교통·길찾기',    tier:'premium', total:50},
-  {id:'shop',     name:'Shopping',        ko:'쇼핑',           tier:'premium', total:40},
-  {id:'stay',     name:'Stay & Services', ko:'숙소·생활 서비스',tier:'premium', total:30},
-  {id:'fun',      name:'Nights Out',      ko:'놀거리',         tier:'premium', total:30},
+  {id:'eat',      name:'Eat & Drink',     ko:'먹기',total:80},
+  {id:'health',   name:'Health & Help',   ko:'건강·응급',total:30},
+  {id:'signs',    name:'Signs & Notices', ko:'표지·경고',total:40},
+  {id:'transit',  name:'Subway & Bus',    ko:'교통·길찾기',total:50},
+  {id:'shop',     name:'Shopping',        ko:'쇼핑',total:40},
+  {id:'stay',     name:'Stay & Services', ko:'숙소·생활 서비스',total:30},
+  {id:'fun',      name:'Nights Out',      ko:'놀거리',total:30},
 ];
-const FREE_TOTAL=150,ALL_TOTAL=300;
+const ALL_TOTAL=300;
 
 const CARDS=[
   // ---------- Eat & Drink
@@ -503,7 +462,7 @@ const CARDS=[
   {id:'c06',deck:'eat',ko:'삼겹살',rom:'samgyeopsal',en:'grilled pork belly',tags:['food','Sino-Korean'],d:2,exk:'삼겹살 2인분 주세요.',exe:'Pork belly for two, please.',tip:"Most BBQ places need a 2-serving (2인분) minimum. Look for '1인분 가능' if you're alone."},
   {id:'c07',deck:'eat',ko:'호프',rom:'hopeu',en:'pub, beer bar',tags:['place','loanword'],d:2,exk:'퇴근하고 호프 한잔 해요.',exe:"Let's grab a beer after work.",tip:"From German 'Hof'. Expect draft beer and anju (bar snacks) ordered with drinks."},
 
-  // ---------- Health & Help (free: safety words never sit behind a paywall)
+  // ---------- Health & Help
   {id:'c08',deck:'health',ko:'약국',rom:'yakguk',en:'pharmacy',tags:['place','Sino-Korean'],d:1,exk:'근처에 약국 있어요?',exe:'Is there a pharmacy nearby?',tip:"Look for 약 or a green cross. At night, look for '휴일지킴이 약국' (on-duty pharmacy)."},
   {id:'c09',deck:'health',ko:'병원',rom:'byeongwon',en:'hospital',tags:['place','Sino-Korean'],d:1,exk:'병원에 가야 돼요.',exe:'I need to go to the hospital.',tip:'Small neighborhood clinics are 의원 (e.g. 내과의원). Big ones are 병원.'},
   {id:'c10',deck:'health',ko:'응급실',rom:'eunggeupsil',en:'emergency room',tags:['place','Sino-Korean'],d:1,exk:'응급실이 어디예요?',exe:'Where is the emergency room?',tip:'Dial 119 for an ambulance. ERs are open 24 hours.'},
@@ -568,17 +527,17 @@ const deckById=Object.fromEntries(DECKS.map(d=>[d.id,d]));
    STATE (per-viewer convenience; prototype only)
    cs[id] = {ivl, due, reps, lapses, first:'know'|'hard'|'dont', firstDay}
    ========================================================= */
-const DEFAULT={v:3,onboarded:false,trip:null,dailyNew:10,streak:0,lastStreakDay:null,premium:false,
-  selected:['eat','health','signs'],diff:[1,2,3],cs:{},bookmarks:[],missDays:{},newDone:{day:0,n:0},
+const DEFAULT={v:4,onboarded:false,trip:null,dailyNew:10,streak:0,lastStreakDay:null,
+  selected:['eat','health','signs','transit','shop','stay','fun'],diff:[1,2,3],cs:{},bookmarks:[],missDays:{},newDone:{day:0,n:0},
   settings:{autoAudio:false,haptics:true,reminder:false,retention:90,analytics:false}};
 let S;
-function load(){try{const s=JSON.parse(localStorage.getItem('signswipe')||'{}');S=Object.assign(structuredClone(DEFAULT),s.v===3?s:{})}catch(e){S=structuredClone(DEFAULT)}}
+function load(){try{const s=JSON.parse(localStorage.getItem('signswipe')||'{}');S=Object.assign(structuredClone(DEFAULT),s.v===4?s:{})}catch(e){S=structuredClone(DEFAULT)}}
 function save(){try{localStorage.setItem('signswipe',JSON.stringify(S))}catch(e){}}
 load();
 const DAY=864e5;
 function today(){const d=new Date(Date.now()-4*3600e3);d.setHours(0,0,0,0);return d.getTime()} // 4 AM study-day boundary (FR-SR-05)
-const unlocked=id=>deckById[id].tier==='free'||S.premium;
-const goalMax=()=>S.premium?30:10; // FR-PG-05
+const unlocked=()=>true; // everything is free
+const goalMax=()=>30; // FR-PG-05
 const isLearned=st=>st&&(st.first==='know'||st.first==='hard'); // 13.2
 const isMastered=st=>isLearned(st)&&st.ivl>=21; // FR-SR-06
 function newLeftToday(){const n=S.newDone.day===today()?S.newDone.n:0;return Math.max(0,S.dailyNew-n)}
@@ -603,7 +562,7 @@ let prevScreen='home';
 function go(name){
   const cur=$('.screen.active');if(cur)prevScreen=cur.id.slice(2);
   $$('.screen').forEach(x=>x.classList.remove('active'));$('#s-'+name).classList.add('active');
-  ({home:renderHome,saved:renderSaved,settings:renderSettings,paywall:renderPaywall})[name]?.();
+  ({home:renderHome,saved:renderSaved,settings:renderSettings})[name]?.();
 }
 const TABS=[['home','Learn','<rect x="4" y="5" width="11" height="15" rx="2.5"/><path d="M15 7.5l3.6 1a2 2 0 011.4 2.4l-2.4 9"/>'],['saved','Saved','<path d="M6 4h12v17l-6-4-6 4z"/>'],['settings','Settings','<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>']];
 $$('.tabbar').forEach(t=>t.innerHTML=TABS.map(([k,l,p])=>`<button data-go="${k}" class="${t.dataset.tab===k?'on':''}"><svg class="i" viewBox="0 0 24 24">${p}</svg>${l}</button>`).join(''));
@@ -638,13 +597,13 @@ $('#tripDate').min=new Date(Date.now()+DAY).toISOString().slice(0,10);
 /* FR-PG-03: pace = remaining new cards in the decks you can use / days left, 5..30, free capped at 10 */
 function suggestGoal(dateStr){
   const days=Math.round((new Date(dateStr+'T00:00')-today())/DAY);if(!(days>0))return null;
-  const total=S.premium?ALL_TOTAL:FREE_TOTAL,started=Object.keys(S.cs).filter(id=>unlocked(byId[id].deck)).length;
-  let g=Math.min(30,Math.max(5,Math.ceil((total-started)/days)));const capped=!S.premium&&g>10;if(capped)g=10;
+  const total=ALL_TOTAL,started=Object.keys(S.cs).filter(id=>unlocked(byId[id].deck)).length;
+  let g=Math.min(30,Math.max(5,Math.ceil((total-started)/days)));const capped=false;
   return {g,days,total,capped};
 }
 $('#tripDate').oninput=e=>{const s=suggestGoal(e.target.value);if(!s)return;
   $('#goalNum').textContent=s.g;
-  $('#goalWhy').textContent=s.capped?`${s.days} days to go. Free plan tops out at 10 a day, which covers ${s.g*s.days} of ${s.total}. Premium goes up to 30.`:`${s.days} days to go. You'll finish all ${s.total} signs in your decks before you land.`};
+  $('#goalWhy').textContent=`${s.days} days to go. You'll finish all ${s.total} signs before you land.`};
 $('#obFinish').onclick=()=>{const v=$('#tripDate').value;if(v&&suggestGoal(v)){S.trip=v;S.dailyNew=+$('#goalNum').textContent}finishOnboarding()};
 $('#obNoDate').onclick=finishOnboarding;
 function finishOnboarding(){S.onboarded=true;save();go('home')}
@@ -674,28 +633,27 @@ function renderHome(){
   $('#todayStack').innerHTML=[...p.due,...p.nw].slice(0,2).reverse().map((c,i)=>`<div class="mini" style="right:${i?20:58}px;top:${i?26:14}px;transform:rotate(${i?6:-8}deg)">${c.svg}</div>`).join('');
   if(S.trip){const d=Math.round((new Date(S.trip+'T00:00')-today())/DAY);$('#tripRow').style.display='flex';$('#tripText').innerHTML=d>0?`<b>${d} days</b> until Korea · ${S.dailyNew} new a day`:'You are in Korea. Keep spotting signs!'}else $('#tripRow').style.display='none';
   $$('#diffRow button').forEach(b=>b.classList.toggle('on',S.diff.includes(+b.dataset.d)));
-  $('#deckGrid').innerHTML=DECKS.map(d=>{const s=deckStats(d.id),lock=!unlocked(d.id),pct=v=>v/s.n*100;
+  $('#deckGrid').innerHTML=DECKS.map(d=>{const s=deckStats(d.id),lock=false,pct=v=>v/s.n*100;
     return `<button class="deck ${S.selected.includes(d.id)&&!lock?'sel':''}" data-deck="${d.id}">
-      <div class="thumb">${cropSvg(s.cs[0],170/96)}</div><span class="check">${I.check}</span>${lock?`<span class="badge">${I.lock}Premium</span>`:''}
+      <div class="thumb">${cropSvg(s.cs[0],170/96)}</div><span class="check">${I.check}</span>
       <div class="body"><div class="name">${d.name}</div><div class="meta">${d.ko} · ${d.total} signs</div>
       <div class="bar"><i class="m" style="width:${pct(s.m)}%"></i><i class="l" style="width:${pct(s.l)}%"></i><i class="g" style="width:${pct(s.g)}%"></i></div></div></button>`}).join('');
   renderSearch();
 }
 $('#deckGrid').onclick=e=>{const b=e.target.closest('[data-deck]');if(!b)return;const id=b.dataset.deck;
-  if(!unlocked(id)){paywallFrom=id;go('paywall');return}
   S.selected=S.selected.includes(id)?S.selected.filter(x=>x!==id):[...S.selected,id];
   if(!S.selected.length){S.selected=[id];toast('Keep at least one deck')}save();renderHome()};
 $('#diffRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;
   S.diff=S.diff.includes(d)?S.diff.filter(x=>x!==d):[...S.diff,d];if(!S.diff.length)S.diff=[d];save();renderHome()};
 $('#searchBox').oninput=renderSearch;
-function itemHTML(c){const lock=!unlocked(c.deck);
-  return `<div class="item" ${lock?`data-locked="${c.deck}" role="button"`:''}><div class="th">${lock?'':cropSvg(c,1)}</div><div style="flex:1;min-width:0"><div class="t">${lock?'•••':c.ko}</div><div class="s">${lock?deckById[c.deck].name+' · Premium':c.rom+' · '+c.en}</div></div>${lock?`<span style="color:var(--ink-3)">${I.lock}</span>`:`<button class="speak sm" data-play="${c.id}" aria-label="Play">${I.speaker}</button>`}</div>`}
+function itemHTML(c){
+  return `<div class="item"><div class="th">${cropSvg(c,1)}</div><div style="flex:1;min-width:0"><div class="t">${c.ko}</div><div class="s">${c.rom+' · '+c.en}</div></div><button class="speak sm" data-play="${c.id}" aria-label="Play">${I.speaker}</button></div>`}
 const norm=s=>s.toLowerCase().replace(/[\s\-]/g,''); // FR-DK-04
 function renderSearch(){const q=norm($('#searchBox').value);
   const list=q?CARDS.filter(c=>norm(c.ko+c.rom+c.en).includes(q)):[];
   $('#searchList').innerHTML=q?(list.length?list.map(itemHTML).join(''):'<div class="empty">No signs match.</div>'):''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){play(b.dataset.play,'word',b);return}
-  const l=e.target.closest('[data-locked]');if(l){paywallFrom=l.dataset.locked;go('paywall')}}); // FR-DK-04 / C-16
+  });
 $('#startBtn').onclick=()=>{const p=plan();
   if(p.due.length+p.nw.length)startSession([...p.due,...p.nw],false);
   else startSession(shuffle(CARDS.filter(c=>unlocked(c.deck)&&S.selected.includes(c.deck))).slice(0,10),true,true)};
@@ -851,7 +809,7 @@ $('#sumDone').onclick=()=>go('home');
 $('#sumMore').onclick=()=>{const p=plan();startSession([...p.due,...p.nw],false)};
 
 /* =========================================================
-   SAVED / SETTINGS / PAYWALL / REPORT
+   SAVED / SETTINGS / REPORT
    ========================================================= */
 let savedTab='bm';
 $('#savedSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;savedTab=b.dataset.k;$$('#savedSeg button').forEach(x=>x.classList.toggle('on',x===b));renderSaved()};
@@ -863,31 +821,18 @@ $('#practiceSaved').onclick=()=>startSession(savedIds().filter(id=>unlocked(byId
 
 function renderSettings(){
   S.dailyNew=Math.min(S.dailyNew,goalMax());
-  $('#setGoal').textContent=S.dailyNew;$('#goalRange').textContent=S.premium?'Premium: 5–30':'Free plan: 5–10 (Premium up to 30)';
+  $('#setGoal').textContent=S.dailyNew;
   $('#setTrip').value=S.trip||'';$('#setTrip').min=new Date(Date.now()+DAY).toISOString().slice(0,10);$('#tripSmall').textContent=S.trip?'Changing it suggests a new daily goal':'Not set';
   $('#retention').value=S.settings.retention;$('#retVal').textContent=S.settings.retention+'%';
   $$('[data-set]').forEach(t=>t.classList.toggle('on',!!S.settings[t.dataset.set]));
-  $('#premState').textContent=S.premium?'Premium (prototype)':'Free plan';
 }
 $$('[data-set]').forEach(t=>t.onclick=()=>{const k=t.dataset.set;S.settings[k]=!S.settings[k];save();renderSettings();if(k==='reminder'&&S.settings[k])toast('Would ask for notification permission')});
-$$('[data-goal]').forEach(b=>b.onclick=()=>{const v=S.dailyNew+ +b.dataset.goal;if(v>goalMax()){toast('Premium goes up to 30 a day');return}S.dailyNew=Math.max(5,v);save();renderSettings()});
+$$('[data-goal]').forEach(b=>b.onclick=()=>{const v=S.dailyNew+ +b.dataset.goal;if(v>goalMax())return;S.dailyNew=Math.max(5,v);save();renderSettings()});
 $('#setTrip').onchange=e=>{const s=suggestGoal(e.target.value);if(!s){toast('Pick a future date');return}S.trip=e.target.value;S.dailyNew=s.g;save();renderSettings();toast(`New goal: ${s.g} a day`)};
 $('#retention').oninput=e=>{S.settings.retention=+e.target.value;$('#retVal').textContent=e.target.value+'%';save()};
 $('#linkAcc').onclick=()=>toast('Sign in with Apple, Google or email');
-$('#restore').onclick=$('#restore2').onclick=()=>toast('No purchases found (prototype)');
 $('#delAcc').onclick=()=>toast('Would confirm, then delete all data');
 $('#resetProto').onclick=()=>{try{localStorage.removeItem('signswipe')}catch(e){}load();obShow(0);go('onboarding')};
-
-let paywallFrom=null,planSel='year';
-function renderPaywall(){
-  const d=paywallFrom&&deckById[paywallFrom];
-  $('#pwTitle').textContent=d?`Unlock ${d.name}`:'Unlock every street in Korea';
-  const prev=(d?CARDS.filter(c=>c.deck===d.id):CARDS.filter(c=>deckById[c.deck].tier==='premium')).slice(0,3);
-  $('#pwPrev').innerHTML=prev.map(c=>`<div class="mini">${c.svg}</div>`).join('')+(d?`<div class="mini" style="display:grid;place-items:center;background:#2a2a2a;color:#fff;font-weight:700;text-align:center;font-size:13px">+${d.total-prev.length}<br>more</div>`:'');
-}
-$$('.plan').forEach(p=>p.onclick=()=>{planSel=p.dataset.plan;$$('.plan').forEach(x=>x.classList.toggle('sel',x===p));$('#buyBtn').textContent=planSel==='trip'?'Get Trip Pass':'Continue'});
-$('#pwClose').onclick=()=>{paywallFrom=null;go(prevScreen==='paywall'?'home':prevScreen)};
-$('#buyBtn').onclick=()=>{S.premium=true;if(paywallFrom&&!S.selected.includes(paywallFrom))S.selected.push(paywallFrom);paywallFrom=null;save();toast('Purchase simulated. Premium unlocked');go('home')};
 
 const REASONS=['Wrong translation','Inappropriate image','Personal info visible','Copyright issue','Something else'];
 $('#reasonList').innerHTML=REASONS.map((r,i)=>`<button class="opt" data-r="${i}">${r}</button>`).join('');
@@ -897,7 +842,7 @@ function closeSheet(){$('#sheet').classList.remove('show');$('#sheetBg').classLi
 $('#sheetBg').onclick=closeSheet;
 $('#sendReport').onclick=()=>{closeSheet();toast('Thanks. An editor will review it.')};
 
-$('#jump').innerHTML=[['onboarding','Onboarding'],['home','Home'],['study','Swipe'],['saved','Saved'],['settings','Settings'],['paywall','Paywall'],['gallery','Sign gallery']].map(([k,l])=>`<button data-j="${k}">${l}</button>`).join('');
+$('#jump').innerHTML=[['onboarding','Onboarding'],['home','Home'],['study','Swipe'],['saved','Saved'],['settings','Settings'],['gallery','Sign gallery']].map(([k,l])=>`<button data-j="${k}">${l}</button>`).join('');
 $('#jump').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const k=b.dataset.j;
   if(k==='gallery'){location.hash='gallery';location.reload()}else if(k==='onboarding'){obShow(0);go(k)}else if(k==='study')$('#startBtn').click();else go(k)};
 
@@ -905,7 +850,7 @@ $('#jump').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const k
 function showGallery(){
   document.body.style.cssText='display:block;overflow:auto;background:#151515';
   document.body.innerHTML=`<div style="padding:28px;color:#fff"><h1 style="margin:0 0 4px;font-weight:700;letter-spacing:-.02em">Sign illustrations</h1><p style="margin:0 0 8px;color:#8d8a85">${CARDS.length} scenes · orange box = the word being learned · <a href="#" onclick="location.hash='';location.reload()" style="color:#ff8a70">back to app</a></p>
-  ${DECKS.map(d=>`<h2 style="font-size:15px;color:#bbb;margin:24px 0 10px;font-weight:600">${d.name} <span style="color:#666">${d.ko} · ${d.tier}</span></h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px">${CARDS.filter(c=>c.deck===d.id).map(c=>`<figure style="margin:0"><div class="front" style="aspect-ratio:3/4;border-radius:16px;overflow:hidden">${c.svg.replace('class="sign"','class="sign" style="width:100%;height:100%;display:block"')}</div><figcaption style="font-size:13px;margin-top:8px"><b>${c.ko}</b> <span style="color:#8d8a85">${c.en}</span></figcaption></figure>`).join('')}</div>`).join('')}</div>`;
+  ${DECKS.map(d=>`<h2 style="font-size:15px;color:#bbb;margin:24px 0 10px;font-weight:600">${d.name} <span style="color:#666">${d.ko}</span></h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px">${CARDS.filter(c=>c.deck===d.id).map(c=>`<figure style="margin:0"><div class="front" style="aspect-ratio:3/4;border-radius:16px;overflow:hidden">${c.svg.replace('class="sign"','class="sign" style="width:100%;height:100%;display:block"')}</div><figcaption style="font-size:13px;margin-top:8px"><b>${c.ko}</b> <span style="color:#8d8a85">${c.en}</span></figcaption></figure>`).join('')}</div>`).join('')}</div>`;
 }
 
 if(location.hash==='#gallery')showGallery();else if(S.onboarded)go('home');else{obShow(0);go('onboarding')}
