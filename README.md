@@ -12,5 +12,8 @@
 ## 문서
 
 - [docs/PRD_SRS.md](docs/PRD_SRS.md): 제품 요구사항(PRD)과 소프트웨어 요구사항 명세(SRS) 통합본
+- [docs/APP-DEVELOPMENT-PROMPTS.md](docs/APP-DEVELOPMENT-PROMPTS.md): 강의 순서에 따른 00~12단계 실행 프롬프트
+- [docs/PROGRESS.md](docs/PROGRESS.md): 단계별 진행 상태와 작업 기록
+- [AGENTS.md](AGENTS.md): 에이전트 작업 규칙
 - [design/prototype/index.html](design/prototype/index.html): 요구사항 기반 인터랙티브 HTML 프로토타입 (`index.html#gallery`로 간판 일러스트 모아보기)
 - [design/DESIGN_RATIONALE.md](design/DESIGN_RATIONALE.md): 프로토타입 디자인 판단과 근거
