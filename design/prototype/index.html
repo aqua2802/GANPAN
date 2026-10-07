@@ -526,15 +526,15 @@ const CARDS=[
       main:{pre:'맥주창고',word:'호프',bg:'#141414',fg:'#ffc83d',font:'bh',lit:true,neon:true},interior:'pub'}},
 
   // ---------- Health & Help (free: safety words never sit behind a paywall)
-  {id:'c08',deck:'health',ko:'약국',rom:'yakguk',en:'pharmacy',tags:['place','Sino-Korean','essential'],d:1,exk:'근처에 약국 있어요?',exe:'Is there a pharmacy nearby?',tip:"Look for 약 or a green cross. At night, look for '휴일지킴이 약국' (on-duty pharmacy).",
+  {id:'c08',deck:'health',ko:'약국',rom:'yakguk',en:'pharmacy',tags:['place','Sino-Korean'],d:1,exk:'근처에 약국 있어요?',exe:'Is there a pharmacy nearby?',tip:"Look for 약 or a green cross. At night, look for '휴일지킴이 약국' (on-duty pharmacy).",
     scene:{type:'street',time:'day',wall:'tile',wallColor:'#ddd6ca',
       upper:[{kind:'windows'},{kind:'band',text:'튼튼내과의원',bg:'#ffffff',fg:'#0f5aa8',font:'gothic',icon:true}],
       main:{pre:'새봄',word:'약국',bg:'#ffffff',fg:'#0a7a3c',font:'bh',icon:'yak',border:'#0a7a3c'},interior:'shelves'}},
-  {id:'c09',deck:'health',ko:'병원',rom:'byeongwon',en:'hospital',tags:['place','Sino-Korean','essential'],d:1,exk:'병원에 가야 돼요.',exe:'I need to go to the hospital.',tip:'Small neighborhood clinics are 의원 (e.g. 내과의원). Big ones are 병원.',
+  {id:'c09',deck:'health',ko:'병원',rom:'byeongwon',en:'hospital',tags:['place','Sino-Korean'],d:1,exk:'병원에 가야 돼요.',exe:'I need to go to the hospital.',tip:'Small neighborhood clinics are 의원 (e.g. 내과의원). Big ones are 병원.',
     scene:{type:'street',time:'day',wall:'concrete',wallColor:'#e4e6e8',
       upper:[{kind:'windows'},{kind:'windows'}],
       main:{pre:'한빛',word:'병원',bg:'#0f5aa8',fg:'#ffffff',font:'gothic',weight:900,icon:'plus'},interior:'lobby'}},
-  {id:'c10',deck:'health',ko:'응급실',rom:'eunggeupsil',en:'emergency room',tags:['place','Sino-Korean','essential'],d:1,exk:'응급실이 어디예요?',exe:'Where is the emergency room?',tip:'Dial 119 for an ambulance. ERs are open 24 hours.',
+  {id:'c10',deck:'health',ko:'응급실',rom:'eunggeupsil',en:'emergency room',tags:['place','Sino-Korean'],d:1,exk:'응급실이 어디예요?',exe:'Where is the emergency room?',tip:'Dial 119 for an ambulance. ERs are open 24 hours.',
     scene:{type:'street',time:'night',wall:'concrete',wallColor:'#c9ccd0',
       upper:[{kind:'windows',lit:true},{kind:'windows',lit:true}],
       main:{word:'응급실',bg:'#d0021b',fg:'#ffffff',font:'gothic',weight:900,icon:'plusWhite',lit:true},interior:'lobby'}},
@@ -544,9 +544,9 @@ const CARDS=[
       main:{pre:'미소',word:'치과',bg:'#ffffff',fg:'#0a5aa8',font:'dh',border:'#0a5aa8',icon:'tooth'},interior:'lobby'}},
 
   // ---------- Signs & Notices (free)
-  {id:'c12',deck:'signs',ko:'화장실',rom:'hwajangsil',en:'restroom',tags:['notice','Sino-Korean','essential'],d:1,exk:'화장실이 어디예요?',exe:'Where is the restroom?',tip:'Public restrooms are free and common in subway stations and big buildings.',
+  {id:'c12',deck:'signs',ko:'화장실',rom:'hwajangsil',en:'restroom',tags:['notice','Sino-Korean'],d:1,exk:'화장실이 어디예요?',exe:'Where is the restroom?',tip:'Public restrooms are free and common in subway stations and big buildings.',
     scene:{type:'plate',variant:'wc',word:'화장실'}},
-  {id:'c13',deck:'signs',ko:'금연',rom:'geumyeon',en:'no smoking',tags:['notice','Sino-Korean','essential'],d:1,exk:'여기는 금연 구역이에요.',exe:'This is a no-smoking area.',tip:'Fines apply in many public places. Smoking areas are marked 흡연구역.',
+  {id:'c13',deck:'signs',ko:'금연',rom:'geumyeon',en:'no smoking',tags:['notice','Sino-Korean'],d:1,exk:'여기는 금연 구역이에요.',exe:'This is a no-smoking area.',tip:'Fines apply in many public places. Smoking areas are marked 흡연구역.',
     scene:{type:'plate',variant:'nosmoke',word:'금연',post:'구역'}},
   {id:'c14',deck:'signs',ko:'당기세요',rom:'danggiseyo',en:'pull (door)',tags:['notice','native'],d:1,exk:'문을 당기세요.',exe:'Pull the door.',tip:"Its pair is 미세요 (push). You'll see both on almost every glass door.",
     scene:{type:'door',variant:'pull',word:'당기세요'}},
@@ -554,13 +554,13 @@ const CARDS=[
     scene:{type:'door',variant:'hang',word:'영업중'}},
 
   // ---------- Subway & Bus: wayfinding counts as signs too
-  {id:'c16',deck:'transit',ko:'나가는 곳',rom:'naganeun got',en:'way out, exit',tags:['subway','native','essential'],d:1,exk:'나가는 곳이 어디예요?',exe:'Where is the way out?',tip:'Yellow signs in the subway always point the way out. 곳 means “place”.',
+  {id:'c16',deck:'transit',ko:'나가는 곳',rom:'naganeun got',en:'way out, exit',tags:['subway','native'],d:1,exk:'나가는 곳이 어디예요?',exe:'Where is the way out?',tip:'Yellow signs in the subway always point the way out. 곳 means “place”.',
     scene:{type:'metro',variant:'wayout',word:'나가는 곳',exits:['1','2','3']}},
-  {id:'c17',deck:'transit',ko:'갈아타는 곳',rom:'garataneun got',en:'transfer',tags:['subway','native','essential'],d:1,exk:'2호선 갈아타는 곳은 저쪽이에요.',exe:'The transfer to Line 2 is that way.',tip:'갈아타다 means “to change (vehicles)”. Follow the line color, not just the number.',
+  {id:'c17',deck:'transit',ko:'갈아타는 곳',rom:'garataneun got',en:'transfer',tags:['subway','native'],d:1,exk:'2호선 갈아타는 곳은 저쪽이에요.',exe:'The transfer to Line 2 is that way.',tip:'갈아타다 means “to change (vehicles)”. Follow the line color, not just the number.',
     scene:{type:'metro',variant:'transfer',word:'갈아타는 곳',lines:[['2','#00a84d'],['4','#00a5de']]}},
   {id:'c18',deck:'transit',ko:'타는 곳',rom:'taneun got',en:'boarding area, platform',tags:['subway','native'],d:1,exk:'택시 타는 곳은 1층에 있어요.',exe:'The taxi stand is on the first floor.',tip:'You will see 타는 곳 for trains, buses and taxis. 타다 means “to ride”.',
     scene:{type:'metro',variant:'platform',word:'타는 곳',lines:[['1','#0052a4']],dest:'서울역 방면'}},
-  {id:'c19',deck:'transit',ko:'출구',rom:'chulgu',en:'exit',tags:['subway','Sino-Korean','essential'],d:1,exk:'3번 출구로 나오세요.',exe:'Come out of Exit 3.',tip:'Meeting spots are usually given as a subway exit number: “시청역 3번 출구”.',
+  {id:'c19',deck:'transit',ko:'출구',rom:'chulgu',en:'exit',tags:['subway','Sino-Korean'],d:1,exk:'3번 출구로 나오세요.',exe:'Come out of Exit 3.',tip:'Meeting spots are usually given as a subway exit number: “시청역 3번 출구”.',
     scene:{type:'metro',variant:'exitnum',word:'출구',num:'3'}},
   {id:'c20',deck:'transit',ko:'정류장',rom:'jeongnyujang',en:'(bus) stop',tags:['bus','Sino-Korean'],d:2,exk:'다음 정류장에서 내려요.',exe:"I'm getting off at the next stop.",tip:'Pronounced jeong-nyu-jang: ㅇ followed by ㄹ turns the ㄹ into ㄴ.',
     scene:{type:'busstop',word:'정류장'}},
@@ -568,7 +568,7 @@ const CARDS=[
     scene:{type:'taxi',word:'택시'}},
 
   // ---------- Shopping
-  {id:'c22',deck:'shop',ko:'편의점',rom:'pyeonuijeom',en:'convenience store',tags:['place','Sino-Korean','essential'],d:1,exk:'편의점에서 물 샀어요.',exe:'I bought water at the convenience store.',tip:'Open 24/7 with ATMs, T-money top-ups, and hot water for cup ramyeon.',
+  {id:'c22',deck:'shop',ko:'편의점',rom:'pyeonuijeom',en:'convenience store',tags:['place','Sino-Korean'],d:1,exk:'편의점에서 물 샀어요.',exe:'I bought water at the convenience store.',tip:'Open 24/7 with ATMs, T-money top-ups, and hot water for cup ramyeon.',
     scene:{type:'street',time:'night',wall:'tile',wallColor:'#b8b2a8',
       upper:[{kind:'windows',lit:true},{kind:'vinyl',text:'PC방',fg:'#29b6ff',lit:true}],
       main:{pre:'행복',word:'편의점',bg:'#ffffff',fg:'#4a2b8f',font:'gothic',weight:900,stripe:['#00a0e9','#8bc34a'],lit:true,sub:'24시'},interior:'shelves'}},
