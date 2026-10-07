@@ -378,24 +378,35 @@ SignSwipe 시스템은 (1) 모바일 클라이언트 앱, (2) 백엔드 API, (3)
 ### 16.1 서버 (PostgreSQL)
 
 ```text
-decks(id, slug, title_i18n jsonb, tier[free|premium], sort_order, version, published_at)
-cards(id, deck_id, word_ko, romanization, meanings_i18n jsonb, pos, tags text[],
+decks(id, slug, title_i18n jsonb, tier[free|premium], sort_order, version, card_count,
+      package_bytes, published_at)
+cards(id, deck_id, sort_order, word_ko, romanization, meanings_i18n jsonb, pos, tags text[],
       example_ko, example_i18n jsonb, culture_tip_i18n jsonb, difficulty smallint,
-      image_id, highlight_box jsonb {x,y,w,h ∈ 0..1}, audio_word_url, audio_example_url,
+      image_id, highlight_box jsonb {x,y,w,h ∈ 0..1} NOT NULL,
+      audio_word_url, audio_example_url, tts_text_word, tts_text_example,   -- Typecast 발음용 텍스트
       status, created_at, updated_at)
-images(id, storage_path, width, height, region, captured_at, source[own|cc|user],
-       license, attribution, blur_applied bool, reviewer_id)
+images(id, storage_path, width, height, region, captured_at, source[own|cc|user|illustration],
+       license, attribution, blur_applied bool)
+approvals(card_id, reviewer_id, role[native_reviewer|editor], decision, note, decided_at)
 users(id, auth_provider, ui_lang, meaning_lang, trip_date, created_at)
-reviews(id, user_id, card_id, rating smallint, flipped_before bool, session_id,
-        device_id, reviewed_at, client_seq)         -- append-only
-card_states(user_id, card_id, stability, difficulty, due_at, reps, lapses,
-            state[new|learning|review|relearning], mastered bool, updated_at)
-bookmarks(user_id, card_id, created_at)
-reports(id, user_id, card_id, reason, note, created_at, resolved_at)
+user_settings(user_id, daily_new_limit, desired_retention, auto_audio, haptics,
+              reminder_time, analytics_consent, updated_at)        -- 항목별 LWW
+entitlements(user_id, product_id, expires_at, source, updated_at)   -- RevenueCat 웹훅 미러
+reviews(id uuid,           -- 기기에서 생성(UUIDv7), 중복 업로드 무시
+        user_id, card_id, rating smallint, flipped_before bool,
+        mode[scheduled|practice], is_session_repeat bool, voids_review_id uuid NULL,
+        session_id, device_id, client_seq, reviewed_at, study_day date)   -- append-only
+card_states(user_id, card_id, stability, difficulty, due_day date, last_review_day date,
+            reps, lapses, state[new|learning|review|relearning], mastered bool,
+            scheduler_version, updated_at)                      -- reviews 재생 결과(캐시)
+bookmarks(user_id, card_id, created_at, deleted_at NULL)       -- tombstone
+reports(id, user_id, card_id, reason, note, created_at, resolved_at,
+        UNIQUE(user_id, card_id, reason))
+streak_days(user_id, study_day, completed_by[session|practice])
 ```
 
 ### 16.2 클라이언트 (SQLite)
-서버의 `decks`, `cards`, `images`(메타데이터만), `reviews`, `card_states`, `bookmarks`를 미러링하고, 동기화 대기 플래그(`pending_sync`)를 둡니다.
+서버의 `decks`, `cards`, `images`(메타데이터만), `reviews`, `card_states`, `bookmarks`, `user_settings`, `streak_days`를 미러링하고, 동기화 대기 플래그(`pending_sync`)와 신고 대기열, 마지막으로 확인한 엔타이틀먼트(만료 시각 포함)를 둡니다. `card_states`는 언제든 `reviews`에서 다시 계산할 수 있는 캐시입니다.
 
 ## 17. 외부 인터페이스
 
@@ -403,16 +414,19 @@ reports(id, user_id, card_id, reason, note, created_at, resolved_at)
 | 메서드·경로 | 설명 |
 |---|---|
 | `GET /decks` | 덱 목록과 최신 버전 |
-| `GET /decks/{id}/package?version=` | 덱 패키지 URL(CDN 서명 URL) |
-| `POST /reviews:batch` | 판정 기록 일괄 업로드 (`client_seq`로 중복 제거) |
-| `GET /sync?since=` | 다른 기기의 판정·북마크 변경분 |
+| `GET /decks/{id}/package?version=` | 덱 패키지 URL(CDN 서명 URL). 프리미엄 덱은 엔타이틀먼트 확인 후 발급, 아니면 403 |
+| `POST /reviews:batch` | 판정·취소 기록 일괄 업로드 (`id`로 중복 제거, 멱등) |
+| `GET /sync?since=` | 다른 기기의 판정·북마크·설정·스트릭 변경분과 비공개 처리된 카드 id 목록 |
 | `POST /reports` | 콘텐츠 신고 |
+| `POST /webhooks/revenuecat` | 엔타이틀먼트 미러 갱신(서버 간, 서명 검증) |
 | `DELETE /me` | 계정·데이터 삭제 |
 
-모든 요청은 Supabase JWT 인증을 사용하며, `reviews`, `card_states`, `bookmarks`는 Row Level Security로 본인 데이터만 접근하게 합니다.
+API는 Supabase Edge Function으로 구현하고, 모든 클라이언트 요청은 Supabase JWT 인증을 사용합니다. `reviews`, `card_states`, `bookmarks`, `user_settings`, `streak_days`, `entitlements`는 Row Level Security로 본인 데이터만 읽게 하고, `entitlements` 쓰기는 웹훅만 할 수 있습니다.
 
 ### 17.2 화면 목록
-온보딩(3) · 홈(덱 목록) · 학습(카드 스와이프) · 세션 요약 · 단어 목록/검색 · 북마크/오답노트 · 결제 · 설정 · 계정
+온보딩(소개 + 3) · 홈(오늘 할 카드, 덱 목록, 검색) · 학습(카드 스와이프) · 세션 요약 · 저장(북마크/자주 틀린 카드) · 결제 · 설정(계정 포함) · 신고 시트
+
+프로토타입(`design/prototype/index.html`)이 이 화면 구성을 따르며, 단어 검색은 별도 화면이 아니라 홈 하단에 둡니다.
 
 ## 18. 비기능 요구사항
 
