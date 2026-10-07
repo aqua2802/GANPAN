@@ -276,7 +276,7 @@ input[type=range]{accent-color:var(--ink);width:110px}
     <li><kbd>Space</kbd> or tap to peek</li>
     <li><kbd>Z</kbd> undo · <kbd>Enter</kbd> next</li>
   </ul>
-  <p class="note">Signs are illustrations drawn for this prototype. Pronunciation is pre-recorded with the Typecast voice “부끄”. Matches PRD/SRS v0.2.</p>
+  <p class="note">Sign images were drawn on a Claude Design canvas. Pronunciation is pre-recorded with the Typecast voice “부끄”. Matches PRD/SRS v0.2.</p>
   <div class="jump" id="jump"></div>
 </aside>
 
@@ -495,356 +495,71 @@ const FREE_TOTAL=150,ALL_TOTAL=300;
 
 const CARDS=[
   // ---------- Eat & Drink
-  {id:'c01',deck:'eat',ko:'식당',rom:'sikdang',en:'restaurant',tags:['place','Sino-Korean'],d:1,exk:'이 근처에 식당 있어요?',exe:'Is there a restaurant around here?',tip:'Often paired with the cuisine: 한식당 Korean, 중식당 Chinese, 일식당 Japanese.',
-    scene:{type:'street',time:'day',wall:'tile',wallColor:'#d8ccb8',
-      upper:[{kind:'windows'},{kind:'band',text:'영어 · 수학 학원',bg:'#ffffff',fg:'#1e4fa1',font:'gothic'}],
-      main:{pre:'고향',word:'식당',bg:'#163d73',fg:'#ffffff',font:'bh',sub:'백반 · 찌개 · 제육볶음'},interior:'tables',extras:['aboard']}},
-  {id:'c02',deck:'eat',ko:'분식',rom:'bunsik',en:'Korean snack food',tags:['food','Sino-Korean'],d:1,exk:'분식집에서 떡볶이 먹자.',exe:"Let's get tteokbokki at the snack shop.",tip:'A 분식집 is cheap and fast: tteokbokki, gimbap, ramyeon. Great for solo travelers.',
-    scene:{type:'street',time:'day',wall:'concrete',wallColor:'#cfc9c0',
-      upper:[{kind:'windows'},{kind:'vinyl',text:'피아노 교습소',fg:'#e2007a'}],
-      main:{pre:'엄마손',word:'분식',bg:'#ffd02a',fg:'#d0201a',font:'jua',sub:'떡볶이 · 김밥 · 라면 · 순대'},awning:['#d0201a','#ffffff'],interior:'tables',extras:['menu']}},
-  {id:'c03',deck:'eat',ko:'국밥',rom:'gukbap',en:'rice in hot soup',tags:['food','native'],d:2,exk:'돼지국밥 한 그릇 주세요.',exe:'One bowl of pork gukbap, please.',tip:'Busan is famous for 돼지국밥 (pork gukbap). Many places open early and close late.',
-    scene:{type:'street',time:'dusk',wall:'brick',wallColor:'#8a5a44',
-      upper:[{kind:'windows'},{kind:'windows',lit:true}],
-      main:{pre:'할매',word:'국밥',bg:'#4a1010',fg:'#fff1cf',font:'my',lit:true,sub:'돼지국밥 · 순대국밥'},
-      vertical:{text:'24시',bg:'#c8102e',fg:'#fff'},interior:'tables'}},
-  {id:'c04',deck:'eat',ko:'치킨',rom:'chikin',en:'fried chicken',tags:['food','loanword'],d:1,exk:'치킨에 맥주 어때요?',exe:'How about chicken and beer?',tip:'치킨 + 맥주 = 치맥, a classic night out. Almost every shop delivers.',
-    scene:{type:'street',time:'night',wall:'concrete',wallColor:'#b9b3aa',
-      upper:[{kind:'windows',lit:true},{kind:'vinyl',text:'태권도',fg:'#ffd400',lit:true}],
-      main:{pre:'바삭',word:'치킨',bg:'#ff6a00',fg:'#ffffff',font:'dh',lit:true,sub:'후라이드 · 양념 · 반반'},interior:'tables'}},
-  {id:'c05',deck:'eat',ko:'카페',rom:'kape',en:'café, coffee shop',tags:['place','loanword'],d:1,exk:'카페에서 잠깐 쉬어요.',exe:"Let's take a break at a café.",tip:'Cafés are everywhere and open late. Most have free Wi-Fi and outlets.',
-    scene:{type:'street',time:'day',wall:'concrete',wallColor:'#e9e6e0',
-      upper:[{kind:'windows'},{kind:'windows'}],
-      main:{word:'카페',post:'모퉁이',bg:'#2f2620',fg:'#f2e3c6',font:'gothic',weight:700,sub:'COFFEE · DESSERT'},awning:['#2f5d46','#2f5d46'],interior:'cafe',extras:['plants']}},
-  {id:'c06',deck:'eat',ko:'삼겹살',rom:'samgyeopsal',en:'grilled pork belly',tags:['food','Sino-Korean'],d:2,exk:'삼겹살 2인분 주세요.',exe:'Pork belly for two, please.',tip:"Most BBQ places need a 2-serving (2인분) minimum. Look for '1인분 가능' if you're alone.",
-    scene:{type:'street',time:'night',wall:'tile',wallColor:'#9e9488',
-      upper:[{kind:'windows',lit:true},{kind:'band',text:'코인노래연습장',bg:'#120a2a',fg:'#ff4fd8',font:'jua',lit:true}],
-      main:{pre:'참숯',word:'삼겹살',bg:'#b0001a',fg:'#ffffff',font:'bh',lit:true},interior:'bbq',extras:['glasstext']}},
-  {id:'c07',deck:'eat',ko:'호프',rom:'hopeu',en:'pub, beer bar',tags:['place','loanword'],d:2,exk:'퇴근하고 호프 한잔 해요.',exe:"Let's grab a beer after work.",tip:"From German 'Hof'. Expect draft beer and anju (bar snacks) ordered with drinks.",
-    scene:{type:'street',time:'night',wall:'brick',wallColor:'#5a3a30',
-      upper:[{kind:'windows',lit:true},{kind:'windows',lit:true}],
-      main:{pre:'맥주창고',word:'호프',bg:'#141414',fg:'#ffc83d',font:'bh',lit:true,neon:true},interior:'pub'}},
+  {id:'c01',deck:'eat',ko:'식당',rom:'sikdang',en:'restaurant',tags:['place','Sino-Korean'],d:1,exk:'이 근처에 식당 있어요?',exe:'Is there a restaurant around here?',tip:'Often paired with the cuisine: 한식당 Korean, 중식당 Chinese, 일식당 Japanese.'},
+  {id:'c02',deck:'eat',ko:'분식',rom:'bunsik',en:'Korean snack food',tags:['food','Sino-Korean'],d:1,exk:'분식집에서 떡볶이 먹자.',exe:"Let's get tteokbokki at the snack shop.",tip:'A 분식집 is cheap and fast: tteokbokki, gimbap, ramyeon. Great for solo travelers.'},
+  {id:'c03',deck:'eat',ko:'국밥',rom:'gukbap',en:'rice in hot soup',tags:['food','native'],d:2,exk:'돼지국밥 한 그릇 주세요.',exe:'One bowl of pork gukbap, please.',tip:'Busan is famous for 돼지국밥 (pork gukbap). Many places open early and close late.'},
+  {id:'c04',deck:'eat',ko:'치킨',rom:'chikin',en:'fried chicken',tags:['food','loanword'],d:1,exk:'치킨에 맥주 어때요?',exe:'How about chicken and beer?',tip:'치킨 + 맥주 = 치맥, a classic night out. Almost every shop delivers.'},
+  {id:'c05',deck:'eat',ko:'카페',rom:'kape',en:'café, coffee shop',tags:['place','loanword'],d:1,exk:'카페에서 잠깐 쉬어요.',exe:"Let's take a break at a café.",tip:'Cafés are everywhere and open late. Most have free Wi-Fi and outlets.'},
+  {id:'c06',deck:'eat',ko:'삼겹살',rom:'samgyeopsal',en:'grilled pork belly',tags:['food','Sino-Korean'],d:2,exk:'삼겹살 2인분 주세요.',exe:'Pork belly for two, please.',tip:"Most BBQ places need a 2-serving (2인분) minimum. Look for '1인분 가능' if you're alone."},
+  {id:'c07',deck:'eat',ko:'호프',rom:'hopeu',en:'pub, beer bar',tags:['place','loanword'],d:2,exk:'퇴근하고 호프 한잔 해요.',exe:"Let's grab a beer after work.",tip:"From German 'Hof'. Expect draft beer and anju (bar snacks) ordered with drinks."},
 
   // ---------- Health & Help (free: safety words never sit behind a paywall)
-  {id:'c08',deck:'health',ko:'약국',rom:'yakguk',en:'pharmacy',tags:['place','Sino-Korean'],d:1,exk:'근처에 약국 있어요?',exe:'Is there a pharmacy nearby?',tip:"Look for 약 or a green cross. At night, look for '휴일지킴이 약국' (on-duty pharmacy).",
-    scene:{type:'street',time:'day',wall:'tile',wallColor:'#ddd6ca',
-      upper:[{kind:'windows'},{kind:'band',text:'튼튼내과의원',bg:'#ffffff',fg:'#0f5aa8',font:'gothic',icon:true}],
-      main:{pre:'새봄',word:'약국',bg:'#ffffff',fg:'#0a7a3c',font:'bh',icon:'yak',border:'#0a7a3c'},interior:'shelves'}},
-  {id:'c09',deck:'health',ko:'병원',rom:'byeongwon',en:'hospital',tags:['place','Sino-Korean'],d:1,exk:'병원에 가야 돼요.',exe:'I need to go to the hospital.',tip:'Small neighborhood clinics are 의원 (e.g. 내과의원). Big ones are 병원.',
-    scene:{type:'street',time:'day',wall:'concrete',wallColor:'#e4e6e8',
-      upper:[{kind:'windows'},{kind:'windows'}],
-      main:{pre:'한빛',word:'병원',bg:'#0f5aa8',fg:'#ffffff',font:'gothic',weight:900,icon:'plus'},interior:'lobby'}},
-  {id:'c10',deck:'health',ko:'응급실',rom:'eunggeupsil',en:'emergency room',tags:['place','Sino-Korean'],d:1,exk:'응급실이 어디예요?',exe:'Where is the emergency room?',tip:'Dial 119 for an ambulance. ERs are open 24 hours.',
-    scene:{type:'street',time:'night',wall:'concrete',wallColor:'#c9ccd0',
-      upper:[{kind:'windows',lit:true},{kind:'windows',lit:true}],
-      main:{word:'응급실',bg:'#d0021b',fg:'#ffffff',font:'gothic',weight:900,icon:'plusWhite',lit:true},interior:'lobby'}},
-  {id:'c11',deck:'health',ko:'치과',rom:'chigwa',en:'dentist',tags:['place','Sino-Korean'],d:2,exk:'이가 아파서 치과에 가요.',exe:"My tooth hurts, so I'm going to the dentist.",tip:'과 (gwa) means a medical department: 안과 eye, 피부과 skin, 소아과 children.',
-    scene:{type:'street',time:'day',wall:'tile',wallColor:'#d9d3c9',
-      upper:[{kind:'windows'},{kind:'band',text:'미소 치과 2F',bg:'#e8f4ff',fg:'#0a5aa8',font:'dh'}],
-      main:{pre:'미소',word:'치과',bg:'#ffffff',fg:'#0a5aa8',font:'dh',border:'#0a5aa8',icon:'tooth'},interior:'lobby'}},
+  {id:'c08',deck:'health',ko:'약국',rom:'yakguk',en:'pharmacy',tags:['place','Sino-Korean'],d:1,exk:'근처에 약국 있어요?',exe:'Is there a pharmacy nearby?',tip:"Look for 약 or a green cross. At night, look for '휴일지킴이 약국' (on-duty pharmacy)."},
+  {id:'c09',deck:'health',ko:'병원',rom:'byeongwon',en:'hospital',tags:['place','Sino-Korean'],d:1,exk:'병원에 가야 돼요.',exe:'I need to go to the hospital.',tip:'Small neighborhood clinics are 의원 (e.g. 내과의원). Big ones are 병원.'},
+  {id:'c10',deck:'health',ko:'응급실',rom:'eunggeupsil',en:'emergency room',tags:['place','Sino-Korean'],d:1,exk:'응급실이 어디예요?',exe:'Where is the emergency room?',tip:'Dial 119 for an ambulance. ERs are open 24 hours.'},
+  {id:'c11',deck:'health',ko:'치과',rom:'chigwa',en:'dentist',tags:['place','Sino-Korean'],d:2,exk:'이가 아파서 치과에 가요.',exe:"My tooth hurts, so I'm going to the dentist.",tip:'과 (gwa) means a medical department: 안과 eye, 피부과 skin, 소아과 children.'},
 
   // ---------- Signs & Notices (free)
-  {id:'c12',deck:'signs',ko:'화장실',rom:'hwajangsil',en:'restroom',tags:['notice','Sino-Korean'],d:1,exk:'화장실이 어디예요?',exe:'Where is the restroom?',tip:'Public restrooms are free and common in subway stations and big buildings.',
-    scene:{type:'plate',variant:'wc',word:'화장실'}},
-  {id:'c13',deck:'signs',ko:'금연',rom:'geumyeon',en:'no smoking',tags:['notice','Sino-Korean'],d:1,exk:'여기는 금연 구역이에요.',exe:'This is a no-smoking area.',tip:'Fines apply in many public places. Smoking areas are marked 흡연구역.',
-    scene:{type:'plate',variant:'nosmoke',word:'금연',post:'구역'}},
-  {id:'c14',deck:'signs',ko:'당기세요',rom:'danggiseyo',en:'pull (door)',tags:['notice','native'],d:1,exk:'문을 당기세요.',exe:'Pull the door.',tip:"Its pair is 미세요 (push). You'll see both on almost every glass door.",
-    scene:{type:'door',variant:'pull',word:'당기세요'}},
-  {id:'c15',deck:'signs',ko:'영업중',rom:'yeongeopjung',en:'open (for business)',tags:['notice','Sino-Korean'],d:2,exk:'아직 영업중이에요?',exe:'Are you still open?',tip:'The opposite is 영업종료 (closed) or 준비중 (preparing, not open yet).',
-    scene:{type:'door',variant:'hang',word:'영업중'}},
+  {id:'c12',deck:'signs',ko:'화장실',rom:'hwajangsil',en:'restroom',tags:['notice','Sino-Korean'],d:1,exk:'화장실이 어디예요?',exe:'Where is the restroom?',tip:'Public restrooms are free and common in subway stations and big buildings.'},
+  {id:'c13',deck:'signs',ko:'금연',rom:'geumyeon',en:'no smoking',tags:['notice','Sino-Korean'],d:1,exk:'여기는 금연 구역이에요.',exe:'This is a no-smoking area.',tip:'Fines apply in many public places. Smoking areas are marked 흡연구역.'},
+  {id:'c14',deck:'signs',ko:'당기세요',rom:'danggiseyo',en:'pull (door)',tags:['notice','native'],d:1,exk:'문을 당기세요.',exe:'Pull the door.',tip:"Its pair is 미세요 (push). You'll see both on almost every glass door."},
+  {id:'c15',deck:'signs',ko:'영업중',rom:'yeongeopjung',en:'open (for business)',tags:['notice','Sino-Korean'],d:2,exk:'아직 영업중이에요?',exe:'Are you still open?',tip:'The opposite is 영업종료 (closed) or 준비중 (preparing, not open yet).'},
 
   // ---------- Subway & Bus: wayfinding counts as signs too
-  {id:'c16',deck:'transit',ko:'나가는 곳',rom:'naganeun got',en:'way out, exit',tags:['subway','native'],d:1,exk:'나가는 곳이 어디예요?',exe:'Where is the way out?',tip:'Yellow signs in the subway always point the way out. 곳 means “place”.',
-    scene:{type:'metro',variant:'wayout',word:'나가는 곳',exits:['1','2','3']}},
-  {id:'c17',deck:'transit',ko:'갈아타는 곳',rom:'garataneun got',en:'transfer',tags:['subway','native'],d:1,exk:'2호선 갈아타는 곳은 저쪽이에요.',exe:'The transfer to Line 2 is that way.',tip:'갈아타다 means “to change (vehicles)”. Follow the line color, not just the number.',
-    scene:{type:'metro',variant:'transfer',word:'갈아타는 곳',lines:[['2','#00a84d'],['4','#00a5de']]}},
-  {id:'c18',deck:'transit',ko:'타는 곳',rom:'taneun got',en:'boarding area, platform',tags:['subway','native'],d:1,exk:'택시 타는 곳은 1층에 있어요.',exe:'The taxi stand is on the first floor.',tip:'You will see 타는 곳 for trains, buses and taxis. 타다 means “to ride”.',
-    scene:{type:'metro',variant:'platform',word:'타는 곳',lines:[['1','#0052a4']],dest:'서울역 방면'}},
-  {id:'c19',deck:'transit',ko:'출구',rom:'chulgu',en:'exit',tags:['subway','Sino-Korean'],d:1,exk:'3번 출구로 나오세요.',exe:'Come out of Exit 3.',tip:'Meeting spots are usually given as a subway exit number: “시청역 3번 출구”.',
-    scene:{type:'metro',variant:'exitnum',word:'출구',num:'3'}},
-  {id:'c20',deck:'transit',ko:'정류장',rom:'jeongnyujang',en:'(bus) stop',tags:['bus','Sino-Korean'],d:2,exk:'다음 정류장에서 내려요.',exe:"I'm getting off at the next stop.",tip:'Pronounced jeong-nyu-jang: ㅇ followed by ㄹ turns the ㄹ into ㄴ.',
-    scene:{type:'busstop',word:'정류장'}},
-  {id:'c21',deck:'transit',ko:'택시',rom:'taeksi',en:'taxi',tags:['transport','loanword'],d:1,exk:'택시 타는 곳이 어디예요?',exe:'Where is the taxi stand?',tip:'Orange or white cabs are regular taxis; black 모범택시 cost more.',
-    scene:{type:'taxi',word:'택시'}},
+  {id:'c16',deck:'transit',ko:'나가는 곳',rom:'naganeun got',en:'way out, exit',tags:['subway','native'],d:1,exk:'나가는 곳이 어디예요?',exe:'Where is the way out?',tip:'Yellow signs in the subway always point the way out. 곳 means “place”.'},
+  {id:'c17',deck:'transit',ko:'갈아타는 곳',rom:'garataneun got',en:'transfer',tags:['subway','native'],d:1,exk:'2호선 갈아타는 곳은 저쪽이에요.',exe:'The transfer to Line 2 is that way.',tip:'갈아타다 means “to change (vehicles)”. Follow the line color, not just the number.'},
+  {id:'c18',deck:'transit',ko:'타는 곳',rom:'taneun got',en:'boarding area, platform',tags:['subway','native'],d:1,exk:'택시 타는 곳은 1층에 있어요.',exe:'The taxi stand is on the first floor.',tip:'You will see 타는 곳 for trains, buses and taxis. 타다 means “to ride”.'},
+  {id:'c19',deck:'transit',ko:'출구',rom:'chulgu',en:'exit',tags:['subway','Sino-Korean'],d:1,exk:'3번 출구로 나오세요.',exe:'Come out of Exit 3.',tip:'Meeting spots are usually given as a subway exit number: “시청역 3번 출구”.'},
+  {id:'c20',deck:'transit',ko:'정류장',rom:'jeongnyujang',en:'(bus) stop',tags:['bus','Sino-Korean'],d:2,exk:'다음 정류장에서 내려요.',exe:"I'm getting off at the next stop.",tip:'Pronounced jeong-nyu-jang: ㅇ followed by ㄹ turns the ㄹ into ㄴ.'},
+  {id:'c21',deck:'transit',ko:'택시',rom:'taeksi',en:'taxi',tags:['transport','loanword'],d:1,exk:'택시 타는 곳이 어디예요?',exe:'Where is the taxi stand?',tip:'Orange or white cabs are regular taxis; black 모범택시 cost more.'},
 
   // ---------- Shopping
-  {id:'c22',deck:'shop',ko:'편의점',rom:'pyeonuijeom',en:'convenience store',tags:['place','Sino-Korean'],d:1,exk:'편의점에서 물 샀어요.',exe:'I bought water at the convenience store.',tip:'Open 24/7 with ATMs, T-money top-ups, and hot water for cup ramyeon.',
-    scene:{type:'street',time:'night',wall:'tile',wallColor:'#b8b2a8',
-      upper:[{kind:'windows',lit:true},{kind:'vinyl',text:'PC방',fg:'#29b6ff',lit:true}],
-      main:{pre:'행복',word:'편의점',bg:'#ffffff',fg:'#4a2b8f',font:'gothic',weight:900,stripe:['#00a0e9','#8bc34a'],lit:true,sub:'24시'},interior:'shelves'}},
-  {id:'c23',deck:'shop',ko:'마트',rom:'mateu',en:'supermarket',tags:['place','loanword'],d:1,exk:'마트에서 과일 샀어요.',exe:'I bought fruit at the supermarket.',tip:'Neighborhood 마트 are cheaper than convenience stores for snacks and drinks.',
-    scene:{type:'street',time:'day',wall:'concrete',wallColor:'#d2cec6',
-      upper:[{kind:'windows'},{kind:'windows'}],
-      main:{pre:'우리',word:'마트',bg:'#118a3b',fg:'#ffffff',font:'bh',sub:'식자재 · 과일 · 생활용품'},interior:'shelves',extras:['produce']}},
-  {id:'c24',deck:'shop',ko:'화장품',rom:'hwajangpum',en:'cosmetics',tags:['shopping','Sino-Korean'],d:2,exk:'화장품 가게는 명동에 많아요.',exe:'There are lots of cosmetics shops in Myeongdong.',tip:'Ask for 샘플 (samples). Tax refunds apply above a minimum purchase.',
-    scene:{type:'street',time:'day',wall:'concrete',wallColor:'#f0ebe6',
-      upper:[{kind:'windows'},{kind:'windows'}],
-      main:{pre:'뷰티',word:'화장품',bg:'#ffe4ec',fg:'#d6336c',font:'gothic',weight:900,border:'#d6336c'},interior:'shelves'}},
+  {id:'c22',deck:'shop',ko:'편의점',rom:'pyeonuijeom',en:'convenience store',tags:['place','Sino-Korean'],d:1,exk:'편의점에서 물 샀어요.',exe:'I bought water at the convenience store.',tip:'Open 24/7 with ATMs, T-money top-ups, and hot water for cup ramyeon.'},
+  {id:'c23',deck:'shop',ko:'마트',rom:'mateu',en:'supermarket',tags:['place','loanword'],d:1,exk:'마트에서 과일 샀어요.',exe:'I bought fruit at the supermarket.',tip:'Neighborhood 마트 are cheaper than convenience stores for snacks and drinks.'},
+  {id:'c24',deck:'shop',ko:'화장품',rom:'hwajangpum',en:'cosmetics',tags:['shopping','Sino-Korean'],d:2,exk:'화장품 가게는 명동에 많아요.',exe:'There are lots of cosmetics shops in Myeongdong.',tip:'Ask for 샘플 (samples). Tax refunds apply above a minimum purchase.'},
 
   // ---------- Stay & Services
-  {id:'c25',deck:'stay',ko:'환전',rom:'hwanjeon',en:'currency exchange',tags:['money','Sino-Korean'],d:1,exk:'여기서 환전할 수 있어요?',exe:'Can I exchange money here?',tip:'Licensed exchange shops in Myeongdong often beat airport rates.',
-    scene:{type:'street',time:'day',wall:'tile',wallColor:'#cfc6b8',
-      upper:[{kind:'windows'},{kind:'band',text:'세무회계',bg:'#ffffff',fg:'#333333',font:'gothic'}],
-      main:{pre:'명동',word:'환전',post:'소',bg:'#f5c400',fg:'#111111',font:'bh',sub:'$  €  ¥  元'},interior:'counter'}},
+  {id:'c25',deck:'stay',ko:'환전',rom:'hwanjeon',en:'currency exchange',tags:['money','Sino-Korean'],d:1,exk:'여기서 환전할 수 있어요?',exe:'Can I exchange money here?',tip:'Licensed exchange shops in Myeongdong often beat airport rates.'},
 
   // ---------- Nights Out
-  {id:'c26',deck:'fun',ko:'노래방',rom:'noraebang',en:'karaoke room',tags:['place','native+Sino'],d:1,exk:'노래방 가서 노래하자!',exe:"Let's go sing at karaoke!",tip:'방 (bang) means room: you rent a private room by the hour.',
-    scene:{type:'street',time:'night',wall:'tile',wallColor:'#8f877d',
-      upper:[{kind:'windows',lit:true},{kind:'vinyl',text:'노래방',fg:'#ff3dbb',lit:true,target:true,post:'2F'}],
-      main:{word:'해장국',bg:'#2a2a2a',fg:'#ffffff',font:'my',lit:true},interior:'tables'}},
-  {id:'c27',deck:'fun',ko:'찜질방',rom:'jjimjilbang',en:'Korean bathhouse & sauna',tags:['place','native+Sino'],d:2,exk:'찜질방에서 하룻밤 잤어요.',exe:'I spent a night at the jjimjilbang.',tip:'Open 24h and cheap; some travelers sleep there. Look for the ♨ symbol.',
-    scene:{type:'street',time:'dusk',wall:'tile',wallColor:'#a99d8c',
-      upper:[{kind:'windows',lit:true},{kind:'windows',lit:true}],
-      main:{word:'사우나',post:'♨',bg:'#ffffff',fg:'#c8102e',font:'bh',lit:true},
-      vertical:{text:'찜질방',bg:'#c8102e',fg:'#ffffff',target:true},interior:'lobby'}},
-  {id:'c28',deck:'fun',ko:'PC방',rom:'pissibang',en:'internet café for gaming',tags:['place','loanword+Sino'],d:2,exk:'친구들이랑 PC방 갔어요.',exe:'I went to a PC bang with friends.',tip:'Open 24h, pay per hour, and you can order food to your seat.',
-    scene:{type:'street',time:'night',wall:'concrete',wallColor:'#9b968e',
-      upper:[{kind:'vinyl',text:'PC방',fg:'#36c5ff',lit:true,target:true,post:'3F'},{kind:'windows',lit:true}],
-      main:{pre:'24시',word:'김밥',bg:'#ffffff',fg:'#e03131',font:'jua',lit:true},interior:'tables'}},
+  {id:'c26',deck:'fun',ko:'노래방',rom:'noraebang',en:'karaoke room',tags:['place','native+Sino'],d:1,exk:'노래방 가서 노래하자!',exe:"Let's go sing at karaoke!",tip:'방 (bang) means room: you rent a private room by the hour.'},
+  {id:'c27',deck:'fun',ko:'찜질방',rom:'jjimjilbang',en:'Korean bathhouse & sauna',tags:['place','native+Sino'],d:2,exk:'찜질방에서 하룻밤 잤어요.',exe:'I spent a night at the jjimjilbang.',tip:'Open 24h and cheap; some travelers sleep there. Look for the ♨ symbol.'},
+  {id:'c28',deck:'fun',ko:'PC방',rom:'pissibang',en:'internet café for gaming',tags:['place','loanword+Sino'],d:2,exk:'친구들이랑 PC방 갔어요.',exe:'I went to a PC bang with friends.',tip:'Open 24h, pay per hour, and you can order food to your seat.'},
 ];
 
 /* =========================================================
-   SIGN SCENE ENGINE (SVG). Each scene returns {svg, box};
-   box is highlight_box (normalized 0..1) around the learning word.
+   SIGN IMAGES: drawn on the Claude Design canvas, exported at 810x1080.
+   BOX = the learning word's rectangle in image pixels (highlight_box).
    ========================================================= */
-const W=600,H=800;
-const FONT={bh:"'Black Han Sans','Noto Sans KR'",dh:"'Do Hyeon','Noto Sans KR'",jua:"'Jua','Noto Sans KR'",my:"'Nanum Myeongjo','Noto Sans KR'",gothic:"'Noto Sans KR','Pretendard Variable'"};
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function cw(ch){if(/[가-힣]/.test(ch))return .95;if(ch===' ')return .3;if(/[0-9]/.test(ch))return .6;if(/[A-Z]/.test(ch))return .7;if(/[a-z]/.test(ch))return .55;if(ch==='·')return .4;return .9}
-const tw=(s,fs)=>[...s].reduce((a,c)=>a+cw(c),0)*fs;
-function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=amt<0?0:255,p=Math.abs(amt);r=Math.round((f-r)*p+r);g=Math.round((f-g)*p+g);b=Math.round((f-b)*p+b);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
-/* text whose rendered width is pinned, so highlight boxes fit exactly */
-function T(x,y,s,fs,font,fill,{anchor='start',weight=400,extra=''}={}){
-  return `<text x="${x}" y="${y}" font-size="${fs}" font-family="${font}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" textLength="${tw(s,fs)}" lengthAdjust="spacingAndGlyphs" ${extra}>${esc(s)}</text>`;
-}
-/* channel letters: darker extruded copy under the face; lit = soft glow; neon = tube outline */
-function CH(x,y,s,fs,font,fill,{weight=400,lit=false,id,neon=false}={}){
-  if(neon)return T(x,y,s,fs,font,'none',{weight,extra:`stroke="${fill}" stroke-width="6" filter="url(#glow${id})"`})+T(x,y,s,fs,font,'#fffbe8',{weight});
-  return T(x+2,y+3,s,fs,font,shade(fill,-.5),{weight,extra:'opacity=".5"'})+T(x,y,s,fs,font,fill,{weight,extra:lit?`filter="url(#soft${id})"`:''});
-}
-const boxAt=(x,base,s,fs)=>({x:x-10,y:base-fs*.9-8,w:tw(s,fs)+20,h:fs*1.06+14});
-function defs(id){return `<defs>
-  <filter id="glow${id}" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="soft${id}" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="shadow${id}" x="-5%" y="-5%" width="110%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-opacity=".35"/></filter>
-  <filter id="grain${id}"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0"/></filter>
-  <linearGradient id="gloss${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
-  <linearGradient id="glassD${id}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#a9bccb"/><stop offset=".5" stop-color="#6f8596"/><stop offset="1" stop-color="#43525e"/></linearGradient>
-  <linearGradient id="glassN${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#e9b86a"/></linearGradient>
-  <linearGradient id="glassW${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c48a"/><stop offset=".6" stop-color="#b98952"/><stop offset="1" stop-color="#6e4b2a"/></linearGradient>
-  <radialGradient id="vig${id}" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
-  <linearGradient id="skyday${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4de"/><stop offset="1" stop-color="#d7e6f0"/></linearGradient>
-  <linearGradient id="skydusk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27325c"/><stop offset=".7" stop-color="#c77b6b"/><stop offset="1" stop-color="#f2b07c"/></linearGradient>
-  <linearGradient id="skynight${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070f"/><stop offset="1" stop-color="#1a2038"/></linearGradient>
-</defs>`}
-function wallFill(sc){
-  let o=`<rect x="0" y="40" width="600" height="690" fill="${sc.wallColor}"/>`;
-  if(sc.wall==='tile'){for(let y=46;y<730;y+=22)o+=`<rect x="0" y="${y}" width="600" height="1.2" fill="#000" opacity=".07"/>`;for(let y=46,r=0;y<730;y+=22,r++)for(let x=(r%2)*30;x<600;x+=60)o+=`<rect x="${x}" y="${y}" width="1.2" height="22" fill="#000" opacity=".05"/>`}
-  if(sc.wall==='brick'){for(let y=44,r=0;y<730;y+=16,r++){o+=`<rect x="0" y="${y}" width="600" height="2" fill="#000" opacity=".18"/>`;for(let x=(r%2)*22;x<600;x+=44)o+=`<rect x="${x}" y="${y}" width="2" height="16" fill="#000" opacity=".14"/>`}}
-  if(sc.wall==='concrete'){for(let y=40;y<730;y+=115)o+=`<rect x="0" y="${y}" width="600" height="2" fill="#000" opacity=".08"/>`}
-  return o;
-}
-function upperFloor(f,top,h,sc,id,out){
-  const night=sc.time!=='day';let o='';
-  if(f.kind==='windows'||f.kind==='band'){
-    const wy=top+(f.kind==='band'?62:24),wh=h-(f.kind==='band'?78:44);
-    [52,222,392].forEach((x,i)=>{
-      const lit=f.lit&&(i+top)%3!==1;
-      o+=`<rect x="${x-4}" y="${wy-4}" width="164" height="${wh+8}" rx="3" fill="#000" opacity=".18"/><rect x="${x}" y="${wy}" width="156" height="${wh}" fill="url(#glass${lit?'N':'D'}${id})"/>`;
-      o+=lit?[0,1,2,3,4].map(k=>`<rect x="${x}" y="${wy+k*wh/5}" width="156" height="${wh/10}" fill="#c99a52" opacity=".35"/>`).join(''):`<path d="M${x+20} ${wy} l40 0 l-50 ${wh} l-10 0z" fill="#fff" opacity=".12"/>`;
-      o+=`<rect x="${x+76}" y="${wy}" width="4" height="${wh}" fill="#3a3a3a"/>`;
-    });
-  }
-  if(f.kind==='band'){
-    o+=`<g filter="url(#shadow${id})"><rect x="40" y="${top+10}" width="520" height="44" rx="2" fill="${f.bg}"/></g><rect x="40" y="${top+10}" width="520" height="44" fill="url(#gloss${id})"/>`;
-    const fs=26,x0=300-tw(f.text,fs)/2+(f.icon?18:0);
-    if(f.icon)o+=`<circle cx="${x0-26}" cy="${top+32}" r="13" fill="${f.fg}"/><rect x="${x0-29}" y="${top+24}" width="6" height="16" fill="#fff"/><rect x="${x0-34}" y="${top+29}" width="16" height="6" fill="#fff"/>`;
-    o+=T(x0,top+42,f.text,fs,FONT[f.font||'gothic'],f.fg,{weight:700,extra:f.lit?`filter="url(#soft${id})"`:''});
-  }
-  if(f.kind==='vinyl'){
-    const gy=top+18,gh=h-34;
-    o+=`<rect x="40" y="${gy}" width="520" height="${gh}" fill="${night?'#120f1c':`url(#glassD${id})`}"/>`;
-    [170,300,430].forEach(x=>o+=`<rect x="${x}" y="${gy}" width="5" height="${gh}" fill="#2b2b2b"/>`);
-    const fs=Math.min(gh*.62,420/tw(f.text,1)),bx=300-tw(f.text,fs)/2,by=gy+gh/2+fs*.36;
-    if(f.lit)o+=T(bx,by,f.text,fs,FONT.jua,'none',{extra:`stroke="${f.fg}" stroke-width="5" filter="url(#glow${id})"`});
-    o+=T(bx,by,f.text,fs,FONT.jua,f.lit?'#fff':f.fg);
-    if(f.post)o+=T(bx+tw(f.text,fs)+14,gy+gh-14,f.post,22,FONT.gothic,f.fg,{weight:700});
-    if(f.target)out.box=boxAt(bx,by,f.text,fs);
-  }
-  return o;
-}
-function mainBand(m,id,out){
-  const y=352,h=118;let o='';
-  o+=`<rect x="14" y="${y-6}" width="572" height="${h+12}" fill="#000" opacity=".25"/><g filter="url(#shadow${id})"><rect x="22" y="${y}" width="556" height="${h}" rx="3" fill="${m.bg}"/></g>`;
-  if(m.stripe)o+=`<rect x="22" y="${y+h-12}" width="278" height="12" fill="${m.stripe[0]}"/><rect x="300" y="${y+h-12}" width="278" height="12" fill="${m.stripe[1]}"/>`;
-  if(m.border)o+=`<rect x="32" y="${y+10}" width="536" height="${h-20}" rx="2" fill="none" stroke="${m.border}" stroke-width="4"/>`;
-  o+=`<rect x="22" y="${y}" width="556" height="${h}" rx="3" fill="url(#gloss${id})"/>`;
-  let left=84,right=516;
-  if(m.icon){const cx=124,cy=y+h/2;left=176;
-    if(m.icon==='yak')o+=`<circle cx="${cx}" cy="${cy}" r="38" fill="${m.fg}"/>`+T(cx,cy+15,'약',42,FONT.bh,'#fff',{anchor:'middle'});
-    if(m.icon==='plus')o+=`<circle cx="${cx}" cy="${cy}" r="38" fill="#fff"/><rect x="${cx-9}" y="${cy-26}" width="18" height="52" fill="#e03131"/><rect x="${cx-26}" y="${cy-9}" width="52" height="18" fill="#e03131"/>`;
-    if(m.icon==='plusWhite')o+=`<g filter="url(#soft${id})"><rect x="${cx-11}" y="${cy-34}" width="22" height="68" fill="#fff"/><rect x="${cx-34}" y="${cy-11}" width="68" height="22" fill="#fff"/></g>`;
-    if(m.icon==='tooth')o+=`<circle cx="${cx}" cy="${cy}" r="38" fill="${m.fg}"/><path d="M${cx-20} ${cy-14} q20-18 40 0 q4 22-6 40 q-5 4-8-4 l-6-14 -6 14 q-3 8-8 4 q-10-18-6-40z" fill="#fff"/>`;
-  }
-  const parts=[m.pre&&{t:m.pre,s:.62},{t:m.word,s:1,target:true},m.post&&{t:m.post,s:.62}].filter(Boolean);
-  const gap=.13,units=parts.reduce((a,p)=>a+tw(p.t,1)*p.s,0)+gap*(parts.length-1);
-  const fs=Math.min(m.sub?74:86,(right-left)/units),base=y+(m.sub?62:h/2+fs*.36);
-  let x=(left+right)/2-(units*fs)/2;
-  parts.forEach(p=>{const f=fs*p.s;
-    o+=CH(x,base,p.t,f,FONT[m.font],m.fg,{weight:m.weight||400,lit:m.lit,id,neon:m.neon&&p.target});
-    if(p.target&&!out.box)out.box=boxAt(x,base,p.t,f);
-    x+=tw(p.t,f)+fs*gap;
-  });
-  if(m.neon)o+=`<rect x="34" y="${y+12}" width="532" height="${h-24}" rx="14" fill="none" stroke="${m.fg}" stroke-width="3" opacity=".7" filter="url(#glow${id})"/>`;
-  if(m.sub)o+=T(300,y+h-20,m.sub,19,FONT.gothic,m.fg,{anchor:'middle',weight:700,extra:'opacity=".85"'});
-  o+=T(560,y+h-8,'☎ 02-123-4567',11,FONT.gothic,m.fg,{anchor:'end',weight:500,extra:'opacity=".55"'});
-  return o;
-}
-function storefront(sc,id){
-  const night=sc.time!=='day',y=478,it=sc.interior;let o='';
-  o+=`<rect x="0" y="${y-8}" width="600" height="${720-y+8}" fill="#262626"/><rect x="30" y="${y}" width="540" height="${712-y}" fill="url(#glass${night?'W':'D'}${id})"/>`;
-  if(['tables','bbq','pub','cafe'].includes(it))for(let i=0;i<3;i++){const tx=70+i*150;o+=`<rect x="${tx}" y="630" width="100" height="10" fill="#3b2a1f" opacity=".6"/><rect x="${tx+10}" y="640" width="6" height="60" fill="#3b2a1f" opacity=".5"/><rect x="${tx+84}" y="640" width="6" height="60" fill="#3b2a1f" opacity=".5"/>`;if(it==='bbq')o+=`<circle cx="${tx+50}" cy="626" r="14" fill="#555" opacity=".7"/><rect x="${tx+46}" y="${y}" width="8" height="132" fill="#888" opacity=".45"/>`}
-  if(it==='shelves')for(let i=0;i<4;i++){o+=`<rect x="50" y="${520+i*48}" width="330" height="5" fill="#fff" opacity=".45"/>`;for(let k=0;k<11;k++)o+=`<rect x="${56+k*30}" y="${500+i*48}" width="20" height="20" rx="2" fill="${['#e94b3c','#f4c430','#3d9be9','#5cb85c','#ff8c42'][(k+i)%5]}" opacity=".55"/>`}
-  if(it==='lobby'||it==='counter')o+=`<rect x="70" y="600" width="260" height="70" fill="#fff" opacity=".35"/><rect x="70" y="600" width="260" height="8" fill="#fff" opacity=".5"/>`;
-  o+=`<path d="M60 ${y} h70 l-90 ${712-y} h-10z" fill="#fff" opacity="${night?.06:.14}"/><path d="M250 ${y} h24 l-60 ${712-y} h-24z" fill="#fff" opacity="${night?.04:.1}"/>`;
-  o+=`<rect x="395" y="${y}" width="6" height="${712-y}" fill="#262626"/><rect x="480" y="${y}" width="5" height="${712-y}" fill="#262626"/><rect x="408" y="590" width="4" height="46" rx="2" fill="#d9d9d9"/><rect x="472" y="590" width="4" height="46" rx="2" fill="#d9d9d9"/>`;
-  if(sc.extras?.includes('glasstext'))o+=T(64,560,'생삼겹 1인분 15,000원',24,FONT.jua,'#ffffff',{extra:'opacity=".92"'});
-  if(sc.extras?.includes('menu'))o+=`<rect x="300" y="500" width="78" height="104" fill="#fff"/>`+[0,1,2,3,4].map(i=>`<rect x="310" y="${514+i*17}" width="${40+(i*13)%20}" height="6" fill="#999"/>`).join('');
-  return o;
-}
-function awning(c,y){let o=`<path d="M22 ${y} h556 l12 38 h-580z" fill="${c[0]}"/>`;if(c[1]!==c[0])for(let x=22;x<578;x+=56)o+=`<path d="M${x+28} ${y} h28 l2 38 h-30z" fill="${c[1]}"/>`;return o+`<path d="M10 ${y+38} h580 v6 h-580z" fill="#000" opacity=".25"/>`}
-function sidewalk(sc){
-  let o=`<rect x="0" y="716" width="600" height="84" fill="${sc.time==='day'?'#a7a29a':'#3a3a3f'}"/>`;
-  for(let x=-20;x<600;x+=64)o+=`<rect x="${x}" y="720" width="60" height="38" fill="#000" opacity=".06"/><rect x="${x+32}" y="760" width="60" height="40" fill="#000" opacity=".06"/>`;
-  if(sc.extras?.includes('aboard'))o+=`<path d="M98 740 l18 -128 h64 l18 128" fill="#1e1e1e"/><rect x="118" y="622" width="60" height="96" fill="#fdfaf2"/>`+['오늘의 메뉴','김치찌개','된장찌개','제육볶음'].map((t,i)=>T(148,642+i*22,t,i?13:11,FONT.gothic,i?'#333':'#c0392b',{anchor:'middle',weight:700})).join('');
-  if(sc.extras?.includes('produce'))[70,150,230].forEach((x,i)=>o+=`<rect x="${x}" y="676" width="70" height="44" fill="#c49a6c"/>`+[0,1,2,3,4,5].map(k=>`<circle cx="${x+12+(k%3)*23}" cy="${670-(k>2?12:0)}" r="11" fill="${['#e8412c','#f39c12','#6ab04c'][i]}"/>`).join(''));
-  if(sc.extras?.includes('plants'))[64,500].forEach(x=>o+=`<rect x="${x}" y="676" width="44" height="44" fill="#d8d2c7"/><circle cx="${x+22}" cy="660" r="26" fill="#3f7d4e"/><circle cx="${x+10}" cy="648" r="16" fill="#4f9960"/>`);
-  return o;
-}
-function wires(sc){const c=sc.time==='day'?'#2b2b2b':'#000';return `<path d="M-10 70 Q300 120 610 60" stroke="${c}" stroke-width="2.2" fill="none" opacity=".55"/><path d="M-10 92 Q300 150 610 84" stroke="${c}" stroke-width="1.6" fill="none" opacity=".5"/><path d="M-10 30 Q260 80 610 26" stroke="${c}" stroke-width="1.4" fill="none" opacity=".45"/>`}
-function verticalSign(v,id,out,night){
-  const chars=[...v.text],x=446,y=96,w=78,h=Math.max(230,chars.length*70+40),fs=52;let o='';
-  o+=`<rect x="430" y="${y+24}" width="16" height="8" fill="#555"/><rect x="430" y="${y+h-34}" width="16" height="8" fill="#555"/>`;
-  o+=`<g filter="url(#shadow${id})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${v.bg}"/></g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="url(#gloss${id})"/>`;
-  chars.forEach((ch,i)=>o+=T(x+w/2,y+28+(i+1)*((h-40)/chars.length)-14,ch,fs,FONT.bh,v.fg,{anchor:'middle',extra:night?`filter="url(#soft${id})"`:''}));
-  if(night)o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="${v.bg}" stroke-width="6" opacity=".6" filter="url(#glow${id})"/>`;
-  if(v.target)out.box={x:x-8,y:y-8,w:w+16,h:h+16};
-  return o;
-}
-function street(sc,id,out){
-  let o=`<rect width="600" height="800" fill="url(#sky${sc.time}${id})"/>`+wallFill(sc)+`<rect x="0" y="34" width="600" height="12" fill="${shade(sc.wallColor,-.25)}"/>`;
-  [[46,153],[199,153]].forEach(([t,h],i)=>o+=upperFloor(sc.upper[i],t,h,sc,id,out));
-  o+=storefront(sc,id);
-  if(sc.awning)o+=awning(sc.awning,472);
-  o+=mainBand(sc.main,id,out);
-  if(sc.vertical)o+=verticalSign(sc.vertical,id,out,sc.time!=='day');
-  if(sc.time==='night')o+=`<rect x="0" y="40" width="600" height="310" fill="#05070f" opacity=".3"/>`;
-  if(sc.time==='dusk')o+=`<rect x="0" y="40" width="600" height="680" fill="#2b1b3a" opacity=".16"/>`;
-  return o+sidewalk(sc)+wires(sc);
-}
-/* Seoul-Metro-style wayfinding: yellow = way out, charcoal = transfer/platform */
-function metro(sc,id,out){
-  let o=`<rect width="600" height="800" fill="#d9d6cf"/>`;
-  for(let y=380;y<800;y+=40)for(let x=(y/40%2)*40;x<600;x+=80)o+=`<rect x="${x}" y="${y}" width="78" height="38" fill="#fff" opacity=".35"/>`;
-  o+=`<rect x="0" y="0" width="600" height="170" fill="#3c3d40"/>`+[40,250,460].map(x=>`<rect x="${x}" y="40" width="110" height="10" rx="5" fill="#fff" filter="url(#soft${id})"/>`).join('');
-  o+=`<rect x="140" y="170" width="6" height="40" fill="#666"/><rect x="454" y="170" width="6" height="40" fill="#666"/>`;
-  // Content stays inside x 90..510, the part a portrait card always shows.
-  const v=sc.variant,sy=208,sh=164,r1=sy+68,r2=sy+136,yellow='#f8c400',bg=(v==='wayout'||v==='exitnum')?yellow:'#2e3135',fg=bg===yellow?'#111':'#fff';
-  o+=`<g filter="url(#shadow${id})"><rect x="66" y="${sy}" width="468" height="${sh}" rx="10" fill="${bg}"/></g><rect x="66" y="${sy}" width="468" height="${sh}" rx="10" fill="url(#gloss${id})"/>`;
-  const arrow=(ax,ay)=>`<path d="M${ax} ${ay} h44" stroke="${fg}" stroke-width="12" stroke-linecap="round"/><path d="M${ax+30} ${ay-24} l22 24 l-22 24" stroke="${fg}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  let x,fs,base;
-  if(v==='wayout'){o+=arrow(94,r1-22);x=166;fs=Math.min(66,330/tw(sc.word,1));base=r1;o+=T(x,base,sc.word,fs,FONT.gothic,fg,{weight:900});
-    sc.exits.forEach((n,i)=>{const bx=166+i*50;o+=`<rect x="${bx}" y="${r2-34}" width="42" height="42" rx="6" fill="#111"/>`+T(bx+21,r2-2,n,30,FONT.gothic,yellow,{anchor:'middle',weight:900})});
-    o+=T(330,r2-4,'번 출구',26,FONT.gothic,fg,{weight:700});}
-  if(v==='transfer'){x=94;fs=Math.min(66,330/tw(sc.word,1));base=r1;o+=T(x,base,sc.word,fs,FONT.gothic,fg,{weight:900})+arrow(446,r1-22);
-    sc.lines.forEach(([n,c],i)=>{const cx=116+i*52;o+=`<circle cx="${cx}" cy="${r2-14}" r="21" fill="${c}"/>`+T(cx,r2-3,n,28,FONT.gothic,'#fff',{anchor:'middle',weight:900})});
-    o+=T(200,r2-4,'호선',26,FONT.gothic,'#cfd3d8',{weight:700});}
-  if(v==='platform'){const [n,c]=sc.lines[0];o+=`<circle cx="122" cy="${r1-22}" r="28" fill="${c}"/>`+T(122,r1-10,n,36,FONT.gothic,'#fff',{anchor:'middle',weight:900});
-    x=166;fs=66;base=r1;o+=T(x,base,sc.word,fs,FONT.gothic,fg,{weight:900})+T(166,r2-6,sc.dest,30,FONT.gothic,'#cfd3d8',{weight:700})+`<rect x="66" y="${sy+sh-12}" width="468" height="12" fill="${c}"/>`;}
-  if(v==='exitnum'){o+=`<rect x="94" y="${sy+30}" width="96" height="104" rx="10" fill="#111"/>`+T(142,sy+116,sc.num,88,FONT.gothic,yellow,{anchor:'middle',weight:900});x=214;fs=84;base=sy+sh/2+fs*.36;o+=T(x,base,sc.word,fs,FONT.gothic,fg,{weight:900})+arrow(420,sy+sh/2);}
-  out.box=boxAt(x,base,sc.word,fs);
-  o+=`<rect x="0" y="640" width="600" height="160" fill="#8c8a85"/><rect x="0" y="640" width="600" height="4" fill="#f8c400" opacity=".9"/>`;
-  [[110,0,1],[205,1,.9],[400,0,1.05],[490,1,.95]].forEach(([px,k,sz])=>o+=`<g opacity=".38" fill="#1e1e1e" transform="translate(${px} ${560+k*14}) scale(${sz})"><circle cx="0" cy="-34" r="17"/><path d="M-24 -10 q0-12 12-12 h24 q12 0 12 12 v58 h-8 v62 h-14 v-62 h-4 v62 h-14 v-62 h-8z"/></g>`);
-  return o;
-}
-function busstop(sc,id,out){
-  let o=`<rect width="600" height="800" fill="url(#skyday${id})"/><rect x="0" y="430" width="600" height="300" fill="#c7c2b9"/>`;
-  for(let i=0;i<6;i++)o+=`<rect x="${i*110-20}" y="${300+(i%3)*30}" width="96" height="${150-(i%3)*30}" fill="#aeb8c0"/>`;
-  o+=`<rect x="0" y="560" width="600" height="240" fill="#5e6266"/><rect x="0" y="600" width="600" height="6" fill="#fff" opacity=".7"/><rect x="0" y="720" width="600" height="80" fill="#a7a29a"/>`;
-  o+=`<rect x="60" y="300" width="480" height="20" rx="4" fill="#2b2f33"/><rect x="80" y="320" width="8" height="400" fill="#555"/><rect x="512" y="320" width="8" height="400" fill="#555"/><rect x="96" y="330" width="410" height="330" fill="#cfe3ee" opacity=".35"/>`;
-  const sy=180,sh=112;o+=`<g filter="url(#shadow${id})"><rect x="70" y="${sy}" width="460" height="${sh}" rx="10" fill="#1a5bbf"/></g><rect x="70" y="${sy}" width="460" height="${sh}" rx="10" fill="url(#gloss${id})"/>`;
-  o+=`<rect x="92" y="${sy+22}" width="68" height="68" rx="14" fill="#fff"/><rect x="104" y="${sy+34}" width="44" height="38" rx="6" fill="#1a5bbf"/><rect x="110" y="${sy+40}" width="32" height="14" fill="#fff"/><circle cx="114" cy="${sy+78}" r="5" fill="#1a5bbf"/><circle cx="138" cy="${sy+78}" r="5" fill="#1a5bbf"/>`;
-  const fs=60,x=184,base=sy+sh/2+fs*.36-10;o+=T(x,base,sc.word,fs,FONT.gothic,'#fff',{weight:900})+T(x,sy+sh-16,'시청앞 · 덕수궁',20,FONT.gothic,'#cfe0ff',{weight:700});
-  out.box=boxAt(x,base,sc.word,fs);
-  o+=`<rect x="300" y="380" width="180" height="230" fill="#fff"/>`+[0,1,2,3,4,5].map(i=>`<rect x="314" y="${396+i*34}" width="40" height="20" rx="4" fill="${['#1a5bbf','#3cb44b','#e6194b','#1a5bbf','#f58231','#3cb44b'][i]}"/><rect x="362" y="${402+i*34}" width="${70+(i*17)%40}" height="8" fill="#aaa"/>`).join('');
-  return o;
-}
-function taxi(sc,id,out){
-  let o=`<rect width="600" height="800" fill="url(#skydusk${id})"/><rect x="0" y="360" width="600" height="360" fill="#3d4148"/>`;
-  for(let i=0;i<5;i++)o+=`<rect x="${30+i*120}" y="${400+(i%2)*20}" width="90" height="60" fill="#f6d28a" opacity=".55"/>`;
-  o+=`<rect x="0" y="560" width="600" height="240" fill="#4a4d52"/><rect x="0" y="700" width="600" height="100" fill="#8d8a84"/>`;
-  o+=`<path d="M70 640 q10-50 70-56 h170 q50 4 80 56z" fill="#f08a24"/><rect x="50" y="636" width="380" height="60" rx="18" fill="#f08a24"/><rect x="200" y="566" width="80" height="22" rx="4" fill="#fff"/>`+T(240,583,'TAXI',15,FONT.gothic,'#222',{anchor:'middle',weight:900})+`<path d="M120 636 q14-40 50-42 h70 v42z M250 594 h60 q34 4 54 42 h-114z" fill="#2b3a4a" opacity=".85"/><circle cx="120" cy="700" r="26" fill="#1a1a1a"/><circle cx="360" cy="700" r="26" fill="#1a1a1a"/>`;
-  o+=`<rect x="294" y="250" width="12" height="470" fill="#666"/>`;
-  const sy=120,sh=150;o+=`<g filter="url(#shadow${id})"><rect x="110" y="${sy}" width="380" height="${sh}" rx="12" fill="#f5c400"/></g><rect x="110" y="${sy}" width="380" height="${sh}" rx="12" fill="url(#gloss${id})"/>`;
-  const fs=78,x=136,base=sy+92;o+=T(x,base,sc.word,fs,FONT.gothic,'#111',{weight:900})+T(x+tw(sc.word,fs)+16,base,'타는 곳',40,FONT.gothic,'#111',{weight:900});
-  out.box=boxAt(x,base,sc.word,fs);
-  return o;
-}
-function plate(sc,id,out){
-  let o=`<rect width="600" height="800" fill="#d4d0c8"/>`;
-  for(let y=0;y<800;y+=60)for(let x=(y/60%2)*50;x<600;x+=100)o+=`<rect x="${x}" y="${y}" width="98" height="58" fill="#fff" opacity=".28"/>`;
-  if(sc.variant==='wc'){
-    o+=`<g filter="url(#shadow${id})"><rect x="90" y="170" width="420" height="380" rx="22" fill="#1d3c63"/></g><rect x="90" y="170" width="420" height="380" rx="22" fill="url(#gloss${id})"/>`;
-    o+=`<circle cx="220" cy="248" r="22" fill="#fff"/><path d="M196 278 h48 l6 96 h-14 v62 h-32 v-62 h-14z" fill="#fff"/><rect x="298" y="226" width="4" height="208" fill="#fff" opacity=".5"/><circle cx="380" cy="248" r="22" fill="#fff"/><path d="M356 278 h48 l22 102 h-26 v56 h-40 v-56 h-26z" fill="#e8467c"/>`;
-    const fs=74,x=300-tw(sc.word,fs)/2,base=520;o+=T(x,base,sc.word,fs,FONT.gothic,'#fff',{weight:900});out.box=boxAt(x,base,sc.word,fs);
-    o+=`<path d="M440 630 h70 M490 610 l20 20 -20 20" stroke="#1d3c63" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  } else {
-    o+=`<g filter="url(#shadow${id})"><rect x="110" y="140" width="380" height="460" rx="16" fill="#fff"/></g><rect x="122" y="152" width="356" height="436" rx="10" fill="none" stroke="#d0021b" stroke-width="6"/>`;
-    o+=`<rect x="210" y="262" width="170" height="30" rx="4" fill="#333"/><rect x="352" y="262" width="28" height="30" fill="#f08a24"/><circle cx="300" cy="277" r="96" fill="none" stroke="#d0021b" stroke-width="20"/><line x1="232" y1="209" x2="368" y2="345" stroke="#d0021b" stroke-width="20"/>`;
-    const fs=84,x=300-(tw(sc.word,fs)+tw(sc.post,fs)+8)/2,base=470;
-    o+=T(x,base,sc.word,fs,FONT.gothic,'#d0021b',{weight:900})+T(x+tw(sc.word,fs)+8,base,sc.post,fs,FONT.gothic,'#d0021b',{weight:900})+T(300,540,'적발 시 과태료 10만원',22,FONT.gothic,'#555',{anchor:'middle',weight:700});
-    out.box=boxAt(x,base,sc.word,fs);
-  }
-  return o;
-}
-function door(sc,id,out){
-  let o=`<rect width="600" height="800" fill="#2e2e2e"/><rect x="40" y="40" width="520" height="720" fill="#1e1e1e"/>`;
-  o+=`<rect x="70" y="70" width="460" height="680" fill="url(#glassD${id})"/><path d="M110 70 h90 l-160 680 h-40z" fill="#fff" opacity=".12"/>`;
-  o+=`<rect x="70" y="70" width="460" height="680" fill="none" stroke="#9a9a9a" stroke-width="14"/><rect x="452" y="330" width="14" height="190" rx="7" fill="#d9d9d9"/>`;
-  if(sc.variant==='pull'){
-    o+=`<g filter="url(#shadow${id})"><rect x="130" y="380" width="300" height="96" rx="12" fill="#ffffff" opacity=".92"/></g>`;
-    const fs=58,x=280-tw(sc.word,fs)/2,base=450;o+=T(x,base,sc.word,fs,FONT.gothic,'#1d1d1d',{weight:900});
-    o+=`<path d="M380 428 h-40 M354 410 l-18 18 18 18" stroke="#1d1d1d" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-    o+=T(300,220,'○○ 커피',46,FONT.my,'#fff',{anchor:'middle',extra:'opacity=".85"'})+T(300,270,'OPEN 08:00 – 22:00',20,FONT.gothic,'#fff',{anchor:'middle',weight:700,extra:'opacity=".7"'});
-    out.box=boxAt(x,base,sc.word,fs);
-  } else {
-    o+=`<path d="M300 190 L220 300 M300 190 L380 300" stroke="#c9a65a" stroke-width="3"/><circle cx="300" cy="186" r="8" fill="#c9a65a"/>`;
-    o+=`<g filter="url(#shadow${id})"><rect x="170" y="296" width="260" height="140" rx="16" fill="#fdfaf2"/></g><rect x="182" y="308" width="236" height="116" rx="10" fill="none" stroke="#2f5d46" stroke-width="3"/>`;
-    const fs=70,x=300-tw(sc.word,fs)/2,base=384;o+=T(x,base,sc.word,fs,FONT.bh,'#2f5d46')+T(300,500,'영업시간 11:00 – 22:00',26,FONT.gothic,'#fff',{anchor:'middle',weight:700,extra:'opacity=".85"'});
-    out.box=boxAt(x,base,sc.word,fs);
-  }
-  return o;
-}
-const SCENES={street,metro,busstop,taxi,plate,door};
-function makeSign(c){
-  const id='__ID__',out={};
-  let body=SCENES[c.scene.type](c.scene,id,out);
-  body+=`<rect width="600" height="800" filter="url(#grain${id})"/><rect width="600" height="800" fill="url(#vig${id})"/>`;
-  const b=out.box;
-  body+=`<path class="dim" fill-rule="evenodd" fill="rgba(0,0,0,.5)" d="M-600 0H1200V800H-600Z M${b.x} ${b.y}h${b.w}v${b.h}h-${b.w}Z"/><rect class="hlr" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="12" fill="none" stroke="#ff5b3a" stroke-width="6"/>`;
-  return {svg:`<svg class="sign" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Korean sign">${defs(id)}${body}</svg>`,box:{x:b.x/W,y:b.y/H,w:b.w/W,h:b.h/H}};
-}
-let uid=0;
-CARDS.forEach(c=>{const r=makeSign(c);c.svgT=r.svg;c.box=r.box;
-  // unique filter/gradient ids per instance: references into hidden screens otherwise break rendering
-  Object.defineProperty(c,'svg',{get(){return this.svgT.replaceAll('__ID__','u'+(++uid))}})});
+const W=810,H=1080,PAD=12;
+const BOX={c01:[380,496,172,104],c02:[405,494,164,104],c03:[366,492,209,110],c04:[373,488,181,118],c05:[222,493,192,100],c06:[327,507,280,112],c07:[411,510,175,104],
+  c08:[442,506,188,112],c09:[443,508,199,108],c10:[326,468,287,104],c11:[442,503,181,118],c12:[255,553,300,104],c13:[218,570,184,100],c14:[269,497,280,76],
+  c15:[279,343,252,109],c16:[182,308,348,88],c17:[130,286,400,82],c18:[224,290,274,90],c19:[296,296,184,100],c20:[264,248,254,92],c21:[280,204,191,104],
+  c22:[321,501,298,108],c23:[370,490,195,116],c24:[317,508,298,108],c25:[337,490,185,112],c26:[222,300,299,120],c27:[590,151,69,270],c28:[196,99,268,132]};
+CARDS.forEach(c=>{
+  const [bx,by,bw,bh]=BOX[c.id],x=bx-PAD,y=by-PAD,w=bw+PAD*2,h=bh+PAD*2;
+  c.box={x:x/W,y:y/H,w:w/W,h:h/H};
+  c.svg=`<svg class="sign" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Korean sign"><image href="signs/${c.id}.jpg" width="${W}" height="${H}"/>`+
+    `<path class="dim" fill-rule="evenodd" fill="rgba(0,0,0,.5)" d="M-800 0H1600V${H}H-800Z M${x} ${y}h${w}v${h}h-${w}Z"/>`+
+    `<rect class="hlr" x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="#ff5b3a" stroke-width="8"/></svg>`;
+});
 /* crop around the highlighted word at a given aspect ratio (w/h) */
 function cropSvg(c,aspect){
-  const b=c.box,cx=(b.x+b.w/2)*600,cy=(b.y+b.h/2)*800;
-  let ch=Math.max(b.h*800+90,Math.min(800,(b.w*600+90)/aspect)),cwid=ch*aspect;
-  if(cwid>600&&ch>600/aspect){cwid=Math.max(600,b.w*600+40);ch=cwid/aspect}
-  const x0=cwid>=600?cx-cwid/2:Math.max(0,Math.min(600-cwid,cx-cwid/2)),y0=Math.max(0,Math.min(800-ch,cy-ch/2));
-  return c.svg.replace('viewBox="0 0 600 800"',`viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${cwid.toFixed(1)} ${ch.toFixed(1)}"`);
+  const b=c.box,cx=(b.x+b.w/2)*W,cy=(b.y+b.h/2)*H;
+  let ch=Math.max(b.h*H+120,Math.min(H,(b.w*W+120)/aspect)),cwid=ch*aspect;
+  if(cwid>W&&ch>W/aspect){cwid=Math.max(W,b.w*W+60);ch=cwid/aspect}
+  const x0=cwid>=W?cx-cwid/2:Math.max(0,Math.min(W-cwid,cx-cwid/2)),y0=Math.max(0,Math.min(H-ch,cy-ch/2));
+  return c.svg.replace(`viewBox="0 0 ${W} ${H}"`,`viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${cwid.toFixed(1)} ${ch.toFixed(1)}"`);
 }
 const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 const deckById=Object.fromEntries(DECKS.map(d=>[d.id,d]));
@@ -1011,7 +726,7 @@ function cardHTML(c,top){
         <div class="tags">${c.tags.map(t=>`<span class="pill">${t}</span>`).join('')}<span class="pill">${['','Essential','Common','Advanced'][c.d]}</span></div>
         <div class="ex"><button class="speak sm" data-say="ex" aria-label="Play example">${I.speaker}</button><div><div class="ko">${c.exk}</div><div class="en">${c.exe}</div></div></div>
         ${c.tip?`<div class="tip">${I.bulb}<span>${c.tip}</span></div>`:''}
-        <div class="credit"><span>Illustration · voice by Typecast</span><button data-report="${c.id}">${I.flag}Report</button></div>
+        <div class="credit"><span>Illustration (Claude Design) · voice by Typecast</span><button data-report="${c.id}">${I.flag}Report</button></div>
       </div>
       <div class="next-bar"><button class="btn" data-next style="background:var(--dont)">Got it, next</button></div>
     </div></div></div>`;
