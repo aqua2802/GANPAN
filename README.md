@@ -17,3 +17,14 @@
 - [AGENTS.md](AGENTS.md): 에이전트 작업 규칙
 - [design/prototype/index.html](design/prototype/index.html): 요구사항 기반 인터랙티브 HTML 프로토타입 (`index.html#gallery`로 간판 일러스트 모아보기)
 - [design/DESIGN_RATIONALE.md](design/DESIGN_RATIONALE.md): 프로토타입 디자인 판단과 근거
+- [design/PHOTO_CREDITS.md](design/PHOTO_CREDITS.md): 실제 사진의 출처·작성자·라이선스
+- [design/CLAUDE_DESIGN_BRIEF.md](design/CLAUDE_DESIGN_BRIEF.md): 간판 이미지 28장 제작 요청서
+- [tools/generate_audio.py](tools/generate_audio.py): Typecast "부끄" 음성으로 단어·예문 발음을 미리 생성하는 스크립트
+
+## 음성 다시 만들기
+
+`.env.example`을 `.env`로 복사해 `TYPECAST_API_KEY`를 넣은 뒤 실행합니다. `.env`는 커밋되지 않습니다.
+
+```bash
+python tools/generate_audio.py
+```

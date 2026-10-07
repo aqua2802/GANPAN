@@ -1,0 +1,282 @@
+{
+  "c01_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "이 근처에 식당 있어요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c01_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "식당",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c02_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "분식집에서 떡볶이 먹자.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c02_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "분식",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c03_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "돼지국밥 한 그릇 주세요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c03_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "국밥",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c04_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "치킨에 맥주 어때요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c04_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "치킨",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c05_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "카페에서 잠깐 쉬어요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c05_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "카페",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c06_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "삼겹살 2인분 주세요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c06_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "삼겹살",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c07_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "퇴근하고 호프 한잔 해요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c07_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "호프",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c08_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "근처에 약국 있어요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c08_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "약국",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c09_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "병원에 가야 돼요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c09_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "병원",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c10_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "응급실이 어디예요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c10_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "응급실",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c11_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "이가 아파서 치과에 가요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c11_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "치과",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c12_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "화장실이 어디예요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c12_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "화장실",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c13_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "여기는 금연 구역이에요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c13_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "금연",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c14_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "문을 당기세요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c14_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "당기세요",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c15_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "아직 영업중이에요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c15_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "영업중",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c16_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "나가는 곳이 어디예요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c16_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "나가는 곳",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c17_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "2호선 갈아타는 곳은 저쪽이에요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c17_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "갈아타는 곳",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c18_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "택시 타는 곳은 1층에 있어요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c18_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "타는 곳",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c19_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "3번 출구로 나오세요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c19_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "출구",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c20_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "다음 정류장에서 내려요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c20_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "정류장",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c21_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "택시 타는 곳이 어디예요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c21_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "택시",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c22_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "편의점에서 물 샀어요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c22_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "편의점",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c23_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "마트에서 과일 샀어요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c23_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "마트",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c24_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "화장품 가게는 명동에 많아요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c24_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "화장품",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c25_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "여기서 환전할 수 있어요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c25_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "환전",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c26_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "노래방 가서 노래하자!",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c26_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "노래방",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c27_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "찜질방에서 하룻밤 잤어요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c27_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "찜질방",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c28_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "친구들이랑 PC방 갔어요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c28_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "PC방",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  }
+}
