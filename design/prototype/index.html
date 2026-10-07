@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SignSwipe Korean · Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Nanum+Myeongjo:wght@800&family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e8; --paper-2:#efe7da; --card:#ffffff; --ink:#1d1b19; --ink-2:#5b554e; --ink-3:#8f877d;
+  --line:#e3d9ca; --accent:#ff5a36; --accent-ink:#ffffff; --know:#16a36a; --dont:#e5484d; --hard:#e7a20e;
+  --save:#3b6cf6; --backdrop:#26231f; --shadow:0 10px 30px rgba(40,30,15,.14);
+  --ui:"Plus Jakarta Sans","Noto Sans KR",system-ui,sans-serif; --ko:"Noto Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--backdrop);font-family:var(--ui);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:40px;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.ko{font-family:var(--ko)}
+
+/* Desktop side panel */
+.side{color:#d9d1c4;max-width:300px;font-size:14px;line-height:1.55}
+.side h1{font-size:22px;margin:0 0 6px;color:#fff}
+.side .tag{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:11px;padding:3px 8px;border-radius:99px;letter-spacing:.06em}
+.side kbd{background:#3a3631;border:1px solid #4d4842;border-radius:5px;padding:1px 6px;font-size:12px;color:#fff}
+.side ul{padding-left:18px;margin:8px 0}
+.side a{color:#ffb39f}
+.side .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.side .jump button{background:#3a3631;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px}
+.side .jump button:hover{background:#4d4842}
+
+/* Phone frame */
+.phone{width:390px;height:844px;background:var(--paper);border-radius:46px;position:relative;overflow:hidden;box-shadow:0 0 0 11px #0f0e0d,0 0 0 13px #3a3631,0 40px 80px rgba(0,0,0,.5)}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#0f0e0d;border-radius:20px;z-index:50}
+.statusbar{height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 6px;font-size:14px;font-weight:700;position:relative;z-index:40}
+@media (max-width:820px){
+  body{background:var(--paper);display:block;overflow:auto}
+  .side{display:none}
+  .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
+  .notch,.statusbar{display:none}
+}
+
+.screen{position:absolute;inset:52px 0 0 0;display:none;flex-direction:column}
+@media (max-width:820px){.screen{inset:0}}
+.screen.active{display:flex;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.scroll{flex:1;overflow-y:auto;padding:8px 20px 24px}
+.scroll::-webkit-scrollbar{display:none}
+
+/* Generic UI */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;border-radius:16px;font-weight:700;font-size:16px;background:var(--ink);color:#fff;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.accent{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.link{color:var(--ink-2);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.15}
+.h2{font-size:18px;font-weight:800;margin:22px 0 10px}
+.muted{color:var(--ink-2);font-size:15px;line-height:1.5}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:var(--paper-2);font-size:12px;font-weight:700;color:var(--ink-2)}
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:90;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* Onboarding */
+.ob-top{display:flex;align-items:center;gap:10px;padding:8px 20px}
+.dots{display:flex;gap:6px;flex:1}
+.dots i{height:5px;flex:1;border-radius:9px;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.ob-step{display:none;flex-direction:column;flex:1;padding:4px 20px 24px}
+.ob-step.on{display:flex}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Black Han Sans";font-size:22px;transform:rotate(-6deg)}
+.hero-stack{position:relative;height:300px;margin:18px 0 8px}
+.hero-stack .mini{position:absolute;width:190px;height:253px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.hero-stack .mini svg{width:100%;height:100%;display:block}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card);width:100%;text-align:left;font-size:16px;font-weight:600}
+.opt .flag{font-size:22px}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.soon{opacity:.5}
+.opt .soon-tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--ink-3)}
+.read-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.read-row .mini{border-radius:12px;overflow:hidden;aspect-ratio:3/4;box-shadow:var(--shadow)}
+.read-row svg{width:100%;height:100%;display:block}
+.date-input{width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font:inherit;font-size:17px;background:var(--card);color:var(--ink)}
+.goal-box{margin-top:16px;padding:16px;border-radius:16px;background:var(--card);border:1.5px dashed var(--line)}
+.goal-box b{font-size:30px;color:var(--accent)}
+.spacer{flex:1}
+
+/* Home */
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 4px}
+.streak{display:flex;align-items:center;gap:6px;font-weight:800;background:var(--card);border-radius:99px;padding:6px 12px;box-shadow:0 1px 0 var(--line)}
+.today{background:var(--ink);color:#fff;border-radius:24px;padding:20px;position:relative;overflow:hidden;margin-top:6px}
+.today .big{font-size:40px;font-weight:800;letter-spacing:-.03em}
+.today .row{display:flex;gap:18px;margin:6px 0 16px;font-size:14px;color:#cfc7bb}
+.today .row b{color:#fff;font-size:20px;display:block}
+.today .deco{position:absolute;right:-20px;top:-14px;font-family:"Black Han Sans";font-size:110px;color:rgba(255,255,255,.06);line-height:1}
+.trip{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 14px;background:var(--card);border-radius:14px;font-size:14px}
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.deck{background:var(--card);border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 1px 0 var(--line);position:relative;border:2px solid transparent;transition:border-color .15s}
+.deck.sel{border-color:var(--ink)}
+.deck .thumb{height:88px;overflow:hidden;position:relative}
+.deck .thumb svg{width:100%;height:auto;display:block;margin-top:-30%}
+.deck .body{padding:10px 12px 12px}
+.deck .name{font-weight:800;font-size:15px}
+.deck .meta{font-size:12px;color:var(--ink-3);margin-top:2px}
+.deck .bar{display:flex;height:6px;border-radius:9px;overflow:hidden;background:var(--paper-2);margin-top:8px}
+.deck .bar i:nth-child(1){background:var(--know)} .deck .bar i:nth-child(2){background:var(--hard)}
+.deck .lock{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px}
+.deck .check{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:none;place-items:center;font-size:14px}
+.deck.sel .check{display:grid}
+.diff{display:flex;gap:8px;margin:4px 0 12px}
+.diff button{flex:1;height:38px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:13px;background:var(--card)}
+.diff button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Tab bar */
+.tabbar{display:flex;border-top:1px solid var(--line);background:var(--paper);padding:8px 10px 26px}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--ink-3)}
+.tabbar button.on{color:var(--ink)}
+.tabbar svg{width:24px;height:24px}
+
+/* Study */
+.study-top{display:flex;align-items:center;gap:12px;padding:6px 16px}
+.iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.iconbtn svg{width:20px;height:20px}
+.progress{flex:1;height:8px;background:var(--paper-2);border-radius:9px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.count{font-size:13px;font-weight:700;color:var(--ink-2);min-width:42px;text-align:right}
+.stage{flex:1;position:relative;margin:10px 16px 0;perspective:1400px}
+.card{position:absolute;inset:0;touch-action:none;user-select:none;will-change:transform}
+.card.behind{transform:scale(.94) translateY(16px);filter:brightness(.97)}
+.card.anim{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:26px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);box-shadow:var(--shadow)}
+.front svg.sign{width:100%;height:100%;display:block}
+.front .deckpill{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800}
+.front .newpill{position:absolute;right:14px;top:14px;background:var(--accent);color:#fff;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800}
+.front .hint{position:absolute;bottom:0;left:0;right:0;padding:40px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:13px;font-weight:600;text-align:center}
+.hlr,.dim{display:none}
+.front .hlr{display:block;animation:pulse 2.4s ease-in-out infinite}
+.back .hlr,.back .dim{display:block}
+@keyframes pulse{50%{stroke-opacity:.35}}
+.stamp{position:absolute;top:44px;padding:6px 14px;border:4px solid;border-radius:12px;font-weight:900;font-size:30px;letter-spacing:.04em;opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.stamp.know{left:22px;color:var(--know);border-color:var(--know);transform:rotate(-14deg)}
+.stamp.dont{right:22px;color:var(--dont);border-color:var(--dont);transform:rotate(14deg)}
+.stamp.save{left:50%;top:auto;bottom:90px;transform:translateX(-50%);color:var(--save);border-color:var(--save)}
+.back{transform:rotateY(180deg);display:flex;flex-direction:column}
+.back .photo{position:relative;aspect-ratio:2/1;flex:none;overflow:hidden;background:#000}
+.back .photo svg{width:100%;height:100%;display:block}
+.back .info{flex:1;overflow-y:auto;padding:16px 18px 12px;scrollbar-width:none}
+.back .info::-webkit-scrollbar{display:none}
+.word-row{display:flex;align-items:center;gap:10px}
+.word{font-family:var(--ko);font-weight:900;font-size:40px;letter-spacing:-.02em;line-height:1}
+.speak{width:40px;height:40px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;flex:none}
+.speak svg{width:20px;height:20px}
+.speak.playing{background:var(--accent);color:#fff}
+.roman{color:var(--ink-3);font-weight:600;margin-top:4px;font-size:15px}
+.meaning{font-size:22px;font-weight:800;margin:10px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.ex{margin-top:14px;padding:12px 14px;background:var(--paper);border-radius:14px;display:flex;gap:10px;align-items:flex-start}
+.ex .ko{font-weight:700;font-size:16px}
+.ex .en{color:var(--ink-2);font-size:14px;margin-top:2px}
+.ex .speak{width:32px;height:32px}
+.tip{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--ink-2);padding:10px 12px;border-left:3px solid var(--accent);background:#fff8f5;border-radius:0 10px 10px 0}
+.credit{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink-3);margin-top:12px}
+.credit button{font-size:11px;font-weight:700;color:var(--ink-3);text-decoration:underline}
+.next-bar{padding:10px 14px 14px;display:none}
+.card.awaiting .next-bar{display:block}
+.next-bar .btn{height:48px;background:var(--dont)}
+.actions{display:flex;align-items:center;justify-content:center;gap:18px;padding:16px 0 28px}
+.act{width:64px;height:64px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:var(--shadow);transition:transform .12s}
+.act:active{transform:scale(.9)}
+.act svg{width:28px;height:28px}
+.act.dont{color:var(--dont)} .act.know{color:var(--know)}
+.act.small{width:48px;height:48px;color:var(--ink-2)} .act.small svg{width:22px;height:22px}
+.act.small.saved{color:var(--save)}
+.act.small[disabled]{opacity:.35}
+
+/* Summary */
+.ring{width:170px;height:170px;margin:12px auto 6px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .val b{font-size:42px;font-weight:800;display:block;line-height:1}
+.ring .val span{font-size:12px;color:var(--ink-3);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border-radius:16px;padding:12px;text-align:center}
+.stat b{font-size:24px;font-weight:800;display:block}
+.stat span{font-size:12px;color:var(--ink-3);font-weight:700}
+.learned{display:flex;flex-wrap:wrap;gap:8px}
+.learned .w{background:var(--card);border-radius:12px;padding:8px 12px;font-family:var(--ko);font-weight:700}
+.learned .w small{display:block;font-family:var(--ui);font-weight:600;color:var(--ink-3);font-size:11px}
+.streak-up{display:flex;align-items:center;gap:12px;background:#fff3e8;border-radius:16px;padding:14px;margin-top:14px}
+.streak-up .fire{font-size:32px;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+
+/* Lists */
+.seg{display:flex;background:var(--paper-2);border-radius:12px;padding:4px;margin:6px 0 14px}
+.seg button{flex:1;height:36px;border-radius:9px;font-weight:700;font-size:14px;color:var(--ink-2)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.item{display:flex;align-items:center;gap:12px;padding:10px;background:var(--card);border-radius:14px;margin-bottom:8px}
+.item .th{width:52px;height:52px;border-radius:10px;overflow:hidden;flex:none}
+.item .th svg{width:100%;height:auto;margin-top:-20%}
+.item .t{font-family:var(--ko);font-weight:800;font-size:18px}
+.item .s{font-size:13px;color:var(--ink-3)}
+.empty{text-align:center;color:var(--ink-3);padding:40px 10px;font-size:14px;line-height:1.6}
+.search{width:100%;height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 14px;font:inherit;background:var(--card);color:var(--ink)}
+
+/* Settings */
+.set{background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.set .r{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--paper-2);font-size:15px;font-weight:600;gap:12px}
+.set .r:last-child{border-bottom:0}
+.set .r small{display:block;font-weight:500;color:var(--ink-3);font-size:12px;margin-top:2px}
+.tg{width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:.2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg.on{background:var(--know)} .tg.on::after{left:23px}
+input[type=range]{accent-color:var(--accent);width:120px}
+
+/* Paywall */
+.pw-head{background:var(--ink);color:#fff;padding:18px 20px 22px;border-radius:0 0 28px 28px;position:relative}
+.pw-close{position:absolute;right:14px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.pw-prev{display:flex;gap:10px;overflow-x:auto;margin:14px -20px 0;padding:0 20px}
+.pw-prev .mini{width:96px;height:128px;border-radius:12px;overflow:hidden;flex:none}
+.pw-prev svg{width:100%;height:100%;display:block}
+.plan{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--card);position:relative}
+.plan.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.plan .radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.plan.sel .radio{border:7px solid var(--accent)}
+.plan .p{margin-left:auto;text-align:right;font-weight:800}
+.plan .p small{display:block;font-weight:600;color:var(--ink-3);font-size:12px}
+.plan .badge{position:absolute;top:-9px;left:46px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px}
+.perk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0;color:#e8e1d6}
+.perk b{color:#fff}
+
+/* Bottom sheet */
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:70;opacity:0;pointer-events:none;transition:.2s}
+.sheet-bg.show{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:24px 24px 0 0;padding:10px 20px 30px;z-index:71;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sheet.show{transform:none}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <span class="tag">INTERACTIVE PROTOTYPE</span>
+  <h1>SignSwipe Korean</h1>
+  <p>Learn Korean from real street signs. Swipe right if you know the word, left if you don't.</p>
+  <ul>
+    <li>Drag a card, or use <kbd>←</kbd> <kbd>→</kbd></li>
+    <li><kbd>↑</kbd> or swipe up to bookmark</li>
+    <li><kbd>Space</kbd> / tap to flip (counts as “hard”)</li>
+    <li><kbd>Z</kbd> undo · <kbd>Enter</kbd> next</li>
+  </ul>
+  <p style="font-size:12px;color:#a59c8f">Sign images are illustrations drawn for this prototype, standing in for real photos. Audio uses the browser's Korean TTS as a placeholder.</p>
+  <div class="jump" id="jump"></div>
+</aside>
+
+<div class="phone" id="phone">
+  <div class="notch"></div>
+  <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+
+  <!-- ONBOARDING -->
+  <section class="screen" id="s-onboarding">
+    <div class="ob-top"><div class="dots" id="obDots"><i class="on"></i><i></i><i></i><i></i></div><button class="link" id="obSkip">Skip</button></div>
+
+    <div class="ob-step on" data-step="0">
+      <div class="logo"><div class="mark">간</div>SignSwipe Korean</div>
+      <div class="hero-stack" id="heroStack"></div>
+      <div class="h1">Read the street before you land.</div>
+      <p class="muted">You can already read Hangul. Now learn what the signs actually mean, one swipe at a time.</p>
+      <div class="spacer"></div>
+      <button class="btn accent" data-ob-next>Get started</button>
+    </div>
+
+    <div class="ob-step" data-step="1">
+      <div class="h1">Learn in which language?</div>
+      <p class="muted">Meanings and examples will be shown in this language.</p>
+      <div style="margin-top:16px" id="langList"></div>
+      <div class="spacer"></div>
+      <button class="btn accent" data-ob-next>Continue</button>
+    </div>
+
+    <div class="ob-step" data-step="2">
+      <div class="h1">Quick check: can you read these out loud?</div>
+      <p class="muted">No need to know the meaning. Just sound them out.</p>
+      <div class="read-row" id="readRow"></div>
+      <div id="readNote" class="muted" style="display:none;background:var(--card);padding:12px 14px;border-radius:14px;font-size:14px">No problem. Hangul takes about a day to learn. We'll link a free Hangul guide in Settings, and you can still continue now.</div>
+      <div class="spacer"></div>
+      <button class="btn accent" data-ob-next>Yes, I can read them</button>
+      <button class="btn ghost" style="margin-top:10px" id="notYet">Not yet</button>
+    </div>
+
+    <div class="ob-step" data-step="3">
+      <div class="h1">When are you going to Korea?</div>
+      <p class="muted">We'll set a daily goal so you know the 300 core signs by then.</p>
+      <input type="date" class="date-input" id="tripDate" style="margin-top:16px">
+      <div class="goal-box" id="goalBox">
+        <div class="muted" style="font-size:13px;font-weight:700">YOUR DAILY GOAL</div>
+        <div><b id="goalNum">10</b> <span style="font-weight:700">new signs / day</span></div>
+        <div class="muted" style="font-size:13px" id="goalWhy">Default pace. Add a trip date to personalize it.</div>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn accent" id="obFinish">Start learning</button>
+      <button class="link" style="margin-top:12px" id="obNoDate">I'm already in Korea / not sure</button>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section class="screen" id="s-home">
+    <div class="top">
+      <div class="logo" style="font-size:16px"><div class="mark" style="width:34px;height:34px;font-size:18px">간</div>SignSwipe</div>
+      <div class="streak"><span>🔥</span><span id="streakNum">3</span></div>
+    </div>
+    <div class="scroll">
+      <div class="today">
+        <div class="deco ko">간판</div>
+        <div style="font-size:13px;font-weight:700;color:#cfc7bb">TODAY</div>
+        <div class="big" id="todayTotal">10 cards</div>
+        <div class="row"><div><b id="todayDue">0</b>to review</div><div><b id="todayNew">10</b>new signs</div><div><b>~3</b>min</div></div>
+        <button class="btn accent" id="startBtn">Start swiping</button>
+      </div>
+      <div class="trip" id="tripRow" style="display:none">✈️ <span id="tripText"></span></div>
+
+      <div class="h2" style="display:flex;justify-content:space-between;align-items:baseline">Decks <span class="muted" style="font-size:13px;font-weight:600">Tap to include</span></div>
+      <div class="diff" id="diffRow"><button data-d="1" class="on">Essential</button><button data-d="2" class="on">Common</button><button data-d="3" class="on">Advanced</button></div>
+      <div class="decks" id="deckGrid"></div>
+
+      <div class="h2">All words</div>
+      <input class="search" id="searchBox" placeholder="Search 한글, romanization, meaning">
+      <div id="searchList" style="margin-top:10px"></div>
+    </div>
+    <nav class="tabbar" data-tab="home"></nav>
+  </section>
+
+  <!-- STUDY -->
+  <section class="screen" id="s-study">
+    <div class="study-top">
+      <button class="iconbtn" id="closeStudy" aria-label="End session"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="progress"><i id="progBar"></i></div>
+      <div class="count" id="progCount">0/10</div>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="actions">
+      <button class="act small" id="undoBtn" aria-label="Undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg></button>
+      <button class="act dont" id="dontBtn" aria-label="Don't know"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="act know" id="knowBtn" aria-label="Know"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+      <button class="act small" id="saveBtn" aria-label="Bookmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="screen" id="s-summary">
+    <div class="scroll" style="padding-top:18px">
+      <div style="text-align:center"><div class="chip">SESSION COMPLETE</div></div>
+      <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--paper-2)" stroke-width="10"/><circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="var(--know)" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" style="transition:stroke-dashoffset 1s ease .2s"/></svg><div class="val"><div><b id="sumPct">0%</b><span>KNEW IT</span></div></div></div>
+      <div class="stats"><div class="stat"><b id="sumCards">0</b><span>swipes</span></div><div class="stat"><b id="sumNew" style="color:var(--accent)">0</b><span>new learned</span></div><div class="stat"><b id="sumTime">0:00</b><span>time</span></div></div>
+      <div class="streak-up"><div class="fire">🔥</div><div><b id="sumStreak">4-day streak!</b><div class="muted" style="font-size:13px">Come back tomorrow to keep it going.</div></div></div>
+      <div class="h2">Practice again</div>
+      <div class="learned" id="sumMissed"></div>
+      <div class="h2">Next review</div>
+      <div class="muted" id="sumNext"></div>
+      <div style="height:20px"></div>
+      <button class="btn accent" id="sumDone">Done</button>
+      <button class="btn ghost" style="margin-top:10px" id="sumMore">Keep practicing (free mode)</button>
+    </div>
+  </section>
+
+  <!-- SAVED -->
+  <section class="screen" id="s-saved">
+    <div class="scroll">
+      <div class="h1">Saved</div>
+      <div class="seg" id="savedSeg"><button class="on" data-k="bm">Bookmarks</button><button data-k="miss">Often missed</button></div>
+      <div id="savedList"></div>
+      <button class="btn" id="practiceSaved" style="margin-top:8px">Practice these</button>
+      <p class="muted" style="font-size:12px;text-align:center">Practice mode doesn't change your review schedule.</p>
+    </div>
+    <nav class="tabbar" data-tab="saved"></nav>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen" id="s-settings">
+    <div class="scroll">
+      <div class="h1">Settings</div>
+      <div class="h2">Learning</div>
+      <div class="set">
+        <div class="r"><div>Daily new signs<small>From your trip date or your choice</small></div><div style="display:flex;align-items:center;gap:8px"><button class="iconbtn" style="width:32px;height:32px" data-goal="-1">−</button><b id="setGoal">10</b><button class="iconbtn" style="width:32px;height:32px" data-goal="1">+</button></div></div>
+        <div class="r"><div>Target memory<small>Higher means more reviews</small></div><div style="display:flex;align-items:center;gap:8px"><input type="range" min="80" max="95" value="90" id="retention"><b id="retVal" style="width:36px">90%</b></div></div>
+        <div class="r"><div>Auto-play pronunciation<small>Speak the word when a card appears</small></div><button class="tg" data-set="autoAudio"></button></div>
+        <div class="r"><div>Haptics</div><button class="tg on" data-set="haptics"></button></div>
+        <div class="r"><div>Daily reminder<small>8:00 PM</small></div><button class="tg" data-set="reminder"></button></div>
+      </div>
+      <div class="h2">Account</div>
+      <div class="set">
+        <div class="r"><div>Guest account<small>Link to keep progress across devices</small></div><button class="chip" id="linkAcc">Link</button></div>
+        <div class="r"><div>Premium<small id="premState">Free plan</small></div><button class="chip" data-go="paywall">Upgrade</button></div>
+        <div class="r"><div>Restore purchases</div><button class="chip" id="restore">Restore</button></div>
+        <div class="r"><div>Meaning language</div><b>English</b></div>
+        <div class="r"><div style="color:var(--dont)">Delete account & data</div><button class="chip" id="delAcc">Delete</button></div>
+      </div>
+      <button class="btn ghost" id="resetProto">Reset prototype</button>
+    </div>
+    <nav class="tabbar" data-tab="settings"></nav>
+  </section>
+
+  <!-- PAYWALL -->
+  <section class="screen" id="s-paywall" style="background:var(--paper)">
+    <div class="pw-head">
+      <button class="pw-close" id="pwClose" aria-label="Close">✕</button>
+      <div class="chip" style="background:var(--accent);color:#fff">PREMIUM</div>
+      <div class="h1" style="color:#fff;margin-top:10px" id="pwTitle">Unlock every street in Korea</div>
+      <div class="perk">✓ <span><b>All 7 decks</b> · 300+ signs, more every month</span></div>
+      <div class="perk">✓ <span><b>Unlimited</b> new signs per day</span></div>
+      <div class="perk">✓ <span><b>Offline packs</b> for when roaming is off</span></div>
+      <div class="pw-prev" id="pwPrev"></div>
+    </div>
+    <div class="scroll" style="padding-top:18px">
+      <button class="plan" data-plan="trip"><span class="radio"></span><span><b>Trip Pass</b><br><small class="muted" style="font-size:12px">30 days · no auto-renew</small></span><span class="p">$6.99<small>one time</small></span></button>
+      <button class="plan sel" data-plan="year"><span class="badge">BEST VALUE</span><span class="radio"></span><span><b>Yearly</b><br><small class="muted" style="font-size:12px">$2.50 / month</small></span><span class="p">$29.99<small>per year</small></span></button>
+      <button class="plan" data-plan="month"><span class="radio"></span><span><b>Monthly</b></span><span class="p">$4.99<small>per month</small></span></button>
+      <button class="btn accent" id="buyBtn" style="margin-top:6px">Continue</button>
+      <div style="display:flex;justify-content:center;gap:18px;margin-top:12px"><button class="link" id="restore2">Restore purchases</button><span class="link">Terms</span><span class="link">Privacy</span></div>
+    </div>
+  </section>
+
+  <!-- report sheet -->
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" id="sheet">
+    <div class="grab"></div>
+    <div style="font-weight:800;font-size:18px;margin-bottom:12px">Report this card</div>
+    <div id="reasonList"></div>
+    <button class="btn" id="sendReport" disabled style="margin-top:6px">Send report</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* =========================================================
+   CONTENT: decks + cards (prototype subset of the 300-card MVP)
+   ========================================================= */
+const DECKS = [
+  {id:'eat',      name:'Eat & Drink',    ko:'먹기',     tier:'free',    total:70},
+  {id:'health',   name:'Health & Help',  ko:'건강·응급', tier:'free',    total:30},
+  {id:'signs',    name:'Signs & Warnings',ko:'표지·경고', tier:'free',    total:30},
+  {id:'shop',     name:'Shopping',       ko:'쇼핑',     tier:'premium', total:50},
+  {id:'services', name:'Daily Services', ko:'생활 서비스',tier:'premium', total:50},
+  {id:'transport',name:'Getting Around', ko:'교통',     tier:'premium', total:40},
+  {id:'fun',      name:'Fun & Nightlife',ko:'놀거리',   tier:'premium', total:30},
+];
+
+const CARDS = [
+  // eat
+  {id:'c01',deck:'eat',ko:'식당',rom:'sikdang',en:'restaurant',tags:['place','Sino-Korean'],d:1,exk:'이 근처에 식당 있어요?',exe:'Is there a restaurant around here?',tip:'Often paired with what they serve, e.g. 한식당 (Korean restaurant), 중식당 (Chinese).',
+    sign:{style:'panel',bg:'#0f4c81',fg:'#fff',wall:'#d8cbb6',font:'Black Han Sans',sub:'한식 · 백반',region:'Seoul, Jongno-gu'}},
+  {id:'c02',deck:'eat',ko:'분식',rom:'bunsik',en:'Korean snack food (tteokbokki, gimbap…)',tags:['food','Sino-Korean'],d:1,exk:'분식집에서 떡볶이 먹자.',exe:"Let's eat tteokbokki at the snack shop.",tip:'A 분식집 is a cheap, fast casual spot. Great for solo travelers.',
+    sign:{style:'panel',bg:'#ffd23f',fg:'#d62828',wall:'#f2e6d0',font:'Jua',sub:'떡볶이 · 김밥 · 라면',region:'Busan, Jung-gu'}},
+  {id:'c03',deck:'eat',ko:'국밥',rom:'gukbap',en:'rice in hot soup',tags:['food','native'],d:2,exk:'돼지국밥 하나 주세요.',exe:'One pork gukbap, please.',tip:'Busan is famous for 돼지국밥 (pork gukbap). Many places open early and late.',
+    sign:{style:'vertical',bg:'#7a1f1f',fg:'#fff3d6',wall:'#cbb79a',font:'Nanum Myeongjo',region:'Busan, Seomyeon'}},
+  {id:'c04',deck:'eat',ko:'치킨',rom:'chikin',en:'fried chicken',tags:['food','loanword'],d:1,exk:'치킨에 맥주 어때요?',exe:'How about chicken and beer?',tip:'치킨 + 맥주 = 치맥, a classic night out. Most shops deliver.',
+    sign:{style:'panel',bg:'#ff7a00',fg:'#fff',wall:'#e9dccb',font:'Do Hyeon',sub:'후라이드 · 양념',region:'Daegu, Dongseong-ro'}},
+  {id:'c05',deck:'eat',ko:'호프',rom:'hopeu',en:'pub, beer bar',tags:['place','loanword'],d:2,exk:'퇴근하고 호프 한잔 해요.',exe:"Let's grab a beer after work.",tip:"From German 'Hof'. Expect draft beer and anju (bar snacks).",
+    sign:{style:'neon',fg:'#ffcc33',glow:'#ffb300',wall:'#16131c',font:'Black Han Sans',region:'Seoul, Euljiro'}},
+  // health
+  {id:'c06',deck:'health',ko:'약국',rom:'yakguk',en:'pharmacy',tags:['place','Sino-Korean','essential'],d:1,exk:'근처에 약국 있어요?',exe:'Is there a pharmacy nearby?',tip:"Look for 藥 or a green cross. At night, look for '휴일지킴이 약국' (on-duty pharmacy).",
+    sign:{style:'panel',bg:'#ffffff',fg:'#0b7a3e',wall:'#d9cfc0',font:'Black Han Sans',icon:'cross',iconColor:'#0b7a3e',border:'#0b7a3e',region:'Busan, Haeundae-gu'}},
+  {id:'c07',deck:'health',ko:'병원',rom:'byeongwon',en:'hospital, clinic',tags:['place','Sino-Korean','essential'],d:1,exk:'병원에 가야 돼요.',exe:'I need to go to the hospital.',tip:'Small clinics are 의원; big hospitals often have 응급실 (ER).',
+    sign:{style:'panel',bg:'#1b6fb5',fg:'#fff',wall:'#e3e0da',font:'Noto Sans KR',weight:900,icon:'plus',iconColor:'#fff',sub:'내과 · 소아과',region:'Gwangju, Seo-gu'}},
+  {id:'c08',deck:'health',ko:'치과',rom:'chigwa',en:'dentist',tags:['place','Sino-Korean'],d:2,exk:'이가 아파서 치과에 가요.',exe:"My tooth hurts, so I'm going to the dentist.",tip:'과 (gwa) means a medical department: 안과 eye, 피부과 skin.',
+    sign:{style:'panel',bg:'#e9f6ff',fg:'#0a5aa8',wall:'#cfd6dc',font:'Do Hyeon',border:'#0a5aa8',icon:'tooth',iconColor:'#0a5aa8',region:'Seoul, Mapo-gu'}},
+  // signs
+  {id:'c09',deck:'signs',ko:'금연',rom:'geumyeon',en:'no smoking',tags:['sign','Sino-Korean','essential'],d:1,exk:'여기는 금연 구역이에요.',exe:'This is a no-smoking area.',tip:'Fines apply in many public areas. Smoking zones say 흡연구역.',
+    sign:{style:'plate',bg:'#ffffff',fg:'#c1121f',wall:'#bfb5a8',font:'Noto Sans KR',weight:900,icon:'nosmoke',region:'Jeju-si'}},
+  {id:'c10',deck:'signs',ko:'화장실',rom:'hwajangsil',en:'restroom, toilet',tags:['sign','Sino-Korean','essential'],d:1,exk:'화장실이 어디예요?',exe:'Where is the restroom?',tip:'Public restrooms are free and common in subway stations.',
+    sign:{style:'plate',bg:'#1f3b57',fg:'#ffffff',wall:'#d6d1c9',font:'Noto Sans KR',weight:900,icon:'wc',region:'Seoul Station'}},
+  {id:'c11',deck:'signs',ko:'영업중',rom:'yeongeopjung',en:'open (for business)',tags:['sign','Sino-Korean'],d:2,exk:'아직 영업중이에요?',exe:'Are you still open?',tip:"The opposite is 영업종료 or 준비중 (preparing, i.e. closed for now).",
+    sign:{style:'neon',fg:'#ff4d6d',glow:'#ff2e63',wall:'#1a1418',font:'Do Hyeon',region:'Daejeon'}},
+  // shop
+  {id:'c12',deck:'shop',ko:'편의점',rom:'pyeonuijeom',en:'convenience store',tags:['place','Sino-Korean'],d:1,exk:'편의점에서 물 샀어요.',exe:'I bought water at the convenience store.',tip:'Open 24/7, with ATMs, T-money top-up, and microwaves for instant food.',
+    sign:{style:'panel',bg:'#3b2a8c',fg:'#fff',wall:'#e6e2dc',font:'Noto Sans KR',weight:900,sub:'24시',region:'Seoul, Gangnam-gu'}},
+  {id:'c13',deck:'shop',ko:'철물점',rom:'cheolmuljeom',en:'hardware store',tags:['place','Sino-Korean'],d:3,exk:'철물점에서 못을 샀어요.',exe:'I bought nails at the hardware store.',tip:'점 (jeom) means shop: 서점 bookstore, 상점 store.',
+    sign:{style:'vertical',bg:'#2d6a4f',fg:'#ffffff',wall:'#b9ab95',font:'Black Han Sans',region:'Incheon, Jung-gu'}},
+  // services
+  {id:'c14',deck:'services',ko:'세탁소',rom:'setakso',en:'laundry, dry cleaner',tags:['place','Sino-Korean'],d:2,exk:'세탁소에 코트를 맡겼어요.',exe:'I left my coat at the dry cleaner.',tip:'Self-service laundromats say 빨래방 or 코인세탁.',
+    sign:{style:'panel',bg:'#e8f1f8',fg:'#14507a',wall:'#d3c6b2',font:'Do Hyeon',border:'#14507a',region:'Suwon'}},
+  {id:'c15',deck:'services',ko:'부동산',rom:'budongsan',en:'real estate agency',tags:['place','Sino-Korean'],d:2,exk:'부동산에서 원룸을 찾았어요.',exe:'I found a studio through a real estate agent.',tip:'Useful for longer stays: they handle 원룸 (studio) and 월세 (monthly rent).',
+    sign:{style:'panel',bg:'#ffffff',fg:'#a4161a',wall:'#cdbfa8',font:'Black Han Sans',border:'#a4161a',sub:'공인중개사',region:'Daegu, Suseong-gu'}},
+  {id:'c16',deck:'services',ko:'미용실',rom:'miyongsil',en:'hair salon',tags:['place','Sino-Korean'],d:1,exk:'미용실에서 머리 잘랐어요.',exe:'I got a haircut at the hair salon.',tip:"Many salons use English 'HAIR' on signs; barbershops are 이발소.",
+    sign:{style:'panel',bg:'#1d1d1d',fg:'#f5c6d6',wall:'#e8ddd2',font:'Jua',sub:'HAIR',region:'Seoul, Hongdae'}},
+  // transport
+  {id:'c17',deck:'transport',ko:'출구',rom:'chulgu',en:'exit',tags:['sign','Sino-Korean','essential'],d:1,exk:'3번 출구로 나오세요.',exe:'Come out of Exit 3.',tip:'Directions in Korea are often given by subway exit number.',
+    sign:{style:'street',bg:'#f6c90e',fg:'#111',num:'3',region:'Seoul, City Hall Stn.'}},
+  {id:'c18',deck:'transport',ko:'정류장',rom:'jeongnyujang',en:'(bus) stop',tags:['place','Sino-Korean'],d:2,exk:'다음 정류장에서 내려요.',exe:"I'm getting off at the next stop.",tip:'Pronounced jeong-nyu-jang: ㅇ+ㄹ becomes ㅇ+ㄴ.',
+    sign:{style:'street',bg:'#1d4ea3',fg:'#fff',num:'🚌',region:'Gyeongju'}},
+  // fun
+  {id:'c19',deck:'fun',ko:'노래방',rom:'noraebang',en:'karaoke room',tags:['place','native+Sino'],d:1,exk:'노래방 가서 노래하자!',exe:"Let's go sing at karaoke!",tip:'방 (bang) = room. You rent a private room by the hour.',
+    sign:{style:'neon',fg:'#5ce1e6',glow:'#00c2ff',wall:'#120f1e',font:'Jua',region:'Busan, Seomyeon'}},
+  {id:'c20',deck:'fun',ko:'찜질방',rom:'jjimjilbang',en:'Korean bathhouse & sauna',tags:['place','native+Sino'],d:2,exk:'찜질방에서 하룻밤 잤어요.',exe:'I spent a night at the jjimjilbang.',tip:'Open 24h, cheap, and some travelers sleep there. Look for ♨.',
+    sign:{style:'vertical',bg:'#c1121f',fg:'#fff',wall:'#d8c9b3',font:'Black Han Sans',region:'Seoul, Yongsan-gu'}},
+];
+
+/* =========================================================
+   SIGN ILLUSTRATIONS (SVG). Each returns {svg, box}
+   box = highlight region, normalized 0..1 (SRS: highlight_box)
+   ========================================================= */
+const W=600,H=800;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function fitSize(text,maxW,max){return Math.min(max, maxW/Math.max(1,[...text].length*1.02))}
+
+function storefront(id,yTop){
+  // glass storefront + sidewalk
+  return `
+  <rect x="0" y="${yTop}" width="600" height="${720-yTop}" fill="#2b2a2a"/>
+  <rect x="30" y="${yTop+18}" width="330" height="${700-yTop-36}" fill="url(#glass${id})"/>
+  <rect x="380" y="${yTop+18}" width="190" height="${700-yTop-18}" fill="url(#glass${id})" opacity=".85"/>
+  <rect x="470" y="${yTop+18}" width="6" height="${700-yTop-18}" fill="#2b2a2a"/>
+  <path d="M60 ${yTop+40} L170 ${yTop+40} L90 ${700-20} L30 ${700-20} Z" fill="#fff" opacity=".08"/>
+  <path d="M410 ${yTop+40} L450 ${yTop+40} L400 ${700} L380 ${700} Z" fill="#fff" opacity=".07"/>
+  <rect x="0" y="720" width="600" height="80" fill="#9a958e"/>
+  ${Array.from({length:7},(_,i)=>`<rect x="${i*90-10}" y="722" width="86" height="78" fill="#a8a39b"/>`).join('')}`;
+}
+function windows(wall){
+  let s='';for(let i=0;i<4;i++){s+=`<rect x="${40+i*140}" y="30" width="100" height="110" rx="4" fill="#5a6773" opacity=".55"/><rect x="${40+i*140}" y="30" width="100" height="110" rx="4" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="4"/>`}
+  return s;
+}
+function defs(id){
+  return `<defs>
+    <linearGradient id="glass${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb7c6"/><stop offset=".55" stop-color="#5f7787"/><stop offset="1" stop-color="#3c4d58"/></linearGradient>
+    <linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5ec"/><stop offset="1" stop-color="#dcebf5"/></linearGradient>
+    <filter id="blur${id}"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow${id}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="shade${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+  </defs>`;
+}
+function icon(kind,cx,cy,r,color){
+  if(kind==='cross') return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"/><rect x="${cx-r*.18}" y="${cy-r*.62}" width="${r*.36}" height="${r*1.24}" fill="#fff"/><rect x="${cx-r*.62}" y="${cy-r*.18}" width="${r*1.24}" height="${r*.36}" fill="#fff"/>`;
+  if(kind==='plus') return `<rect x="${cx-r*.2}" y="${cy-r*.7}" width="${r*.4}" height="${r*1.4}" fill="#e63946"/><rect x="${cx-r*.7}" y="${cy-r*.2}" width="${r*1.4}" height="${r*.4}" fill="#e63946"/><circle cx="${cx}" cy="${cy}" r="${r*.95}" fill="none" stroke="${color}" stroke-width="6"/>`;
+  if(kind==='tooth') return `<path d="M${cx-r*.6} ${cy-r*.5} q${r*.6} -${r*.45} ${r*1.2} 0 q${r*.15} ${r*.6} -${r*.2} ${r*1.25} q-${r*.15} ${r*.15} -${r*.25} -${r*.15} l-${r*.15} -${r*.45} l-${r*.15} ${r*.45} q-${r*.1} ${r*.3} -${r*.25} ${r*.15} q-${r*.35} -${r*.65} -${r*.2} -${r*1.25}z" fill="none" stroke="${color}" stroke-width="7" stroke-linejoin="round"/>`;
+  return '';
+}
+
+function makeSign(c){
+  const s=c.sign,id='__ID__'; let svg='',box;
+  const font=`font-family="${s.font||'Black Han Sans'}, 'Noto Sans KR'" font-weight="${s.weight||400}"`;
+  if(s.style==='panel'){
+    const bx=36,by=168,bw=528,bh=184;
+    const hasIcon=!!s.icon; const tx0=hasIcon?bx+150:bx+30, tw=hasIcon?bw-180:bw-60;
+    const fs=fitSize(c.ko,tw,s.sub?112:138),L=fs*[...c.ko].length*.94; const tcx=tx0+tw/2, tcy=by+bh/2+fs*.36+(s.sub?-8:0);
+    svg+=`<rect width="600" height="800" fill="${s.wall}"/>${windows()}`;
+    svg+=`<rect x="0" y="150" width="600" height="220" fill="rgba(0,0,0,.08)"/>`;
+    svg+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="${s.bg}"/>`;
+    if(s.border) svg+=`<rect x="${bx+10}" y="${by+10}" width="${bw-20}" height="${bh-20}" rx="4" fill="none" stroke="${s.border}" stroke-width="5"/>`;
+    if(hasIcon) svg+=icon(s.icon,bx+86,by+bh/2,58,s.iconColor);
+    svg+=`<text x="${tcx}" y="${tcy}" text-anchor="middle" font-size="${fs}" textLength="${L}" lengthAdjust="spacingAndGlyphs" ${font} fill="${s.fg}">${esc(c.ko)}</text>`;
+    if(s.sub) svg+=`<text x="${tcx}" y="${by+bh-20}" text-anchor="middle" font-size="24" font-family="Noto Sans KR" font-weight="700" fill="${s.fg}" opacity=".85">${esc(s.sub)}</text>`;
+    svg+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="url(#shade${id})"/>`;
+    // privacy: phone number blurred (content policy D-5)
+    svg+=`<g filter="url(#blur${id})"><rect x="150" y="372" width="300" height="34" rx="4" fill="#fff" opacity=".9"/><text x="300" y="398" text-anchor="middle" font-size="24" font-family="Noto Sans KR" font-weight="700" fill="#333">☎ 051-742-0000</text></g>`;
+    svg+=storefront(id,420);
+    box={x:(tcx-L/2-14)/W,y:(tcy-fs*.92-8)/H,w:(L+28)/W,h:(fs*1.08+12)/H};
+  }
+  else if(s.style==='vertical'){
+    const chars=[...c.ko]; const vx=350,vy=96,vw=124,vh=Math.max(400,chars.length*118+50);
+    const fs=Math.min(100,(vh-50)/chars.length*.86);
+    svg+=`<rect width="600" height="800" fill="${s.wall}"/>${windows()}`;
+    svg+=storefront(id,430).replace('<rect x="380"','<rect x="380" opacity="0"');
+    svg+=`<rect x="0" y="380" width="600" height="40" fill="rgba(0,0,0,.12)"/>`;
+    svg+=`<rect x="${vx-26}" y="${vy+30}" width="26" height="12" fill="#555"/><rect x="${vx-26}" y="${vy+vh-50}" width="26" height="12" fill="#555"/>`;
+    svg+=`<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="10" fill="${s.bg}"/><rect x="${vx+8}" y="${vy+8}" width="${vw-16}" height="${vh-16}" rx="6" fill="none" stroke="${s.fg}" stroke-opacity=".5" stroke-width="3"/>`;
+    chars.forEach((ch,i)=>{svg+=`<text x="${vx+vw/2}" y="${vy+40+(i+1)*((vh-60)/chars.length)-10}" text-anchor="middle" font-size="${fs}" ${font} fill="${s.fg}">${esc(ch)}</text>`});
+    svg+=`<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="10" fill="url(#shade${id})"/>`;
+    svg+=`<rect x="40" y="200" width="320" height="120" rx="6" fill="#efe6d4" opacity=".9"/><g filter="url(#blur${id})"><text x="200" y="275" text-anchor="middle" font-size="46" font-family="Black Han Sans" fill="#555">○○ 상회</text></g>`;
+    box={x:(vx-6)/W,y:(vy-6)/H,w:(vw+12)/W,h:(vh+12)/H};
+  }
+  else if(s.style==='neon'){
+    const fs=fitSize(c.ko,480,150),L=fs*[...c.ko].length*.94; const cy=330;
+    svg+=`<rect width="600" height="800" fill="${s.wall}"/>`;
+    for(let i=0;i<14;i++) svg+=`<rect x="0" y="${i*60}" width="600" height="2" fill="#fff" opacity=".03"/>`;
+    svg+=`<rect x="44" y="${cy-fs-40}" width="512" height="${fs+110}" rx="26" fill="none" stroke="${s.glow}" stroke-width="5" opacity=".9" filter="url(#glow${id})"/>`;
+    svg+=`<text x="300" y="${cy}" text-anchor="middle" font-size="${fs}" textLength="${L}" lengthAdjust="spacingAndGlyphs" ${font} fill="none" stroke="${s.fg}" stroke-width="7" filter="url(#glow${id})">${esc(c.ko)}</text>`;
+    svg+=`<text x="300" y="${cy}" text-anchor="middle" font-size="${fs}" textLength="${L}" lengthAdjust="spacingAndGlyphs" ${font} fill="#fff" opacity=".9">${esc(c.ko)}</text>`;
+    svg+=`<text x="300" y="${cy+58}" text-anchor="middle" font-size="26" font-family="Noto Sans KR" font-weight="700" fill="${s.fg}" opacity=".75" letter-spacing="8">2F · 24H</text>`;
+    // street at night
+    svg+=`<rect x="0" y="560" width="600" height="240" fill="#0b0a0f"/><rect x="60" y="590" width="200" height="150" fill="${s.glow}" opacity=".12"/><rect x="340" y="590" width="200" height="150" fill="#fff" opacity=".05"/>`;
+    svg+=`<ellipse cx="300" cy="780" rx="260" ry="20" fill="${s.glow}" opacity=".15"/>`;
+    box={x:(300-L/2-14)/W,y:(cy-fs*.92-8)/H,w:(L+28)/W,h:(fs*1.08+12)/H};
+  }
+  else if(s.style==='street'){
+    svg+=`<rect width="600" height="800" fill="url(#sky${id})"/>`;
+    svg+=`<rect x="0" y="470" width="600" height="330" fill="#7c858c"/><rect x="0" y="470" width="600" height="14" fill="#5e666c"/>`;
+    for(let i=0;i<5;i++) svg+=`<rect x="${20+i*120}" y="${300+ (i%2)*40}" width="90" height="${170-(i%2)*40}" fill="#b9c2c9"/>`;
+    svg+=`<rect x="290" y="300" width="20" height="500" fill="#444"/>`;
+    svg+=`<rect x="70" y="150" width="460" height="200" rx="18" fill="${s.bg}"/><rect x="70" y="150" width="460" height="200" rx="18" fill="url(#shade${id})"/>`;
+    const fs=fitSize(c.ko,290,130),L=fs*[...c.ko].length*.94;
+    svg+=`<circle cx="160" cy="250" r="62" fill="${s.fg}"/><text x="160" y="${250+(s.num.length>1?20:38)}" text-anchor="middle" font-size="${s.num.length>1?60:104}" font-family="Noto Sans KR" font-weight="900" fill="${s.bg}">${esc(s.num)}</text>`;
+    svg+=`<text x="${245+150}" y="${250+fs*.36}" text-anchor="middle" font-size="${fs}" textLength="${L}" lengthAdjust="spacingAndGlyphs" font-family="Noto Sans KR" font-weight="900" fill="${s.fg}">${esc(c.ko)}</text>`;
+    box={x:(395-L/2-14)/W,y:(250+fs*.36-fs*.92-8)/H,w:(L+28)/W,h:(fs*1.08+12)/H};
+  }
+  else if(s.style==='plate'){
+    svg+=`<rect width="600" height="800" fill="${s.wall}"/>`;
+    for(let y=0;y<800;y+=80) for(let x=(y/80%2)*60;x<600;x+=120) svg+=`<rect x="${x}" y="${y}" width="118" height="78" fill="#000" opacity=".035"/>`;
+    svg+=`<rect x="128" y="150" width="344" height="460" rx="20" fill="#00000022" transform="translate(6 8)"/><rect x="128" y="150" width="344" height="460" rx="20" fill="${s.bg}"/>`;
+    if(s.icon==='nosmoke'){svg+=`<rect x="210" y="262" width="180" height="34" rx="4" fill="#222"/><rect x="360" y="262" width="30" height="34" fill="#e85d04"/><path d="M380 250 q10-30 -5-50" stroke="#888" stroke-width="5" fill="none"/><circle cx="300" cy="280" r="100" fill="none" stroke="${s.fg}" stroke-width="18"/><line x1="230" y1="210" x2="370" y2="350" stroke="${s.fg}" stroke-width="18"/>`}
+    if(s.icon==='wc'){svg+=`<circle cx="245" cy="215" r="22" fill="#fff"/><rect x="223" y="245" width="44" height="100" rx="12" fill="#fff"/><circle cx="355" cy="215" r="22" fill="#fff"/><path d="M325 245 h60 l18 90 h-96z" fill="#fff"/><rect x="298" y="200" width="4" height="150" fill="#fff" opacity=".6"/>`}
+    const fs=fitSize(c.ko,280,110),L=fs*[...c.ko].length*.94;
+    svg+=`<text x="300" y="${500+fs*.36}" text-anchor="middle" font-size="${fs}" textLength="${L}" lengthAdjust="spacingAndGlyphs" ${font} fill="${s.fg==='#ffffff'?'#fff':s.fg}">${esc(c.ko)}</text>`;
+    svg+=`<text x="300" y="580" text-anchor="middle" font-size="22" font-family="Noto Sans KR" font-weight="700" fill="${s.icon==='wc'?'#fff':'#666'}" opacity=".6">${s.icon==='wc'?'→ 20m':'과태료 10만원'}</text>`;
+    box={x:(300-L/2-14)/W,y:(500+fs*.36-fs*.92-8)/H,w:(L+28)/W,h:(fs*1.08+12)/H};
+  }
+  const X=box.x*W,Y=box.y*H,BW=box.w*W,BH=box.h*H;
+  svg+=`<path class="dim" fill-rule="evenodd" fill="rgba(0,0,0,.45)" d="M0 0H600V800H0Z M${X} ${Y}h${BW}v${BH}h-${BW}Z"/>`;
+  svg+=`<rect class="hlr" x="${X}" y="${Y}" width="${BW}" height="${BH}" rx="10" fill="none" stroke="#ff5a36" stroke-width="6"/>`;
+  return {svg:`<svg class="sign" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Photo of a Korean sign">${defs(id)}${svg}</svg>`, box};
+}
+let uid=0;
+CARDS.forEach(c=>{const r=makeSign(c);c.svgT=r.svg;c.box=r.box;
+  // unique gradient/filter ids per instance: refs into hidden screens would break rendering
+  Object.defineProperty(c,'svg',{get(){return this.svgT.replaceAll('__ID__','u'+(++uid))}})});
+function cropSvg(c){ // 2:1 crop centered on the highlight, for the card back
+  const b=c.box,cy=(b.y+b.h/2)*800,ch=Math.max(300,b.h*800+60);
+  const cw=ch*2,x0=ch>300?(b.x+b.w/2)*600-cw/2:0,y0=Math.max(0,Math.min(800-ch,cy-ch/2));
+  return {svg:c.svg.replace('viewBox="0 0 600 800"',`viewBox="${x0} ${y0} ${cw} ${ch}"`),y0};
+}
+const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const deckById=Object.fromEntries(DECKS.map(d=>[d.id,d]));
+
+/* =========================================================
+   STATE (per-viewer convenience only; prototype)
+   ========================================================= */
+const DEFAULT={onboarded:false,lang:'en',trip:null,dailyNew:10,streak:3,lastDay:null,premium:false,
+  selected:['eat','health','signs'],diff:[1,2,3],cs:{},bookmarks:[],misses:{},
+  settings:{autoAudio:false,haptics:true,reminder:false,retention:90}};
+let S;
+function load(){try{S=Object.assign(structuredClone(DEFAULT),JSON.parse(localStorage.getItem('signswipe')||'{}'))}catch(e){S=structuredClone(DEFAULT)}}
+function save(){try{localStorage.setItem('signswipe',JSON.stringify(S))}catch(e){}}
+load();
+const DAY=864e5;
+function today(){const d=new Date(Date.now()-4*3600e3);d.setHours(0,0,0,0);return d.getTime()} // day boundary 4 AM (FR-SR-05)
+function unlocked(deckId){return deckById[deckId].tier==='free'||S.premium}
+
+/* Simplified scheduler (stand-in for FSRS, FR-SR-01..06) */
+function schedule(id,rating){
+  const st=S.cs[id]||{reps:0,lapses:0,ivl:0,due:0,streak:0,mastered:false};
+  const r=S.settings.retention/100, k=(1-r)*10; // higher retention -> shorter intervals
+  if(rating===1){st.lapses++;st.ivl=1;st.streak=0}
+  else if(rating===2){st.ivl=Math.max(1,Math.round((st.ivl||1)*1.2));st.streak=0}
+  else {st.ivl=st.ivl?Math.round(st.ivl*2.5*(1+ (0.9-r)*3)):3;st.streak++}
+  st.reps++;st.due=today()+st.ivl*DAY;st.mastered=st.streak>=3&&st.ivl>60;
+  S.cs[id]=st;return st;
+}
+
+/* =========================================================
+   NAV
+   ========================================================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let prevScreen='home';
+function go(name){
+  const cur=$('.screen.active'); if(cur) prevScreen=cur.id.slice(2);
+  $$('.screen').forEach(x=>x.classList.remove('active'));
+  $('#s-'+name).classList.add('active');
+  if(name==='home') renderHome();
+  if(name==='saved') renderSaved();
+  if(name==='settings') renderSettings();
+  if(name==='paywall') renderPaywall();
+}
+const TABS=[['home','Learn','<path d="M4 6h10v14H4zM14 4h6v14" stroke-linejoin="round"/>'],['saved','Saved','<path d="M6 3h12v18l-6-4-6 4z" stroke-linejoin="round"/>'],['settings','Settings','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>']];
+$$('.tabbar').forEach(t=>{t.innerHTML=TABS.map(([k,l,p])=>`<button data-go="${k}" class="${t.dataset.tab===k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${p}</svg>${l}</button>`).join('')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+function haptic(ms=12){if(S.settings.haptics&&navigator.vibrate)navigator.vibrate(ms)}
+function speak(text,btn){
+  try{const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.85;
+    const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));if(v)u.voice=v;
+    if(btn){btn.classList.add('playing');u.onend=()=>btn.classList.remove('playing')}
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){toast('Audio not available in this browser')}
+}
+
+/* =========================================================
+   ONBOARDING
+   ========================================================= */
+let obStep=0;
+function obShow(n){obStep=n;$$('.ob-step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));$$('#obDots i').forEach((d,i)=>d.classList.toggle('on',i<=n))}
+$$('[data-ob-next]').forEach(b=>b.onclick=()=>obShow(obStep+1));
+$('#obSkip').onclick=finishOnboarding;
+$('#heroStack').innerHTML=[['c06',-8,10,20],['c19',6,170,6],['c17',-2,90,60]].map(([id,r,l,t])=>`<div class="mini" style="left:${l}px;top:${t}px;transform:rotate(${r}deg)">${byId[id].svg}</div>`).join('');
+const LANGS=[['🇺🇸','English',1],['🇯🇵','日本語',0],['🇨🇳','简体中文',0],['🇻🇳','Tiếng Việt',0],['🇮🇩','Bahasa Indonesia',0]];
+$('#langList').innerHTML=LANGS.map(([f,n,on],i)=>`<button class="opt ${i===0?'sel':''} ${on?'':'soon'}" ${on?'':'disabled'}><span class="flag">${f}</span>${n}${on?'':'<span class="soon-tag">COMING SOON</span>'}</button>`).join('');
+$('#readRow').innerHTML=['c12','c01','c09'].map(id=>`<div class="mini">${byId[id].svg}</div>`).join('');
+$('#notYet').onclick=()=>{$('#readNote').style.display='block';$('#notYet').style.display='none';$('[data-step="2"] [data-ob-next]').textContent='Continue anyway'};
+const minDate=new Date(Date.now()+DAY).toISOString().slice(0,10);$('#tripDate').min=minDate;
+$('#tripDate').oninput=e=>{
+  const days=Math.ceil((new Date(e.target.value)-today())/DAY);
+  if(!(days>0))return;
+  const g=Math.min(30,Math.max(5,Math.ceil(300/days))); // FR-PG-03
+  $('#goalNum').textContent=g;
+  $('#goalWhy').textContent=`${days} days to go · ${g*days>=300?'all 300 core signs before you land':'covers '+g*days+' of 300 signs; the rest during your trip'}`;
+};
+$('#obFinish').onclick=()=>{const v=$('#tripDate').value;if(v){S.trip=v;S.dailyNew=+$('#goalNum').textContent}finishOnboarding()};
+$('#obNoDate').onclick=finishOnboarding;
+function finishOnboarding(){S.onboarded=true;save();go('home')}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+function poolCards(){return CARDS.filter(c=>S.selected.includes(c.deck)&&unlocked(c.deck)&&S.diff.includes(c.d))}
+function dueCards(){const t=today();return poolCards().filter(c=>S.cs[c.id]&&S.cs[c.id].due<=t)}
+function newCards(){return poolCards().filter(c=>!S.cs[c.id])}
+function renderHome(){
+  $('#streakNum').textContent=S.streak;
+  const due=dueCards().length,nw=Math.min(newCards().length,S.dailyNew);
+  $('#todayDue').textContent=due;$('#todayNew').textContent=nw;
+  $('#todayTotal').textContent=(due+nw)?`${due+nw} cards`:'All done 🎉';
+  $('#startBtn').textContent=(due+nw)?'Start swiping':'Free practice';
+  if(S.trip){const d=Math.ceil((new Date(S.trip)-today())/DAY);$('#tripRow').style.display='flex';$('#tripText').innerHTML=d>0?`<b>${d} days</b> until Korea · goal ${S.dailyNew} new/day`:`You're in Korea! Keep spotting signs.`}
+  else $('#tripRow').style.display='none';
+  $$('#diffRow button').forEach(b=>b.classList.toggle('on',S.diff.includes(+b.dataset.d)));
+  $('#deckGrid').innerHTML=DECKS.map(d=>{
+    const cs=CARDS.filter(c=>c.deck===d.id);const sample=cs[0];
+    const m=cs.filter(c=>S.cs[c.id]&&S.cs[c.id].streak>=1).length,l=cs.filter(c=>S.cs[c.id]&&S.cs[c.id].streak<1).length;
+    const lock=!unlocked(d.id);
+    return `<button class="deck ${S.selected.includes(d.id)&&!lock?'sel':''}" data-deck="${d.id}">
+      <div class="thumb">${sample.svg}</div><span class="check">✓</span>${lock?'<span class="lock">🔒 PREMIUM</span>':''}
+      <div class="body"><div class="name">${d.name}</div><div class="meta"><span class="ko">${d.ko}</span> · ${d.total} signs</div>
+      <div class="bar"><i style="width:${m/cs.length*100}%"></i><i style="width:${l/cs.length*100}%"></i></div></div></button>`}).join('');
+  renderSearch();
+}
+$('#deckGrid').onclick=e=>{const b=e.target.closest('[data-deck]');if(!b)return;const id=b.dataset.deck;
+  if(!unlocked(id)){paywallFrom=id;go('paywall');return}
+  S.selected=S.selected.includes(id)?S.selected.filter(x=>x!==id):[...S.selected,id];
+  if(!S.selected.length){S.selected=[id];toast('Pick at least one deck')}
+  save();renderHome()};
+$('#diffRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;
+  S.diff=S.diff.includes(d)?S.diff.filter(x=>x!==d):[...S.diff,d];if(!S.diff.length)S.diff=[d];save();renderHome()};
+$('#searchBox').oninput=renderSearch;
+function itemHTML(c){const lock=!unlocked(c.deck);return `<div class="item"><div class="th">${c.svg}</div><div style="flex:1"><div class="t">${lock?'•••':c.ko}</div><div class="s">${lock?'Premium deck':c.rom+' · '+c.en}</div></div>${lock?'🔒':`<button class="speak" onclick="speak('${c.ko}',this)">${SPK}</button>`}</div>`}
+function renderSearch(){const q=$('#searchBox').value.trim().toLowerCase();
+  const list=q?CARDS.filter(c=>(c.ko+c.rom+c.en).toLowerCase().includes(q)):[];
+  $('#searchList').innerHTML=q?(list.length?list.map(itemHTML).join(''):'<div class="empty">No signs match.</div>'):''}
+$('#startBtn').onclick=()=>{const due=dueCards(),nw=newCards().slice(0,S.dailyNew);
+  if(due.length+nw.length) startSession([...due.sort((a,b)=>S.cs[a.id].due-S.cs[b.id].due),...nw.sort((a,b)=>a.d-b.d)],false);
+  else startSession(shuffle(poolCards()).slice(0,10),true)};
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* =========================================================
+   STUDY SESSION
+   ========================================================= */
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>';
+let sess=null;
+function startSession(cards,practice){
+  sess={queue:cards.map(c=>c.id),seen:{},results:[],history:[],practice,start:Date.now(),total:cards.length,done:0,flipped:false,awaiting:false,newIds:new Set(cards.filter(c=>!S.cs[c.id]).map(c=>c.id))};
+  go('study');renderStack();
+}
+function cardHTML(c,isTop){
+  const b=c.box,isNew=sess.newIds.has(c.id)&&!sess.seen[c.id];
+  const pct=v=>(v*100).toFixed(2)+'%';const crop=cropSvg(c);
+  return `<div class="card ${isTop?'':'behind'}" data-id="${c.id}">
+   <div class="inner">
+    <div class="face front">${c.svg}
+      <span class="deckpill">${deckById[c.deck].name}</span>${isNew?'<span class="newpill">NEW</span>':''}
+      <div class="stamp know">KNOW</div><div class="stamp dont">DON'T KNOW</div><div class="stamp save">SAVED</div>
+      <div class="hint">Do you know the highlighted word?</div>
+    </div>
+    <div class="face back">
+      <div class="photo">${crop.svg}</div>
+      <div class="info">
+        <div class="word-row"><span class="word">${c.ko}</span><button class="speak" data-say="${c.ko}" aria-label="Play pronunciation">${SPK}</button></div>
+        <div class="roman">${c.rom}</div>
+        <div class="meaning">${c.en}</div>
+        <div class="tags">${c.tags.map(t=>`<span class="chip">${t}</span>`).join('')}<span class="chip">${['','Essential','Common','Advanced'][c.d]}</span></div>
+        <div class="ex"><button class="speak" data-say="${c.exk}" aria-label="Play example">${SPK}</button><div><div class="ko">${c.exk}</div><div class="en">${c.exe}</div></div></div>
+        ${c.tip?`<div class="tip">💡 ${c.tip}</div>`:''}
+        <div class="credit"><span>📷 Illustration · ${c.sign.region}</span><button data-report="${c.id}">Report</button></div>
+      </div>
+      <div class="next-bar"><button class="btn" data-next>Got it, next →</button></div>
+    </div>
+   </div></div>`;
+}
+function renderStack(){
+  const st=$('#stage');const [a,b]=sess.queue;
+  if(!a){endSession();return}
+  st.innerHTML=(b?cardHTML(byId[b],false):'')+cardHTML(byId[a],true);
+  sess.flipped=false;sess.awaiting=false;
+  const top=st.lastElementChild;bindDrag(top);
+  $('#progBar').style.width=(sess.done/(sess.done+sess.queue.length)*100)+'%';
+  $('#progCount').textContent=`${sess.done}/${sess.done+sess.queue.length}`;
+  $('#undoBtn').disabled=!sess.history.length;
+  $('#saveBtn').classList.toggle('saved',S.bookmarks.includes(a));
+  if(S.settings.autoAudio) speak(byId[a].ko);
+}
+function topCard(){return $('#stage .card:last-child')}
+
+function bindDrag(el){
+  let sx,sy,dx=0,dy=0,t0,drag=false,moved=false;
+  const W=()=>el.offsetWidth;
+  el.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;
+    drag=true;moved=false;sx=e.clientX;sy=e.clientY;t0=performance.now();el.setPointerCapture(e.pointerId);el.classList.remove('anim')});
+  el.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+    el.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;
+    const k=el.querySelector('.stamp.know'),d=el.querySelector('.stamp.dont'),s=el.querySelector('.stamp.save');
+    const p=Math.min(1,Math.abs(dx)/(W()*.3));
+    k.style.opacity=dx>0?p:0;d.style.opacity=dx<0?p:0;s.style.opacity=(dy<-40&&Math.abs(dy)>Math.abs(dx))?Math.min(1,-dy/150):0});
+  const end=e=>{if(!drag)return;drag=false;
+    const dt=(performance.now()-t0)/1000,vx=dx/dt;
+    el.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);
+    if(!moved){dx=dy=0;onTap(el);return}
+    if(-dy>140&&Math.abs(dy)>Math.abs(dx)*1.3){springBack(el);toggleSave();}
+    else if(Math.abs(dx)>W()*.3||Math.abs(vx)>800&&Math.abs(dx)>30) judge(dx>0?'know':'dont');   // FR-SW-03
+    else springBack(el);
+    dx=dy=0};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('click',e=>{
+    const say=e.target.closest('[data-say]');if(say){speak(say.dataset.say,say);return}
+    if(e.target.closest('[data-next]')){flyOut('dont');return}
+    const rep=e.target.closest('[data-report]');if(rep){openReport(rep.dataset.report)}
+  });
+}
+function springBack(el){el.classList.add('anim');el.style.transform=''}
+function onTap(el){
+  if(sess.awaiting)return;
+  sess.flipped=!el.classList.contains('flipped')?true:sess.flipped; // once peeked, stays "hard" (FR-SW-07)
+  el.classList.toggle('flipped');
+}
+function judge(kind){
+  const el=topCard();if(!el)return;const id=el.dataset.id;
+  if(sess.awaiting){flyOut('dont');return}
+  haptic(kind==='know'?10:[8,40,8]);
+  // snapshot for undo (FR-SW-09)
+  sess.history=[{queue:[...sess.queue],seen:{...sess.seen},results:[...sess.results],done:sess.done,cs:structuredClone(S.cs[id]||null),miss:S.misses[id]||0,id}];
+  const rating=sess.flipped?2:(kind==='know'?3:1);
+  sess.results.push({id,rating,kind});
+  sess.seen[id]=(sess.seen[id]||0)+1;
+  if(!sess.practice) schedule(id,rating);
+  if(kind==='dont'){S.misses[id]=(S.misses[id]||0)+1}
+  save();
+  if(kind==='dont'&&!sess.flipped){ // show back automatically, wait for "next" (FR-SW-05)
+    springBack(el);el.classList.add('flipped','awaiting');sess.awaiting=true;
+    el.querySelector('.stamp.dont').style.opacity=0;
+    setTimeout(()=>speak(byId[id].ko),350);
+    $('#undoBtn').disabled=false;return;
+  }
+  flyOut(kind);
+}
+function flyOut(kind){
+  const el=topCard();const id=el.dataset.id;
+  el.classList.add('anim');
+  el.style.transition='transform .4s ease-in';
+  el.style.transform=`translate(${kind==='know'?600:-600}px,40px) rotate(${kind==='know'?24:-24}deg)`;
+  sess.queue.shift();
+  const last=sess.results[sess.results.length-1];
+  if(last&&last.kind==='dont'&&sess.seen[id]<3){ // requeue ≥5 later, max 3 appearances (FR-SW-06)
+    sess.queue.splice(Math.min(5,sess.queue.length),0,id);
+  } else sess.done++;
+  setTimeout(renderStack,260);
+}
+function toggleSave(){
+  const id=sess.queue[0];
+  S.bookmarks=S.bookmarks.includes(id)?S.bookmarks.filter(x=>x!==id):[...S.bookmarks,id];save();
+  const on=S.bookmarks.includes(id);
+  $('#saveBtn').classList.toggle('saved',on);toast(on?'Saved to bookmarks':'Removed from bookmarks');haptic(15);
+}
+function undo(){
+  const h=sess.history.pop();if(!h)return;
+  Object.assign(sess,{queue:h.queue,seen:h.seen,results:h.results,done:h.done});
+  if(h.cs)S.cs[h.id]=h.cs;else delete S.cs[h.id];S.misses[h.id]=h.miss;save();
+  renderStack();toast('Undone');
+}
+$('#knowBtn').onclick=()=>judge('know');
+$('#dontBtn').onclick=()=>judge('dont');
+$('#undoBtn').onclick=undo;
+$('#saveBtn').onclick=toggleSave;
+$('#closeStudy').onclick=()=>{if(sess.results.length)endSession();else go('home')};
+document.addEventListener('keydown',e=>{
+  if(!$('#s-study').classList.contains('active')||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')judge('know');else if(e.key==='ArrowLeft')judge('dont');
+  else if(e.key==='ArrowUp'){e.preventDefault();toggleSave()}
+  else if(e.key===' '){e.preventDefault();const el=topCard();if(el)onTap(el)}
+  else if(e.key==='Enter'&&sess.awaiting)flyOut('dont');
+  else if(e.key.toLowerCase()==='z')undo();
+});
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+function endSession(){
+  const r=sess.results;const final={};r.forEach(x=>final[x.id]=x);
+  const ids=Object.keys(final);
+  const knew=r.filter(x=>x.kind==='know'&&x.rating===3).length;
+  const pct=r.length?Math.round(knew/r.length*100):0;
+  const learned=ids.filter(id=>sess.newIds.has(id)&&final[id].kind==='know');
+  const missed=ids.filter(id=>r.some(x=>x.id===id&&x.kind==='dont'));
+  if(!sess.practice&&S.lastDay!==today()){S.streak++;S.lastDay=today();save()}
+  go('summary');
+  $('#ringArc').style.strokeDashoffset=264;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$('#ringArc').style.strokeDashoffset=264*(1-pct/100)));
+  $('#sumPct').textContent=pct+'%';$('#sumCards').textContent=r.length;$('#sumNew').textContent=learned.length;
+  const s=Math.round((Date.now()-sess.start)/1000);$('#sumTime').textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`;
+  $('#sumStreak').textContent=`${S.streak}-day streak!`;
+  $('#sumMissed').innerHTML=missed.length?missed.map(id=>`<div class="w">${byId[id].ko}<small>${byId[id].en}</small></div>`).join(''):'<span class="muted">Nothing missed. Nice!</span>';
+  const tmr=CARDS.filter(c=>S.cs[c.id]&&S.cs[c.id].due<=today()+DAY).length;
+  $('#sumNext').textContent=sess.practice?'Practice mode: your schedule was not changed.':`${tmr} card${tmr===1?'':'s'} tomorrow. Signs you knew come back in a few days, spaced further apart each time.`;
+}
+$('#sumDone').onclick=()=>go('home');
+$('#sumMore').onclick=()=>startSession(shuffle(poolCards()).slice(0,10),true);
+
+/* =========================================================
+   SAVED
+   ========================================================= */
+let savedTab='bm';
+$('#savedSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;savedTab=b.dataset.k;$$('#savedSeg button').forEach(x=>x.classList.toggle('on',x===b));renderSaved()};
+function savedIds(){return savedTab==='bm'?S.bookmarks:Object.keys(S.misses).filter(id=>S.misses[id]>=2)}
+function renderSaved(){const ids=savedIds();
+  $('#savedList').innerHTML=ids.length?ids.map(id=>itemHTML(byId[id])).join(''):`<div class="empty">${savedTab==='bm'?'Swipe a card <b>up</b> to bookmark it.':'Signs you miss twice or more show up here.'}</div>`;
+  $('#practiceSaved').disabled=!ids.length}
+$('#practiceSaved').onclick=()=>startSession(savedIds().map(id=>byId[id]),true);
+
+/* =========================================================
+   SETTINGS
+   ========================================================= */
+function renderSettings(){
+  $('#setGoal').textContent=S.dailyNew;$('#retention').value=S.settings.retention;$('#retVal').textContent=S.settings.retention+'%';
+  $$('[data-set]').forEach(t=>t.classList.toggle('on',!!S.settings[t.dataset.set]));
+  $('#premState').textContent=S.premium?'Premium (prototype)':'Free plan';
+}
+$$('[data-set]').forEach(t=>t.onclick=()=>{const k=t.dataset.set;S.settings[k]=!S.settings[k];save();renderSettings();if(k==='reminder'&&S.settings[k])toast('We\'d ask for notification permission here')});
+$$('[data-goal]').forEach(b=>b.onclick=()=>{S.dailyNew=Math.max(5,Math.min(30,S.dailyNew+ +b.dataset.goal));save();renderSettings()});
+$('#retention').oninput=e=>{S.settings.retention=+e.target.value;$('#retVal').textContent=e.target.value+'%';save()};
+$('#linkAcc').onclick=()=>toast('Sign in with Apple · Google · Email');
+$('#restore').onclick=$('#restore2').onclick=()=>toast('No purchases found (prototype)');
+$('#delAcc').onclick=()=>toast('Would confirm, then delete all data');
+$('#resetProto').onclick=()=>{try{localStorage.removeItem('signswipe')}catch(e){}load();obShow(0);go('onboarding')};
+
+/* =========================================================
+   PAYWALL
+   ========================================================= */
+let paywallFrom=null,plan='year';
+function renderPaywall(){
+  const d=paywallFrom&&deckById[paywallFrom];
+  $('#pwTitle').textContent=d?`Unlock “${d.name}”`:'Unlock every street in Korea';
+  const prev=d?CARDS.filter(c=>c.deck===d.id):CARDS.filter(c=>deckById[c.deck].tier==='premium');
+  const shown=prev.slice(0,3);
+  $('#pwPrev').innerHTML=shown.map(c=>`<div class="mini">${c.svg}</div>`).join('')+(d?`<div class="mini" style="display:grid;place-items:center;background:#3a3631;color:#fff;font-weight:800;text-align:center;font-size:13px">+${d.total-shown.length}<br>more</div>`:'');
+}
+$$('.plan').forEach(p=>p.onclick=()=>{plan=p.dataset.plan;$$('.plan').forEach(x=>x.classList.toggle('sel',x===p));$('#buyBtn').textContent=plan==='trip'?'Get Trip Pass':'Continue'});
+$('#pwClose').onclick=()=>{paywallFrom=null;go(prevScreen==='paywall'?'home':prevScreen)};
+$('#buyBtn').onclick=()=>{S.premium=true;if(paywallFrom&&!S.selected.includes(paywallFrom))S.selected.push(paywallFrom);paywallFrom=null;save();toast('Purchase simulated · Premium unlocked');go('home')};
+
+/* =========================================================
+   REPORT SHEET (FR-RP-01)
+   ========================================================= */
+const REASONS=['Wrong translation','Inappropriate image','Personal info visible (face, plate, phone)','Copyright issue','Something else'];
+let reportReason=null;
+$('#reasonList').innerHTML=REASONS.map((r,i)=>`<button class="opt" data-r="${i}" style="font-size:15px">${r}</button>`).join('');
+$('#reasonList').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;reportReason=b.dataset.r;$$('#reasonList .opt').forEach(x=>x.classList.toggle('sel',x===b));$('#sendReport').disabled=false};
+function openReport(){reportReason=null;$$('#reasonList .opt').forEach(x=>x.classList.remove('sel'));$('#sendReport').disabled=true;$('#sheet').classList.add('show');$('#sheetBg').classList.add('show')}
+function closeSheet(){$('#sheet').classList.remove('show');$('#sheetBg').classList.remove('show')}
+$('#sheetBg').onclick=closeSheet;
+$('#sendReport').onclick=()=>{closeSheet();toast('Thanks. Our editors will review it.')};
+
+/* Desktop jump links */
+$('#jump').innerHTML=[['onboarding','Onboarding'],['home','Home'],['study','Swipe'],['saved','Saved'],['settings','Settings'],['paywall','Paywall']].map(([k,l])=>`<button data-j="${k}">${l}</button>`).join('');
+$('#jump').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const k=b.dataset.j;
+  if(k==='onboarding'){obShow(0);go(k)}else if(k==='study'){$('#startBtn').click()}else go(k)};
+
+/* Sign gallery: open index.html#gallery to review every illustration */
+function showGallery(){
+  document.body.innerHTML=`<div style="padding:24px;color:#fff;font-family:var(--ui)"><h1 style="margin:0 0 4px">SignSwipe · Sign illustrations</h1><p style="margin:0 0 18px;color:#a59c8f">${CARDS.length} SVG signs · orange box = highlighted word (highlight_box)</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px">${CARDS.map(c=>`<figure style="margin:0"><div class="front" style="aspect-ratio:3/4;border-radius:14px;overflow:hidden">${c.svg.replace('class="sign"','class="sign" style="width:100%;height:100%;display:block"')}</div><figcaption style="font-size:13px;margin-top:6px"><b class="ko">${c.ko}</b> · ${c.en}<br><span style="color:#a59c8f">${deckById[c.deck].name} · ${c.sign.style}</span></figcaption></figure>`).join('')}</div></div>`;
+  document.body.style.cssText='display:block;overflow:auto;background:var(--backdrop)';
+}
+/* Boot */
+if(speechSynthesis&&speechSynthesis.getVoices)speechSynthesis.getVoices();
+document.fonts&&document.fonts.ready.then(()=>{});
+if(location.hash==='#gallery')showGallery();else if(S.onboarded)go('home');else{obShow(0);go('onboarding')}
+</script>
+</body>
+</html>
