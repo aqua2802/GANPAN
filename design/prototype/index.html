@@ -280,7 +280,7 @@ input[type=range]{accent-color:var(--ink);width:110px}
     <li><kbd>Space</kbd> or tap to peek</li>
     <li><kbd>Z</kbd> undo · <kbd>M</kbd> meaning · <kbd>Enter</kbd> next</li>
   </ul>
-  <p class="note">Signs are real Commons photos or Claude Design drawings. Pronunciation is pre-recorded with the Typecast voice “부끄”. Matches PRD/SRS v0.3. Everything is stored on this device only.</p>
+  <p class="note">Signs are real CC-licensed photos from Wikimedia Commons. Pronunciation is pre-recorded with the Typecast voice “부끄”. Matches PRD/SRS v0.3. Everything is stored on this device only.</p>
   <div class="jump" id="jump"></div>
 </aside>
 
@@ -476,50 +476,32 @@ const DECKS=[
   {id:'stay',     name:'Stay & Services', ko:'숙소·생활 서비스',total:30},
   {id:'fun',      name:'Nights Out',      ko:'놀거리',total:30},
 ];
-const ALL_TOTAL=300;
+
 
 const CARDS=[
   // ---------- Eat & Drink
-  {id:'c01',deck:'eat',ko:'식당',rom:'sikdang',en:'restaurant',tags:['place','Sino-Korean'],d:1,exk:'이 근처에 식당 있어요?',exe:'Is there a restaurant around here?',tip:'Often paired with the cuisine: 한식당 Korean, 중식당 Chinese, 일식당 Japanese.'},
-  {id:'c02',deck:'eat',ko:'분식',rom:'bunsik',en:'Korean snack food',tags:['food','Sino-Korean'],d:1,exk:'분식집에서 떡볶이 먹자.',exe:"Let's get tteokbokki at the snack shop.",tip:'A 분식집 is cheap and fast: tteokbokki, gimbap, ramyeon. Great for solo travelers.'},
-  {id:'c03',deck:'eat',ko:'국밥',rom:'gukbap',en:'rice in hot soup',tags:['food','native'],d:2,exk:'돼지국밥 한 그릇 주세요.',exe:'One bowl of pork gukbap, please.',tip:'Busan is famous for 돼지국밥 (pork gukbap). Many places open early and close late.'},
-  {id:'c04',deck:'eat',ko:'치킨',rom:'chikin',en:'fried chicken',tags:['food','loanword'],d:1,exk:'치킨에 맥주 어때요?',exe:'How about chicken and beer?',tip:'치킨 + 맥주 = 치맥, a classic night out. Almost every shop delivers.'},
-  {id:'c05',deck:'eat',ko:'카페',rom:'kape',en:'café, coffee shop',tags:['place','loanword'],d:1,exk:'카페에서 잠깐 쉬어요.',exe:"Let's take a break at a café.",tip:'Cafés are everywhere and open late. Most have free Wi-Fi and outlets.'},
-  {id:'c06',deck:'eat',ko:'삼겹살',rom:'samgyeopsal',en:'grilled pork belly',tags:['food','Sino-Korean'],d:2,exk:'삼겹살 2인분 주세요.',exe:'Pork belly for two, please.',tip:"Most BBQ places need a 2-serving (2인분) minimum. Look for '1인분 가능' if you're alone."},
-  {id:'c07',deck:'eat',ko:'호프',rom:'hopeu',en:'pub, beer bar',tags:['place','loanword'],d:2,exk:'퇴근하고 호프 한잔 해요.',exe:"Let's grab a beer after work.",tip:"From German 'Hof'. Expect draft beer and anju (bar snacks) ordered with drinks."},
 
   // ---------- Health & Help
   {id:'c08',deck:'health',ko:'약국',rom:'yakguk',en:'pharmacy',tags:['place','Sino-Korean'],d:1,exk:'근처에 약국 있어요?',exe:'Is there a pharmacy nearby?',tip:"Look for 약 or a green cross. At night, look for '휴일지킴이 약국' (on-duty pharmacy)."},
   {id:'c09',deck:'health',ko:'병원',rom:'byeongwon',en:'hospital',tags:['place','Sino-Korean'],d:1,exk:'병원에 가야 돼요.',exe:'I need to go to the hospital.',tip:'Small neighborhood clinics are 의원 (e.g. 내과의원). Big ones are 병원.'},
-  {id:'c10',deck:'health',ko:'응급실',rom:'eunggeupsil',en:'emergency room',tags:['place','Sino-Korean'],d:1,exk:'응급실이 어디예요?',exe:'Where is the emergency room?',tip:'Dial 119 for an ambulance. ERs are open 24 hours.'},
   {id:'c11',deck:'health',ko:'치과',rom:'chigwa',en:'dentist',tags:['place','Sino-Korean'],d:2,exk:'이가 아파서 치과에 가요.',exe:"My tooth hurts, so I'm going to the dentist.",tip:'과 (gwa) means a medical department: 안과 eye, 피부과 skin, 소아과 children.'},
 
   // ---------- Signs & Notices (free)
   {id:'c12',deck:'signs',ko:'화장실',rom:'hwajangsil',en:'restroom',tags:['notice','Sino-Korean'],d:1,exk:'화장실이 어디예요?',exe:'Where is the restroom?',tip:'Public restrooms are free and common in subway stations and big buildings.'},
   {id:'c13',deck:'signs',ko:'금연',rom:'geumyeon',en:'no smoking',tags:['notice','Sino-Korean'],d:1,exk:'여기는 금연 구역이에요.',exe:'This is a no-smoking area.',tip:'Fines apply in many public places. Smoking areas are marked 흡연구역.'},
-  {id:'c14',deck:'signs',ko:'당기세요',rom:'danggiseyo',en:'pull (door)',tags:['notice','native'],d:1,exk:'문을 당기세요.',exe:'Pull the door.',tip:"Its pair is 미세요 (push). You'll see both on almost every glass door."},
-  {id:'c15',deck:'signs',ko:'영업중',rom:'yeongeopjung',en:'open (for business)',tags:['notice','Sino-Korean'],d:2,exk:'아직 영업중이에요?',exe:'Are you still open?',tip:'The opposite is 영업종료 (closed) or 준비중 (preparing, not open yet).'},
 
   // ---------- Subway & Bus: wayfinding counts as signs too
   {id:'c16',deck:'transit',ko:'나가는 곳',rom:'naganeun got',en:'way out, exit',tags:['subway','native'],d:1,exk:'나가는 곳이 어디예요?',exe:'Where is the way out?',tip:'Yellow signs in the subway always point the way out. 곳 means “place”.'},
   {id:'c17',deck:'transit',ko:'갈아타는 곳',rom:'garataneun got',en:'transfer',tags:['subway','native'],d:1,exk:'2호선 갈아타는 곳은 저쪽이에요.',exe:'The transfer to Line 2 is that way.',tip:'갈아타다 means “to change (vehicles)”. Follow the line color, not just the number.'},
   {id:'c18',deck:'transit',ko:'타는 곳',rom:'taneun got',en:'boarding area, platform',tags:['subway','native'],d:1,exk:'택시 타는 곳은 1층에 있어요.',exe:'The taxi stand is on the first floor.',tip:'You will see 타는 곳 for trains, buses and taxis. 타다 means “to ride”.'},
   {id:'c19',deck:'transit',ko:'출구',rom:'chulgu',en:'exit',tags:['subway','Sino-Korean'],d:1,exk:'3번 출구로 나오세요.',exe:'Come out of Exit 3.',tip:'Meeting spots are usually given as a subway exit number: “시청역 3번 출구”.'},
-  {id:'c20',deck:'transit',ko:'정류장',rom:'jeongnyujang',en:'(bus) stop',tags:['bus','Sino-Korean'],d:2,exk:'다음 정류장에서 내려요.',exe:"I'm getting off at the next stop.",tip:'Pronounced jeong-nyu-jang: ㅇ followed by ㄹ turns the ㄹ into ㄴ.'},
-  {id:'c21',deck:'transit',ko:'택시',rom:'taeksi',en:'taxi',tags:['transport','loanword'],d:1,exk:'택시 타는 곳이 어디예요?',exe:'Where is the taxi stand?',tip:'Orange or white cabs are regular taxis; black 모범택시 cost more.'},
 
   // ---------- Shopping
   {id:'c22',deck:'shop',ko:'편의점',rom:'pyeonuijeom',en:'convenience store',tags:['place','Sino-Korean'],d:1,exk:'편의점에서 물 샀어요.',exe:'I bought water at the convenience store.',tip:'Open 24/7 with ATMs, T-money top-ups, and hot water for cup ramyeon.'},
-  {id:'c23',deck:'shop',ko:'마트',rom:'mateu',en:'supermarket',tags:['place','loanword'],d:1,exk:'마트에서 과일 샀어요.',exe:'I bought fruit at the supermarket.',tip:'Neighborhood 마트 are cheaper than convenience stores for snacks and drinks.'},
-  {id:'c24',deck:'shop',ko:'화장품',rom:'hwajangpum',en:'cosmetics',tags:['shopping','Sino-Korean'],d:2,exk:'화장품 가게는 명동에 많아요.',exe:'There are lots of cosmetics shops in Myeongdong.',tip:'Ask for 샘플 (samples). Tax refunds apply above a minimum purchase.'},
 
   // ---------- Stay & Services
-  {id:'c25',deck:'stay',ko:'환전',rom:'hwanjeon',en:'currency exchange',tags:['money','Sino-Korean'],d:1,exk:'여기서 환전할 수 있어요?',exe:'Can I exchange money here?',tip:'Licensed exchange shops in Myeongdong often beat airport rates.'},
 
   // ---------- Nights Out
-  {id:'c26',deck:'fun',ko:'노래방',rom:'noraebang',en:'karaoke room',tags:['place','native+Sino'],d:1,exk:'노래방 가서 노래하자!',exe:"Let's go sing at karaoke!",tip:'방 (bang) means room: you rent a private room by the hour.'},
-  {id:'c27',deck:'fun',ko:'찜질방',rom:'jjimjilbang',en:'Korean bathhouse & sauna',tags:['place','native+Sino'],d:2,exk:'찜질방에서 하룻밤 잤어요.',exe:'I spent a night at the jjimjilbang.',tip:'Open 24h and cheap; some travelers sleep there. Look for the ♨ symbol.'},
-  {id:'c28',deck:'fun',ko:'PC방',rom:'pissibang',en:'internet café for gaming',tags:['place','loanword+Sino'],d:2,exk:'친구들이랑 PC방 갔어요.',exe:'I went to a PC bang with friends.',tip:'Open 24h, pay per hour, and you can order food to your seat.'},
 ];
 
 /* =========================================================
@@ -527,10 +509,6 @@ const CARDS=[
    BOX = the learning word's rectangle in image pixels (highlight_box).
    ========================================================= */
 const W=810,H=1080,PAD=12;
-const BOX={c01:[380,496,172,104],c02:[405,494,164,104],c03:[366,492,209,110],c04:[373,488,181,118],c05:[222,493,192,100],c06:[327,507,280,112],c07:[411,510,175,104],
-  c08:[442,506,188,112],c09:[443,508,199,108],c10:[326,468,287,104],c11:[442,503,181,118],c12:[255,553,300,104],c13:[218,570,184,100],c14:[269,497,280,76],
-  c15:[279,343,252,109],c16:[182,308,348,88],c17:[130,286,400,82],c18:[224,290,274,90],c19:[296,296,184,100],c20:[264,248,254,92],c21:[280,204,191,104],
-  c22:[321,501,298,108],c23:[370,490,195,116],c24:[317,508,298,108],c25:[337,490,185,112],c26:[222,300,299,120],c27:[590,151,69,270],c28:[196,99,268,132]};
 /* Real photos (Wikimedia Commons, CC0 / CC BY / CC BY-SA): cropped to 3:4 around the word.
    box = word rectangle as fractions of the source photo. Credits shown on the card back. */
 const PHOTOS={"c08": {"src": "signs/photos/c08.jpg", "w": 1920, "h": 1440, "box": [0.205, 0.325, 0.105, 0.095], "author": "Rickinasia", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:COVID19_South_Korea_pharmacy_long_line.jpg", "title": "COVID19 South Korea pharmacy long line.jpg"}, "c09": {"src": "signs/photos/c09.jpg", "w": 1920, "h": 1440, "box": [0.63, 0.515, 0.19, 0.17], "author": "Lesrepubdecoreemilitaribles", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Directional_sign_of_ROK_Armed_Forces_Chuncheon_Hospital.jpg", "title": "Directional sign of ROK Armed Forces Chuncheon Hospital.jpg"}, "c11": {"src": "signs/photos/c11.jpg", "w": 1920, "h": 1440, "box": [0.49, 0.4, 0.065, 0.135], "author": "Choi Kwang-mo", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:2020-07-05_things_places_in_south_korea_IMG_2275.jpg", "title": "2020-07-05 things places in south korea IMG 2275.jpg"}, "c12": {"src": "signs/photos/c12.jpg", "w": 1920, "h": 2560, "box": [0.31, 0.175, 0.255, 0.13], "author": "쉰지식인", "license": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Gusan_Station_Public_toilet.JPG", "title": "Gusan Station Public toilet.JPG"}, "c13": {"src": "signs/photos/c13.jpg", "w": 1920, "h": 1440, "box": [0.335, 0.15, 0.355, 0.17], "author": "Piotrus", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Anyang011.JPG", "title": "Anyang011.JPG"}, "c16": {"src": "signs/photos/c16.jpg", "w": 1920, "h": 2560, "box": [0.775, 0.485, 0.15, 0.04], "author": "Striker9498", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:20260609_%EC%82%BC%EC%84%B1%EC%97%AD_8%EB%B2%88_%EC%B6%9C%EA%B5%AC.jpg", "title": "20260609 삼성역 8번 출구.jpg"}, "c17": {"src": "signs/photos/c17.jpg", "w": 1920, "h": 1440, "box": [0.315, 0.185, 0.25, 0.085], "author": "Pectus Solentis", "license": "CC BY-SA 2.0 kr", "page": "https://commons.wikimedia.org/wiki/File:%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg", "title": "천호역 환승 01.jpg"}, "c18": {"src": "signs/photos/c18.jpg", "w": 1920, "h": 1440, "box": [0.43, 0.335, 0.105, 0.07], "author": "Kimge2020", "license": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:%EB%AC%B8%ED%99%94%EC%A0%84%EB%8B%B9%EC%97%AD_%ED%83%80%EB%8A%94_%EA%B3%B3.jpg", "title": "문화전당역 타는 곳.jpg"}, "c19": {"src": "signs/photos/c19.jpg", "w": 1920, "h": 1440, "box": [0.355, 0.125, 0.105, 0.105], "author": "Striker9498", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg", "title": "20260609 삼성역 출구 안내판.jpg"}, "c22": {"src": "signs/photos/c22.jpg", "w": 1920, "h": 2560, "box": [0.565, 0.365, 0.305, 0.105], "author": "Choi Kwang-mo", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:20200710_231334_things_places_in_south_korea_IMG_3328.jpg", "title": "20200710 231334 things places in south korea IMG 3328.jpg"}};
@@ -546,9 +524,8 @@ function photoLayout(p){
 CARDS.forEach(c=>{
   let src,bx,by,bw,bh,img;
   const p=PHOTOS[c.id];
-  if(p){const L=photoLayout(p);bx=L.bx;by=L.by;bw=L.bw;bh=L.bh;c.photo=p;
+  {const L=photoLayout(p);bx=L.bx;by=L.by;bw=L.bw;bh=L.bh;c.photo=p;
     img=`<image href="${p.src}" x="${L.ix.toFixed(1)}" y="${L.iy.toFixed(1)}" width="${L.iw.toFixed(1)}" height="${L.ih.toFixed(1)}" preserveAspectRatio="none"/>`}
-  else{[bx,by,bw,bh]=BOX[c.id];img=`<image href="signs/${c.id}.jpg" width="${W}" height="${H}"/>`}
   const pd=PAD,x=bx-pd,y=by-pd,w=bw+pd*2,h=bh+pd*2;
   c.box={x:x/W,y:y/H,w:w/W,h:h/H};
   c.svg=`<svg class="sign" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Korean sign">${img}`+
@@ -564,6 +541,9 @@ function cropSvg(c,aspect){
   const x0=cwid>=W?cx-cwid/2:Math.max(0,Math.min(W-cwid,cx-cwid/2)),y0=Math.max(0,Math.min(H-ch,cy-ch/2));
   return c.svg.replace(`viewBox="0 0 ${W} ${H}"`,`viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${cwid.toFixed(1)} ${ch.toFixed(1)}"`);
 }
+/* only decks that have photos are shown; totals are the real card counts */
+DECKS.splice(0,DECKS.length,...DECKS.filter(d=>CARDS.some(c=>c.deck===d.id)));
+DECKS.forEach(d=>{d.total=CARDS.filter(c=>c.deck===d.id).length});
 const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 const deckById=Object.fromEntries(DECKS.map(d=>[d.id,d]));
 
@@ -571,11 +551,11 @@ const deckById=Object.fromEntries(DECKS.map(d=>[d.id,d]));
    STATE (per-viewer convenience; prototype only)
    cs[id] = {ivl, due, reps, lapses, first:'know'|'hard'|'dont', firstDay}
    ========================================================= */
-const DEFAULT={v:4,onboarded:false,trip:null,dailyNew:10,streak:0,lastStreakDay:null,
-  selected:['eat','health','signs','transit','shop','stay','fun'],diff:[1,2,3],cs:{},bookmarks:[],missDays:{},newDone:{day:0,n:0},
+const DEFAULT={v:5,onboarded:false,trip:null,dailyNew:10,streak:0,lastStreakDay:null,
+  selected:['health','signs','transit','shop'],diff:[1,2,3],cs:{},bookmarks:[],missDays:{},newDone:{day:0,n:0},
   settings:{autoAudio:false,haptics:true,reminder:false,retention:90}};
 let S;
-function load(){try{const s=JSON.parse(localStorage.getItem('signswipe')||'{}');S=Object.assign(structuredClone(DEFAULT),s.v===4?s:{})}catch(e){S=structuredClone(DEFAULT)}}
+function load(){try{const s=JSON.parse(localStorage.getItem('signswipe')||'{}');S=Object.assign(structuredClone(DEFAULT),s.v===5?s:{})}catch(e){S=structuredClone(DEFAULT)}}
 function save(){try{localStorage.setItem('signswipe',JSON.stringify(S))}catch(e){}}
 load();
 const DAY=864e5;
@@ -632,16 +612,16 @@ let obStep=0;
 function obShow(n){obStep=n;$$('.ob-step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));$$('#obDots i').forEach((d,i)=>d.classList.toggle('on',i<=n))}
 $$('[data-ob-next]').forEach(b=>b.onclick=()=>obShow(obStep+1));
 $('#obSkip').onclick=finishOnboarding;
-$('#hero').innerHTML=[['c08',-7,8,34],['c26',6,186,20],['c16',-1,96,70]].map(([id,r,l,t])=>`<div class="mini" style="left:${l}px;top:${t}px;transform:rotate(${r}deg)">${byId[id].svg}</div>`).join('');
+$('#hero').innerHTML=[['c08',-7,8,34],['c11',6,186,20],['c16',-1,96,70]].map(([id,r,l,t])=>`<div class="mini" style="left:${l}px;top:${t}px;transform:rotate(${r}deg)">${byId[id].svg}</div>`).join('');
 const LANGS=[['EN','English',1],['JA','日本語',0],['ZH','简体中文',0],['VI','Tiếng Việt',0],['ID','Bahasa Indonesia',0]];
 $('#langList').innerHTML=LANGS.map(([c,n,on],i)=>`<button class="opt ${i===0?'sel':''}" ${on?'':'disabled'}><span class="code">${c}</span>${n}${on?'':'<span class="soon">Coming soon</span>'}</button>`).join('');
-$('#readRow').innerHTML=['c22','c01','c12'].map(id=>`<div class="mini">${byId[id].svg}</div>`).join('');
+$('#readRow').innerHTML=['c22','c09','c12'].map(id=>`<div class="mini">${byId[id].svg}</div>`).join('');
 $('#notYet').onclick=()=>{$('#readNote').style.display='block';$('#notYet').style.display='none';$('#readYes').textContent='Continue anyway'};
 $('#tripDate').min=new Date(Date.now()+DAY).toISOString().slice(0,10);
 /* FR-PG-03: pace = remaining new cards in the decks you can use / days left, 5..30, free capped at 10 */
 function suggestGoal(dateStr){
   const days=Math.round((new Date(dateStr+'T00:00')-today())/DAY);if(!(days>0))return null;
-  const total=ALL_TOTAL,started=Object.keys(S.cs).filter(id=>unlocked(byId[id].deck)).length;
+  const total=CARDS.length,started=Object.keys(S.cs).filter(id=>unlocked(byId[id].deck)).length;
   let g=Math.min(30,Math.max(5,Math.ceil((total-started)/days)));const capped=false;
   return {g,days,total,capped};
 }
@@ -724,7 +704,7 @@ function cardHTML(c,top){
         <div class="meaning">${c.en}</div>
         <div class="ex"><button class="speak sm" data-say="ex" aria-label="Play example">${I.speaker}</button><div><div class="ko">${c.exk}</div><div class="en">${c.exe}</div></div></div>
         ${c.tip?`<p class="tip">${c.tip}</p>`:''}
-        <div class="credit"><span>${c.photo?`Photo: ${c.photo.author} · <a href="${c.photo.page}" target="_blank" rel="noopener">${c.photo.license}</a>`:'Illustration'}</span><button data-report="${c.id}">${I.flag}Report</button></div>
+        <div class="credit"><span>${c.photo?`Photo: ${c.photo.author} · <a href="${c.photo.page}" target="_blank" rel="noopener">${c.photo.license}</a>`:'Photo'}</span><button data-report="${c.id}">${I.flag}Report</button></div>
       </div>
       <div class="next-bar"><button class="btn" data-next style="background:var(--accent)">Next</button></div>
     </div></div></div>`;
@@ -901,7 +881,7 @@ $('#jump').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const k
 /* index.html#gallery shows every sign illustration */
 function showGallery(){
   document.body.style.cssText='display:block;overflow:auto;background:#151515';
-  document.body.innerHTML=`<div style="padding:28px;color:#fff"><h1 style="margin:0 0 4px;font-weight:700;letter-spacing:-.02em">Sign illustrations</h1><p style="margin:0 0 8px;color:#8d8a85">${CARDS.length} scenes · orange box = the word being learned · <a href="#" onclick="location.hash='';location.reload()" style="color:#ff8a70">back to app</a></p>
+  document.body.innerHTML=`<div style="padding:28px;color:#fff"><h1 style="margin:0 0 4px;font-weight:700;letter-spacing:-.02em">Sign photos</h1><p style="margin:0 0 8px;color:#8d8a85">${CARDS.length} scenes · orange box = the word being learned · <a href="#" onclick="location.hash='';location.reload()" style="color:#ff8a70">back to app</a></p>
   ${DECKS.map(d=>`<h2 style="font-size:15px;color:#bbb;margin:24px 0 10px;font-weight:600">${d.name} <span style="color:#666">${d.ko}</span></h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px">${CARDS.filter(c=>c.deck===d.id).map(c=>`<figure style="margin:0"><div class="front" style="aspect-ratio:3/4;border-radius:16px;overflow:hidden">${c.svg.replace('class="sign"','class="sign" style="width:100%;height:100%;display:block"')}</div><figcaption style="font-size:13px;margin-top:8px"><b>${c.ko}</b> <span style="color:#8d8a85">${c.en}</span></figcaption></figure>`).join('')}</div>`).join('')}</div>`;
 }
 
