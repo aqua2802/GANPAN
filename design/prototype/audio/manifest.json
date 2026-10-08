@@ -98,5 +98,125 @@
     "model": "ssfm-v30",
     "text": "편의점",
     "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c29_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "택시 타는 곳은 어디예요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c29_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "택시",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c30_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "커피 한 잔 주세요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c30_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "커피",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c31_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "친구들이랑 노래방에 갔어요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c31_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "노래방",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c32_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "고속터미널에서 부산행 버스를 타요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c32_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "터미널",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c33_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "시장에서 과일을 샀어요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c33_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "시장",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c34_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "여기에 주차해도 돼요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c34_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "주차",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c35_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "미끄러우니 주의하세요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c35_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "주의",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c36_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "여기는 주정차금지예요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c36_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "주정차금지",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c37_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "김밥 두 줄 주세요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c37_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "김밥",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c38_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "오늘 저녁에 삼겹살 먹을까요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c38_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "삼겹살",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c39_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "통닭 한 마리 주세요.",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c39_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "통닭",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c40_ex.mp3": {
+    "model": "ssfm-v30",
+    "text": "이 근처에 맛집 있어요?",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
+  },
+  "c40_word.mp3": {
+    "model": "ssfm-v30",
+    "text": "맛집",
+    "voice_id": "tc_699d27d2f197c861791ac91b"
   }
 }
