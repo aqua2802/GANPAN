@@ -586,7 +586,7 @@ const deckById=Object.fromEntries(DECKS.map(d=>[d.id,d]));
    STATE (per-viewer convenience; prototype only)
    cs[id] = {ivl, due, reps, lapses, first:'know'|'hard'|'dont', firstDay}
    ========================================================= */
-const DEFAULT={v:6,reviewStyle:'light',tricky:[],onboarded:false,trip:null,dailyNew:10,streak:0,lastStreakDay:null,
+const DEFAULT={v:6,reviewStyle:'light',tricky:[],pri:[],onboarded:false,trip:null,dailyNew:10,streak:0,lastStreakDay:null,
   selected:['eat','health','signs','transit','shop','fun'],diff:[1,2,3],cs:{},bookmarks:[],missDays:{},newDone:{day:0,n:0},
   settings:{autoAudio:false,haptics:true,reminder:false,retention:90}};
 let S;
@@ -605,6 +605,7 @@ function newLeftToday(){const n=S.newDone.day===today()?S.newDone.n:0;return Mat
 function schedule(id,rating){
   const st=S.cs[id]||{reps:0,lapses:0,ivl:0,due:0};
   if(st.firstDay===today())return st;
+  S.pri=(S.pri||[]).filter(x=>x!==id);
   const r=S.settings.retention/100;
   if(rating===1){st.lapses++;st.ivl=1}
   else if(rating===2)st.ivl=Math.max(1,Math.round((st.ivl||1)*1.2));
@@ -666,9 +667,9 @@ $('#tripDate').oninput=e=>{const s=suggestGoal(e.target.value);if(!s)return;
 $('#obFinish').onclick=()=>{const v=$('#tripDate').value;if(v&&suggestGoal(v)){S.trip=v;S.dailyNew=+$('#goalNum').textContent}finishOnboarding()};
 $('#obNoDate').onclick=finishOnboarding;
 const STYLES={
-  light:['가볍게','Missed signs come back once at the end of a session. Nothing extra after that.'],
-  thorough:['꼼꼼히','Same, and signs you still miss come back in the next day’s review.'],
-  manual:['직접 고르기','Same, and signs you still miss go into a list you practice whenever you like.']};
+  light:['가볍게','Missed signs come back once at the end of a session, then follow your normal schedule.'],
+  thorough:['꼼꼼히','Same, and signs you still miss go first in the next day’s review.'],
+  manual:['직접 고르기','Same, and signs you still miss are also collected in a list you can practice anytime.']};
 function renderStyleList(){$('#styleList').innerHTML=Object.entries(STYLES).map(([k,[n,d]])=>`<button class="opt two ${S.reviewStyle===k?'sel':''}" data-style="${k}">${n}<small>${d}</small></button>`).join('')}
 $('#styleList').onclick=e=>{const b=e.target.closest('[data-style]');if(!b)return;S.reviewStyle=b.dataset.style;save();renderStyleList()};
 $('#styleSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.reviewStyle=b.dataset.s;save();renderSettings();renderHome()};
@@ -678,7 +679,7 @@ function finishOnboarding(){S.onboarded=true;save();go('home')}
    HOME
    ========================================================= */
 /* Due reviews ignore deck/difficulty filters (FR-DK-02a); filters only pick new cards. */
-function dueCards(){const t=today();return CARDS.filter(c=>unlocked(c.deck)&&S.cs[c.id]&&S.cs[c.id].due<=t).sort((a,b)=>S.cs[a.id].due-S.cs[b.id].due)}
+function dueCards(){const t=today(),pr=id=>S.pri.includes(id)?0:1;return CARDS.filter(c=>unlocked(c.deck)&&S.cs[c.id]&&S.cs[c.id].due<=t).sort((a,b)=>pr(a.id)-pr(b.id)||S.cs[a.id].due-S.cs[b.id].due)}
 function newPool(){return CARDS.filter(c=>S.selected.includes(c.deck)&&unlocked(c.deck)&&S.diff.includes(c.d)&&!S.cs[c.id])}
 /* FR-SW-01: difficulty ascending, round-robin across selected decks inside a difficulty */
 function pickNew(n){
@@ -877,11 +878,11 @@ function endSession(completed){hideChip();
   const lastK={};r.forEach(x=>lastK[x.id]=x.kind);
   const missed=Object.keys(lastK).filter(id=>lastK[id]==='dont');
   const recovered=firsts.filter(x=>x.kind==='dont'&&lastK[x.id]==='know').length;
-  /* review style: how a card missed on the first pass is scheduled once the review round is over */
+  /* review style: the schedule itself stays as is (first judgment of the day); the style only decides the extras for cards still missed after the review round */
   if(completed&&!sess.practice){
     firsts.filter(x=>x.kind==='dont').forEach(x=>{const st=S.cs[x.id];if(!st||st.firstDay!==today()||st.first!=='dont')return;
       const left=lastK[x.id]==='dont',style=S.reviewStyle||'light';
-      st.ivl=left&&style==='thorough'?1:2;st.due=today()+st.ivl*DAY;
+      if(left&&style==='thorough'&&!S.pri.includes(x.id))S.pri.push(x.id); // next study day: first in the review
       if(left&&style==='manual'&&!S.tricky.includes(x.id))S.tricky.push(x.id)});
     save()}
   if(sess.tricky){S.tricky=S.tricky.filter(id=>lastK[id]!=='know');save()}
