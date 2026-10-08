@@ -11,3 +11,6 @@ design/prototype/audio/c[67][0-9]_*.mp3
 design/prototype/audio/c[89][0-9]_*.mp3
 design/prototype/audio/c10[0-9]_*.mp3
 design/prototype/audio/c1[0-9][0-9]_*.mp3
+
+# full-size originals of resized sign photos (local backup only)
+.photo-originals/
