@@ -256,6 +256,11 @@ input[type=range]{accent-color:var(--ink);width:110px}
 .deck .thumb{height:104px}
 .deck .meta{margin-top:4px}
 .peekbtn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);height:46px;padding:0 22px;border-radius:99px;background:rgba(255,255,255,.95);color:var(--accent-2);font-weight:700;font-size:16px;box-shadow:0 8px 20px rgba(10,30,80,.28);backdrop-filter:blur(6px);white-space:nowrap;transition:transform .12s}
+.rvtag{position:absolute;top:14px;left:14px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink-2);font-weight:700;font-size:13px;letter-spacing:.02em;box-shadow:0 2px 8px rgba(10,30,80,.18);pointer-events:none}
+.roundintro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:28px;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-2)}
+.roundintro .ri-badge{font-size:13px;font-weight:700;color:var(--accent-2);background:var(--accent-soft);padding:5px 12px;border-radius:99px}
+.roundintro .ri-n{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.roundintro p{color:var(--ink-2);font-size:15px;line-height:1.5;margin:0 0 10px}
 .peekbtn:active{transform:translateX(-50%) scale(.96)}
 .knowchip{position:absolute;left:50%;bottom:118px;transform:translate(-50%,10px);opacity:0;pointer-events:none;height:44px;padding:0 18px;border-radius:99px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;box-shadow:0 10px 24px rgba(37,99,235,.4);transition:.28s cubic-bezier(.2,.8,.2,1);z-index:30;white-space:nowrap}
 .knowchip.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
@@ -700,13 +705,13 @@ function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()
    ========================================================= */
 let sess=null;
 function startSession(cards,practice,nothingDue=false){hideChip();
-  sess={queue:cards.map(c=>c.id),seen:{},results:[],history:[],practice,nothingDue,start:Date.now(),done:0,flipped:false,awaiting:false,
+  sess={queue:cards.map(c=>c.id),seen:{},results:[],history:[],practice,nothingDue,start:Date.now(),done:0,flipped:false,awaiting:false,round:1,missed:[],rDone:0,rTotal:cards.length,intro:false,
     newIds:new Set(cards.filter(c=>!S.cs[c.id]).map(c=>c.id))};
   go('study');renderStack();
 }
 function cardHTML(c,top){
   return `<div class="card ${top?'':'behind'}" data-id="${c.id}"><div class="inner">
-    <div class="face front">${c.svg}
+    <div class="face front">${c.svg}${sess&&sess.round>1?'<span class="rvtag">복습</span>':''}
       <div class="stamp know">${I.check}Know</div><div class="stamp dont">${I.x}Don't know</div><div class="stamp save">${I.bookmark}Saved</div>
       <button class="peekbtn" data-peek>뜻 보기</button>
     </div>
@@ -723,14 +728,23 @@ function cardHTML(c,top){
     </div></div></div>`;
 }
 function renderStack(){
-  const [a,b]=sess.queue;if(!a){endSession(true);return}
+  const [a,b]=sess.queue;if(!a){if(sess.missed.length&&sess.round<2){roundIntro();return}endSession(true);return}
+  sess.intro=false;
   $('#stage').innerHTML=(b?cardHTML(byId[b],false):'')+cardHTML(byId[a],true);
   sess.flipped=false;sess.awaiting=false;bindDrag(topCard());
-  const total=sess.done+sess.queue.length;
-  $('#progBar').style.width=(sess.done/total*100)+'%';$('#progCount').textContent=`${sess.done}/${total}`;
+  $('#progBar').style.width=(sess.rDone/sess.rTotal*100)+'%';$('#progCount').textContent=(sess.round>1?'복습 ':'')+`${sess.rDone}/${sess.rTotal}`;
   $('#undoBtn').disabled=!sess.history.length;$('#saveBtn').classList.toggle('saved',S.bookmarks.includes(a));
   if(S.settings.autoAudio)play(a,'word');
 }
+/* review round: after a full pass, the missed cards come back once, together, in their original order */
+function roundIntro(){
+  sess.intro=true;const n=sess.missed.length;hideChip();
+  $('#stage').innerHTML=`<div class="roundintro"><div class="ri-badge">First pass done</div><div class="ri-n">다시 볼 카드 ${n}장</div><p>These are the signs you missed. They come back once, one by one, in the same order. Any you still miss are saved for your next study day.</p><button class="btn" id="riGo">복습 시작</button></div>`;
+  $('#riGo').onclick=startRound;
+  $('#progBar').style.width='100%';$('#progCount').textContent=`${sess.rTotal}/${sess.rTotal}`;
+  $('#undoBtn').disabled=!sess.history.length;$('#saveBtn').classList.remove('saved');
+}
+function startRound(){if(!sess.intro)return;sess.queue=sess.missed;sess.missed=[];sess.round++;sess.rDone=0;sess.rTotal=sess.queue.length;renderStack()}
 const topCard=()=>$('#stage .card:last-child');
 const phoneRect=()=>$('#phone').getBoundingClientRect();
 function bindDrag(el){
@@ -768,7 +782,7 @@ function judge(kind){
   const el=topCard();if(!el)return;const id=el.dataset.id;
   if(sess.awaiting){flyOut('dont');return}
   haptic(kind==='know'?10:[8,40,8]);
-  sess.history=[{queue:[...sess.queue],seen:{...sess.seen},results:[...sess.results],done:sess.done,cs:structuredClone(S.cs[id]||null),missDays:structuredClone(S.missDays[id]||null),newDone:{...S.newDone},id}]; // FR-SW-09
+  sess.history=[{queue:[...sess.queue],seen:{...sess.seen},results:[...sess.results],done:sess.done,missed:[...sess.missed],round:sess.round,rDone:sess.rDone,rTotal:sess.rTotal,cs:structuredClone(S.cs[id]||null),missDays:structuredClone(S.missDays[id]||null),newDone:{...S.newDone},id}]; // FR-SW-09
   // FR-SW-07: after peeking, "know" counts as hard; "don't know" stays Again
   const rating=kind==='dont'?1:(sess.flipped?2:3);
   const firstInSession=!sess.seen[id];
@@ -794,15 +808,15 @@ function flyOut(kind){
   const r=el.getBoundingClientRect(),dist=r.width*1.6;
   el.style.transform=`translate(${kind==='know'?dist:-dist}px,40px) rotate(${kind==='know'?22:-22}deg)`;
   sess.queue.shift();const last=sess.results.at(-1);
-  if(last&&last.kind==='dont'&&sess.seen[id]<3)sess.queue.splice(Math.min(5,sess.queue.length),0,id); // FR-SW-06
-  else sess.done++;
+  if(last&&last.kind==='dont')sess.missed.push(id); // review round, original order
+  sess.done++;sess.rDone++;
   setTimeout(renderStack,260);
 }
 function toggleSave(){const id=sess.queue[0];
   S.bookmarks=S.bookmarks.includes(id)?S.bookmarks.filter(x=>x!==id):[...S.bookmarks,id];save();
   const on=S.bookmarks.includes(id);$('#saveBtn').classList.toggle('saved',on);toast(on?'Saved to bookmarks':'Removed from bookmarks');haptic(15)}
 function undo(){const h=sess.history.pop();if(!h)return;hideChip();
-  Object.assign(sess,{queue:h.queue,seen:h.seen,results:h.results,done:h.done});
+  Object.assign(sess,{queue:h.queue,seen:h.seen,results:h.results,done:h.done,missed:h.missed,round:h.round,rDone:h.rDone,rTotal:h.rTotal,intro:false});
   if(h.cs)S.cs[h.id]=h.cs;else delete S.cs[h.id];if(h.missDays)S.missDays[h.id]=h.missDays;else delete S.missDays[h.id];S.newDone=h.newDone;save();renderStack();toast('Undone')}
 let chipTimer=null;
 function hideChip(){clearTimeout(chipTimer);$('#knowChip').classList.remove('show')}
@@ -820,6 +834,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')judge('know');else if(e.key==='ArrowLeft')judge('dont');
   else if(e.key==='ArrowUp'){e.preventDefault();if(!topCard()?.classList.contains('flipped'))toggleSave()}
   else if(e.key===' '){e.preventDefault();const el=topCard();if(el)onTap(el)}
+  else if(e.key==='Enter'&&sess.intro)startRound();
   else if(e.key==='Enter'&&sess.awaiting)flyOut('dont');
   else if(e.key.toLowerCase()==='z')undo();
   else if(e.key.toLowerCase()==='m'&&$('#knowChip').classList.contains('show'))$('#knowChip').click();
@@ -832,7 +847,9 @@ function endSession(completed){hideChip();
   const r=sess.results,firsts=r.filter(x=>x.firstInSession);
   const pct=firsts.length?Math.round(firsts.filter(x=>x.rating===3).length/firsts.length*100):0;
   const learned=firsts.filter(x=>sess.newIds.has(x.id)&&x.rating>=2).length;
-  const missed=[...new Set(r.filter(x=>x.kind==='dont').map(x=>x.id))];
+  const lastK={};r.forEach(x=>lastK[x.id]=x.kind);
+  const missed=Object.keys(lastK).filter(id=>lastK[id]==='dont');
+  const recovered=firsts.filter(x=>x.kind==='dont'&&lastK[x.id]==='know').length;
   let streakUp=false;
   if(completed&&(!sess.practice||sess.nothingDue)&&S.lastStreakDay!==today()){
     S.streak=S.lastStreakDay===today()-DAY?S.streak+1:1;S.lastStreakDay=today();streakUp=true;save()}
@@ -844,7 +861,8 @@ function endSession(completed){hideChip();
   $('#streakRow').classList.toggle('off',!streakUp&&S.lastStreakDay!==today());
   $('#sumStreak').textContent=`${S.streak}-day streak`;
   $('#sumStreakSub').textContent=streakUp?'Come back tomorrow to keep it going.':S.lastStreakDay===today()?'Already counted for today.':'Finish a whole session to count today.';
-  $('#sumMissed').innerHTML=missed.length?missed.map(id=>`<div class="w">${byId[id].ko}<small>${byId[id].en}</small></div>`).join(''):'<p class="body">Nothing missed. Nice work.</p>';
+  $('#sumMissed').innerHTML=missed.length?missed.map(id=>`<div class="w">${byId[id].ko}<small>${byId[id].en}</small></div>`).join(''):'<p class="body">Nothing left to review. Nice work.</p>';
+  if(recovered)$('#sumMissed').insertAdjacentHTML('beforeend',`<p class="body" style="width:100%">${recovered} card${recovered===1?'':'s'} recovered in the review round.</p>`);
   const tmr=CARDS.filter(c=>S.cs[c.id]&&S.cs[c.id].due<=today()+DAY).length;
   $('#sumNext').textContent=sess.practice?'Practice mode, so your schedule stayed the same.':`${tmr} card${tmr===1?'':'s'} due tomorrow. Signs you knew come back in a few days, further apart each time.`;
   const p=plan();$('#sumMore').style.display=p.due.length+p.nw.length?'flex':'none';
