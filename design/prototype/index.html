@@ -253,6 +253,13 @@ input[type=range]{accent-color:var(--ink);width:110px}
 .iconbtn.sm{width:34px;height:34px}
 .tripline{margin:14px 4px 0;font-size:14px;color:var(--ink-2)}
 .tripline b{color:var(--accent-2)}
+.trickyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+.trickyrow b{display:block;font-size:15px;color:var(--ink)}.trickyrow small{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
+.trickyrow em{font-style:normal;font-weight:700;font-size:13px;color:var(--accent-2);background:var(--accent-soft);padding:6px 12px;border-radius:99px}
+.trickyrow[disabled] em{display:none}
+.opt.two{height:auto;min-height:64px;padding:12px 16px;align-items:flex-start;flex-direction:column;gap:3px}
+.opt.two small{font-size:13px;font-weight:500;color:var(--ink-2);line-height:1.4}
+.stylerow small{max-width:190px}
 .deck .thumb{height:104px}
 .deck .meta{margin-top:4px}
 .peekbtn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);height:46px;padding:0 22px;border-radius:99px;background:rgba(255,255,255,.95);color:var(--accent-2);font-weight:700;font-size:16px;box-shadow:0 8px 20px rgba(10,30,80,.28);backdrop-filter:blur(6px);white-space:nowrap;transition:transform .12s}
@@ -295,7 +302,7 @@ input[type=range]{accent-color:var(--ink);width:110px}
 
   <!-- ONBOARDING -->
   <section class="screen" id="s-onboarding">
-    <div class="ob-top"><div class="dots" id="obDots"><i class="on"></i><i></i><i></i><i></i></div><button class="textbtn" id="obSkip">Skip</button></div>
+    <div class="ob-top"><div class="dots" id="obDots"><i class="on"></i><i></i><i></i><i></i><i></i></div><button class="textbtn" id="obSkip">Skip</button></div>
     <div class="ob-step on" data-step="0">
       <div class="brand"><div class="mark">간</div>SignSwipe</div>
       <div class="hero" id="hero"></div>
@@ -313,7 +320,7 @@ input[type=range]{accent-color:var(--ink);width:110px}
       <button class="btn" data-ob-next>Continue</button>
     </div>
     <div class="ob-step" data-step="2">
-      <div class="eyebrow">Step 2 of 3</div>
+      <div class="eyebrow">Step 2 of 4</div>
       <div class="title">Can you read these out loud?</div>
       <p class="body">No need to know the meaning yet. Just sound them out.</p>
       <div class="read-row" id="readRow"></div>
@@ -323,7 +330,15 @@ input[type=range]{accent-color:var(--ink);width:110px}
       <button class="btn ghost" style="margin-top:10px" id="notYet">Not yet</button>
     </div>
     <div class="ob-step" data-step="3">
-      <div class="eyebrow">Step 3 of 3</div>
+      <div class="eyebrow">Step 3 of 4</div>
+      <div class="title">How should<br>reviews feel?</div>
+      <p class="body">You can change this anytime in Settings.</p>
+      <div id="styleList"></div>
+      <div class="spacer"></div>
+      <button class="btn" data-ob-next>Continue</button>
+    </div>
+    <div class="ob-step" data-step="4">
+      <div class="eyebrow">Step 4 of 4</div>
       <div class="title">When are you<br>going to Korea?</div>
       <p class="body" id="tripLead">We'll pace your daily goal so you finish the free decks by then.</p>
       <input type="date" class="date-input" id="tripDate">
@@ -355,6 +370,7 @@ input[type=range]{accent-color:var(--ink);width:110px}
         <button class="btn" id="startBtn">Start swiping</button>
       </div>
       <div class="tripline" id="tripRow" style="display:none"><span id="tripText"></span></div>
+      <button class="trickyrow" id="trickyRow" style="display:none"><span><b>자주 틀린 카드</b><small id="trickySub"></small></span><em id="trickyGo">Practice</em></button>
       <div class="section"><h2>Decks</h2></div>
       <div class="decks" id="deckGrid"></div>
     </div>
@@ -419,6 +435,7 @@ input[type=range]{accent-color:var(--ink);width:110px}
         <div class="r"><div>Auto-play pronunciation<small>Off: sound only when you tap play</small></div><button class="tg" data-set="autoAudio" aria-label="Auto-play"></button></div>
         <div class="r"><div>Haptics</div><button class="tg on" data-set="haptics" aria-label="Haptics"></button></div>
         <div class="r"><div>Daily reminder<small>8:00 PM, local notification</small></div><button class="tg" data-set="reminder" aria-label="Reminder"></button></div>
+        <div class="r stylerow"><div>Review style<small id="styleSmall"></small></div><div class="seg inline" id="styleSeg"><button data-s="light">가볍게</button><button data-s="thorough">꼼꼼히</button><button data-s="manual">직접</button></div></div>
         <div class="r"><div>Levels<small>Which signs to add</small></div><div class="seg inline" id="diffRow"><button data-d="1">Basic</button><button data-d="2">Common</button><button data-d="3">Extra</button></div></div>
       </div>
       <div class="section"><h2>Your data</h2></div>
@@ -569,7 +586,7 @@ const deckById=Object.fromEntries(DECKS.map(d=>[d.id,d]));
    STATE (per-viewer convenience; prototype only)
    cs[id] = {ivl, due, reps, lapses, first:'know'|'hard'|'dont', firstDay}
    ========================================================= */
-const DEFAULT={v:6,onboarded:false,trip:null,dailyNew:10,streak:0,lastStreakDay:null,
+const DEFAULT={v:6,reviewStyle:'light',tricky:[],onboarded:false,trip:null,dailyNew:10,streak:0,lastStreakDay:null,
   selected:['eat','health','signs','transit','shop','fun'],diff:[1,2,3],cs:{},bookmarks:[],missDays:{},newDone:{day:0,n:0},
   settings:{autoAudio:false,haptics:true,reminder:false,retention:90}};
 let S;
@@ -627,7 +644,7 @@ function ttsFallback(text,btn){try{const u=new SpeechSynthesisUtterance(text);u.
    ONBOARDING
    ========================================================= */
 let obStep=0;
-function obShow(n){obStep=n;$$('.ob-step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));$$('#obDots i').forEach((d,i)=>d.classList.toggle('on',i<=n))}
+function obShow(n){if(n===3)renderStyleList();obStep=n;$$('.ob-step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));$$('#obDots i').forEach((d,i)=>d.classList.toggle('on',i<=n))}
 $$('[data-ob-next]').forEach(b=>b.onclick=()=>obShow(obStep+1));
 $('#obSkip').onclick=finishOnboarding;
 $('#hero').innerHTML=[['c08',-7,8,34],['c11',6,186,20],['c16',-1,96,70]].map(([id,r,l,t])=>`<div class="mini" style="left:${l}px;top:${t}px;transform:rotate(${r}deg)">${byId[id].svg}</div>`).join('');
@@ -648,6 +665,13 @@ $('#tripDate').oninput=e=>{const s=suggestGoal(e.target.value);if(!s)return;
   $('#goalWhy').textContent=`${s.days} days to go. You'll finish all ${s.total} signs before you land.`};
 $('#obFinish').onclick=()=>{const v=$('#tripDate').value;if(v&&suggestGoal(v)){S.trip=v;S.dailyNew=+$('#goalNum').textContent}finishOnboarding()};
 $('#obNoDate').onclick=finishOnboarding;
+const STYLES={
+  light:['가볍게','Missed signs come back once at the end of a session. Nothing extra after that.'],
+  thorough:['꼼꼼히','Same, and signs you still miss come back in the next day’s review.'],
+  manual:['직접 고르기','Same, and signs you still miss go into a list you practice whenever you like.']};
+function renderStyleList(){$('#styleList').innerHTML=Object.entries(STYLES).map(([k,[n,d]])=>`<button class="opt two ${S.reviewStyle===k?'sel':''}" data-style="${k}">${n}<small>${d}</small></button>`).join('')}
+$('#styleList').onclick=e=>{const b=e.target.closest('[data-style]');if(!b)return;S.reviewStyle=b.dataset.style;save();renderStyleList()};
+$('#styleSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.reviewStyle=b.dataset.s;save();renderSettings();renderHome()};
 function finishOnboarding(){S.onboarded=true;save();go('home')}
 
 /* =========================================================
@@ -674,6 +698,8 @@ function renderHome(){
   $('#todaySub').textContent=total?`${p.due.length} to review · ${p.nw.length} new · about ${Math.max(1,Math.round(total*5/60))} min`:'Nothing due. Try free practice.';
   $('#startBtn').textContent=total?'Start swiping':'Free practice';
   if(S.trip){const d=Math.round((new Date(S.trip+'T00:00')-today())/DAY);$('#tripRow').style.display='block';$('#tripText').innerHTML=d>0?`<b>${d} days</b> until Korea`:'You are in Korea. Keep spotting signs!'}else $('#tripRow').style.display='none';
+  const tr=S.tricky.filter(id=>byId[id]);$('#trickyRow').style.display=S.reviewStyle==='manual'||tr.length?'flex':'none';
+  $('#trickyRow').disabled=!tr.length;$('#trickySub').textContent=tr.length?`${tr.length} card${tr.length===1?'':'s'} you keep missing`:'Nothing here yet';
   $('#deckGrid').innerHTML=DECKS.map(d=>{const s=deckStats(d.id),pct=v=>v/s.n*100;
     return `<button class="deck ${S.selected.includes(d.id)?'sel':''}" data-deck="${d.id}">
       <div class="thumb">${cropSvg(s.cs[0],170/104)}</div><span class="check">${I.check}</span>
@@ -695,6 +721,7 @@ function renderSearch(){const q=norm($('#searchBox').value);
   $('#searchList').innerHTML=q?(list.length?list.map(itemHTML).join(''):'<div class="empty">No signs match.</div>'):''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){play(b.dataset.play,'word',b);return}
   });
+$('#trickyRow').onclick=()=>{const ids=S.tricky.filter(id=>byId[id]);if(!ids.length)return;startSession(ids.map(id=>byId[id]),true);sess.tricky=true};
 $('#startBtn').onclick=()=>{const p=plan();
   if(p.due.length+p.nw.length)startSession([...p.due,...p.nw],false);
   else startSession(shuffle(CARDS.filter(c=>unlocked(c.deck)&&S.selected.includes(c.deck))).slice(0,10),true,true)};
@@ -850,6 +877,14 @@ function endSession(completed){hideChip();
   const lastK={};r.forEach(x=>lastK[x.id]=x.kind);
   const missed=Object.keys(lastK).filter(id=>lastK[id]==='dont');
   const recovered=firsts.filter(x=>x.kind==='dont'&&lastK[x.id]==='know').length;
+  /* review style: how a card missed on the first pass is scheduled once the review round is over */
+  if(completed&&!sess.practice){
+    firsts.filter(x=>x.kind==='dont').forEach(x=>{const st=S.cs[x.id];if(!st||st.firstDay!==today()||st.first!=='dont')return;
+      const left=lastK[x.id]==='dont',style=S.reviewStyle||'light';
+      st.ivl=left&&style==='thorough'?1:2;st.due=today()+st.ivl*DAY;
+      if(left&&style==='manual'&&!S.tricky.includes(x.id))S.tricky.push(x.id)});
+    save()}
+  if(sess.tricky){S.tricky=S.tricky.filter(id=>lastK[id]!=='know');save()}
   let streakUp=false;
   if(completed&&(!sess.practice||sess.nothingDue)&&S.lastStreakDay!==today()){
     S.streak=S.lastStreakDay===today()-DAY?S.streak+1:1;S.lastStreakDay=today();streakUp=true;save()}
@@ -887,6 +922,7 @@ function renderSettings(){
   $('#setTrip').value=S.trip||'';$('#setTrip').min=new Date(Date.now()+DAY).toISOString().slice(0,10);$('#tripSmall').textContent=S.trip?'Changing it suggests a new daily goal':'Not set';
   $('#retention').value=S.settings.retention;$('#retVal').textContent=S.settings.retention+'%';
   $$('[data-set]').forEach(t=>t.classList.toggle('on',!!S.settings[t.dataset.set]));applyDiff();
+  $$('#styleSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.reviewStyle));$('#styleSmall').textContent=STYLES[S.reviewStyle][1];
 }
 $$('[data-set]').forEach(t=>t.onclick=()=>{const k=t.dataset.set;S.settings[k]=!S.settings[k];save();renderSettings();if(k==='reminder'&&S.settings[k])toast('Would ask for notification permission')});
 $$('[data-goal]').forEach(b=>b.onclick=()=>{const v=S.dailyNew+ +b.dataset.goal;if(v>goalMax())return;S.dailyNew=Math.max(5,v);save();renderSettings()});
