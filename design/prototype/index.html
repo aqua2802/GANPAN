@@ -267,6 +267,11 @@ input[type=range]{accent-color:var(--ink);width:110px}
 .roundintro .ri-badge{font-size:13px;font-weight:700;color:var(--accent-2);background:var(--accent-soft);padding:5px 12px;border-radius:99px}
 .roundintro .ri-n{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .roundintro p{color:var(--ink-2);font-size:15px;line-height:1.5;margin:0 0 10px}
+.onsign{margin-top:14px;padding:11px 14px;border-radius:14px;background:var(--accent-soft)}
+.onsign .lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-2)}
+.onsign .sko{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin-top:3px}
+.onsign .srom{font-size:13px;color:var(--ink-3);margin-top:1px}
+.onsign .sen{font-size:14px;color:var(--ink-2);margin-top:4px;line-height:1.4}
 .peekbtn:active{transform:translateX(-50%) scale(.96)}
 .knowchip{position:absolute;left:50%;bottom:118px;transform:translate(-50%,10px);opacity:0;pointer-events:none;height:44px;padding:0 18px;border-radius:99px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;box-shadow:0 10px 24px rgba(37,99,235,.4);transition:.28s cubic-bezier(.2,.8,.2,1);z-index:30;white-space:nowrap}
 .knowchip.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
@@ -464,6 +469,7 @@ input[type=range]{accent-color:var(--ink);width:110px}
     <div class="grab"></div>
     <div class="rowx"><div><div class="word" id="msWord"></div><div class="roman" id="msRoman"></div></div><button class="speak" id="msSay" aria-label="Play pronunciation"></button></div>
     <div class="meaning" id="msMeaning"></div>
+    <div id="msSign"></div>
     <div class="ex"><button class="speak sm" id="msSayEx" aria-label="Play example"></button><div><div class="ko" id="msExKo"></div><div class="en" id="msExEn"></div></div></div>
     <p class="note">Just checking. This doesn't change your review schedule.</p>
   </div>
@@ -575,6 +581,9 @@ function cropSvg(c,aspect){
   const x0=cwid>=W?cx-cwid/2:Math.max(0,Math.min(W-cwid,cx-cwid/2)),y0=Math.max(0,Math.min(H-ch,cy-ch/2));
   return c.svg.replace(`viewBox="0 0 ${W} ${H}"`,`viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${cwid.toFixed(1)} ${ch.toFixed(1)}"`);
 }
+/* the main text of the whole sign, shown after the answer. Cards where the target word is the whole text have no entry. [text, romanization, English meaning] */
+const SIGNS={"c08": ["더건강한 약국", "deongeonganghan yakguk", "“The Healthier Pharmacy” (the shop’s name)"], "c09": ["국군춘천병원", "gukgun chuncheon byeongwon", "Armed Forces Chuncheon Hospital"], "c11": ["행복이 가득한 치과의원", "haengbogi gadeukan chigwauiwon", "“Dental clinic full of happiness” (the clinic’s name)"], "c19": ["삼성역 출구 안내도", "samseongyeok chulgu annaedo", "Samseong Station exit guide map"], "c22": ["마이도시 편의점", "maidosi pyeonuijeom", "“My City” convenience store"], "c30": ["스타벅스 커피", "seutabeokseu keopi", "Starbucks Coffee"], "c32": ["고속터미널", "gosok teomineol", "Express Bus Terminal"], "c33": ["관광수산시장", "gwangwang susan sijang", "Tourist and fish market (Sokcho Central Market)"], "c34": ["장애인 전용 주차구역", "jangaein jeonyong juchagugyeok", "Parking area reserved for people with disabilities"], "c35": ["보행 중 스마트폰 주의", "bohaeng jung seumateupon juui", "Watch out for smartphone use while walking"], "c37": ["김밥천국", "gimbap cheonguk", "“Gimbap Heaven” (a gimbap restaurant chain)"], "c38": ["삼겹살, 목살", "samgyeopsal, moksal", "Pork belly, pork neck"], "c39": ["가마치통닭", "gamachi tongdak", "“Gamachi” whole fried chicken (a chicken restaurant)"], "c40": ["버섯전골맛집", "beoseot jeongol matjip", "Mushroom hotpot restaurant (a well-known place)"]};
+CARDS.forEach(c=>{const g=SIGNS[c.id];if(g)c.sign={ko:g[0],rom:g[1],en:g[2]}});
 /* only decks that have photos are shown; totals are the real card counts */
 DECKS.splice(0,DECKS.length,...DECKS.filter(d=>CARDS.some(c=>c.deck===d.id)));
 DECKS.forEach(d=>{d.total=CARDS.filter(c=>c.deck===d.id).length});
@@ -736,6 +745,7 @@ function startSession(cards,practice,nothingDue=false){hideChip();
     newIds:new Set(cards.filter(c=>!S.cs[c.id]).map(c=>c.id))};
   go('study');renderStack();
 }
+function signHTML(c){return c.sign?`<div class="onsign"><div class="lbl">On this sign</div><div class="sko">${c.sign.ko}</div><div class="srom">${c.sign.rom}</div><div class="sen">${c.sign.en}</div></div>`:''}
 function cardHTML(c,top){
   return `<div class="card ${top?'':'behind'}" data-id="${c.id}"><div class="inner">
     <div class="face front">${c.svg}${sess&&sess.round>1?'<span class="rvtag">복습</span>':''}
@@ -747,6 +757,7 @@ function cardHTML(c,top){
       <div class="info">
         <div class="word-row"><div><div class="word">${c.ko}</div><div class="roman">${c.rom}</div></div><button class="speak" data-say="word" aria-label="Play pronunciation">${I.speaker}</button></div>
         <div class="meaning">${c.en}</div>
+        ${signHTML(c)}
         <div class="ex"><button class="speak sm" data-say="ex" aria-label="Play example">${I.speaker}</button><div><div class="ko">${c.exk}</div><div class="en">${c.exe}</div></div></div>
         ${c.tip?`<p class="tip">${c.tip}</p>`:''}
         <div class="credit"><span>${c.photo?`Photo: ${c.photo.author} · <a href="${c.photo.page}" target="_blank" rel="noopener">${c.photo.license}</a>`:'Photo'}</span><button data-report="${c.id}">${I.flag}Report</button></div>
@@ -849,7 +860,7 @@ let chipTimer=null;
 function hideChip(){clearTimeout(chipTimer);$('#knowChip').classList.remove('show')}
 function showChip(id){const c=byId[id];$('#knowChip').dataset.id=id;$('#knowChip').textContent=`뜻 보기 · ${c.ko}`;$('#knowChip').classList.add('show');clearTimeout(chipTimer);chipTimer=setTimeout(hideChip,4500)}
 $('#knowChip').onclick=()=>{const c=byId[$('#knowChip').dataset.id];if(!c)return;hideChip();
-  $('#msWord').textContent=c.ko;$('#msRoman').textContent=c.rom;$('#msMeaning').textContent=c.en;$('#msExKo').textContent=c.exk;$('#msExEn').textContent=c.exe;
+  $('#msWord').textContent=c.ko;$('#msRoman').textContent=c.rom;$('#msMeaning').textContent=c.en;$('#msSign').innerHTML=signHTML(c);$('#msExKo').textContent=c.exk;$('#msExEn').textContent=c.exe;
   $('#msSay').innerHTML=I.speaker;$('#msSayEx').innerHTML=I.speaker;$('#msSay').dataset.id=$('#msSayEx').dataset.id=c.id;openSheet('meaningSheet')};
 $('#msSay').onclick=e=>play(e.currentTarget.dataset.id,'word',e.currentTarget);
 $('#msSayEx').onclick=e=>play(e.currentTarget.dataset.id,'ex',e.currentTarget);
