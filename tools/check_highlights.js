@@ -4,13 +4,13 @@
    This checks geometry only: the word rectangles themselves were measured by eye and must be
    confirmed by looking at each rendered card. */
 (()=>{const rows=[];for(const c of CARDS){const p=PHOTOS[c.id],L=photoLayout(p);
-  const ang=(p.ang||0)*Math.PI/180,cx=L.bx+L.bw/2,cy=L.by+L.bh/2,rx=L.bw/2*1.45+PAD,ry=L.bh/2*1.45+PAD;
-  let maxE=0;for(const [x,y] of [[L.bx,L.by],[L.bx+L.bw,L.by],[L.bx,L.by+L.bh],[L.bx+L.bw,L.by+L.bh]]){const dx=x-cx,dy=y-cy;
-    const u=dx*Math.cos(ang)+dy*Math.sin(ang),v=-dx*Math.sin(ang)+dy*Math.cos(ang);maxE=Math.max(maxE,(u/rx)**2+(v/ry)**2)}
-  const m=6,inFrame=L.bx>=m&&L.by>=m&&L.bx+L.bw<=W-m&&L.by+L.bh<=H-m;
-  const hw=Math.hypot(rx*Math.cos(ang),ry*Math.sin(ang)),hh=Math.hypot(rx*Math.sin(ang),ry*Math.cos(ang));
-  const ellInCard=cx-hw>=0&&cx+hw<=W&&cy-hh>=0&&cy+hh<=H;
+  const ang=(p.ang||0)*Math.PI/180,ca=Math.abs(Math.cos(ang)),sa=Math.abs(Math.sin(ang)),cx=L.bx+L.bw/2,cy=L.by+L.bh/2;
+  const rx=L.bw/2*1.45+PAD,ry=L.bh/2*1.45+PAD;
+  const ellipseOk=(L.bw/2/rx)**2+(L.bh/2/ry)**2<=1;                       // word rectangle (in its own frame) inside the ellipse
+  const wx=L.bw/2*ca+L.bh/2*sa,wy=L.bw/2*sa+L.bh/2*ca,m=6;                // tilted word: half extents on the card
+  const frame=cx-wx>=m&&cx+wx<=W-m&&cy-wy>=m&&cy+wy<=H-m;
+  const hw=rx*ca+ry*sa,hh=rx*sa+ry*ca,ellInCard=cx-hw>=-.5&&cx+hw<=W+.5&&cy-hh>=-.5&&cy+hh<=H+.5;
   const vb=cropSvg(c,2).match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
-  const inBack=L.bx>=vb[0]&&L.bx+L.bw<=vb[0]+vb[2]&&L.by>=vb[1]&&L.by+L.bh<=vb[1]+vb[3];
-  rows.push({id:c.id,word:c.ko,ellipse:maxE<=1,frame:inFrame,ellipseOnCard:ellInCard,back:inBack,zoomedOut:L.zoomed,ok:maxE<=1&&inFrame&&inBack&&ellInCard})}
+  const inBack=cx-wx>=vb[0]&&cx+wx<=vb[0]+vb[2]&&cy-wy>=vb[1]&&cy+wy<=vb[1]+vb[3];
+  rows.push({id:c.id,word:c.ko,ellipse:ellipseOk,wordOnCard:frame,ellipseOnCard:ellInCard,back:inBack,zoomedOut:L.zoomed,ok:ellipseOk&&frame&&ellInCard&&inBack})}
   console.table(rows);return rows.filter(r=>!r.ok)})();

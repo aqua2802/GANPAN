@@ -476,6 +476,7 @@ input[type=range]{accent-color:var(--ink);width:110px}
   <div class="toast" id="toast"></div>
 </div>
 
+<script src="private-deck.js" onerror="void 0"></script>
 <script>
 /* =========================================================
    ICONS
@@ -567,6 +568,8 @@ function photoLayout(p){
   return {iw,ih,ix,iy,bx:ix+fx*iw,by:iy+fy*ih,bw:fw*iw,bh:fh*ih,zoomed,
     back:{iw:sw*cover,ih:sh*cover,ix:place(cover,sw,cx,W),iy:place(cover,sh,cy,H)}};
 }
+/* optional private coursework deck: private-deck.js and private-mock-images/ are git-ignored and never published */
+if(window.PRIVATE_DECK){CARDS.push(...PRIVATE_DECK.cards);Object.assign(PHOTOS,PRIVATE_DECK.photos)}
 CARDS.forEach(c=>{
   let src,bx,by,bw,bh,img;
   const p=PHOTOS[c.id];
@@ -579,21 +582,23 @@ CARDS.forEach(c=>{
   c.box={x:(cx-hw)/W,y:(cy-hh)/H,w:2*hw/W,h:2*hh/H};
   const pts=Array.from({length:48},(_,k)=>{const t=k/48*2*Math.PI,ex=rx*Math.cos(t),ey=ry*Math.sin(t);return [(cx+ex*Math.cos(ang)-ey*Math.sin(ang)).toFixed(1),(cy+ex*Math.sin(ang)+ey*Math.cos(ang)).toFixed(1)]});
   const rot=`transform="rotate(${p.ang||0} ${cx.toFixed(1)} ${cy.toFixed(1)})"`;
-  c.svg=`<svg class="sign" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Korean sign">${img}`+
+  c.svg=`<svg class="sign" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Korean sign"><rect x="-3000" y="-3000" width="7000" height="7000" fill="#0b1b3d"/>${img}`+
     `<path class="dim" fill-rule="evenodd" fill="rgba(0,0,0,.5)" d="M-800 0H1600V${H}H-800Z M${pts.map(q=>q.join(' ')).join('L')}Z"/>`+
     `<ellipse class="hlw" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" ${rot} fill="none" stroke="#fff" stroke-width="12" opacity=".95"/>`+
     `<ellipse class="hlr" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" ${rot} fill="none" stroke="#2563eb" stroke-width="6"/></svg>`;
 });
 /* crop around the highlighted word at a given aspect ratio (w/h) */
 function cropSvg(c,aspect){
+  /* crop around the highlight at a given aspect ratio (w/h); always large enough for the whole ellipse, may reach past the photo edge */
   const b=c.box,cx=(b.x+b.w/2)*W,cy=(b.y+b.h/2)*H;
-  let ch=Math.max(b.h*H+120,Math.min(H,(b.w*W+120)/aspect)),cwid=ch*aspect;
-  if(cwid>W&&ch>W/aspect){cwid=Math.max(W,b.w*W+60);ch=cwid/aspect}
-  const x0=cwid>=W?cx-cwid/2:Math.max(0,Math.min(W-cwid,cx-cwid/2)),y0=Math.max(0,Math.min(H-ch,cy-ch/2));
+  const ch=Math.max(b.h*H+80,(b.w*W+80)/aspect,Math.min(H,(b.w*W+120)/aspect)),cwid=ch*aspect;
+  let x0=cx-cwid/2,y0=cy-ch/2;
+  if(cwid<=W)x0=Math.max(0,Math.min(W-cwid,x0));if(ch<=H)y0=Math.max(0,Math.min(H-ch,y0));
   return c.svg.replace(`viewBox="0 0 ${W} ${H}"`,`viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${cwid.toFixed(1)} ${ch.toFixed(1)}"`);
 }
 /* the main text of the whole sign, shown after the answer. Cards where the target word is the whole text have no entry. [text, romanization, English meaning] */
 const SIGNS={"c08": ["더건강한 약국", "deongeonganghan yakguk", "“The Healthier Pharmacy” (the shop’s name)"], "c09": ["국군춘천병원", "gukgun chuncheon byeongwon", "Armed Forces Chuncheon Hospital"], "c11": ["행복이 가득한 치과의원", "haengbogi gadeukan chigwauiwon", "“Dental clinic full of happiness” (the clinic’s name)"], "c19": ["삼성역 출구 안내도", "samseongyeok chulgu annaedo", "Samseong Station exit guide map"], "c22": ["마이도시 편의점", "maidosi pyeonuijeom", "“My City” convenience store"], "c30": ["스타벅스 커피", "seutabeokseu keopi", "Starbucks Coffee"], "c32": ["고속터미널", "gosok teomineol", "Express Bus Terminal"], "c33": ["관광수산시장", "gwangwang susan sijang", "Tourist and fish market (Sokcho Central Market)"], "c34": ["장애인 전용 주차구역", "jangaein jeonyong juchagugyeok", "Parking area reserved for people with disabilities"], "c35": ["보행 중 스마트폰 주의", "bohaeng jung seumateupon juui", "Watch out for smartphone use while walking"], "c37": ["김밥천국", "gimbap cheonguk", "“Gimbap Heaven” (a gimbap restaurant chain)"], "c38": ["삼겹살, 목살", "samgyeopsal, moksal", "Pork belly, pork neck"], "c39": ["가마치통닭", "gamachi tongdak", "“Gamachi” whole fried chicken (a chicken restaurant)"], "c40": ["버섯전골맛집", "beoseot jeongol matjip", "Mushroom hotpot restaurant (a well-known place)"]};
+if(window.PRIVATE_DECK)Object.assign(SIGNS,PRIVATE_DECK.signs);
 CARDS.forEach(c=>{const g=SIGNS[c.id];if(g)c.sign={ko:g[0],rom:g[1],en:g[2]}});
 /* only decks that have photos are shown; totals are the real card counts */
 DECKS.splice(0,DECKS.length,...DECKS.filter(d=>CARDS.some(c=>c.deck===d.id)));

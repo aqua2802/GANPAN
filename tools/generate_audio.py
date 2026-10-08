@@ -47,7 +47,12 @@ def load_cards():
     """Pull id, word and example sentence out of the CARDS array in index.html."""
     html = (PROTOTYPE / "index.html").read_text(encoding="utf-8")
     pattern = re.compile(r"\{id:'(c\d+)',deck:'\w+',ko:'([^']+)'.*?exk:'([^']+)'", re.S)
-    return [{"id": m[0], "word": m[1], "example": m[2]} for m in pattern.findall(html)]
+    cards = [{"id": m[0], "word": m[1], "example": m[2]} for m in pattern.findall(html)]
+    private = PROTOTYPE / "private-deck.js"  # optional git-ignored coursework deck (JSON-style quotes)
+    if private.exists():
+        pat2 = re.compile(r"\{id:'(c\d+)',deck:'\w+',ko:\"([^\"]+)\".*?exk:\"([^\"]+)\"", re.S)
+        cards += [{"id": m[0], "word": m[1], "example": m[2]} for m in pat2.findall(private.read_text(encoding="utf-8"))]
+    return cards
 
 
 def synthesize(key, text, tempo):
