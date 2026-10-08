@@ -477,6 +477,7 @@ input[type=range]{accent-color:var(--ink);width:110px}
 </div>
 
 <script src="private-deck.js" onerror="void 0"></script>
+<script src="private-deck-2.js" onerror="void 0"></script>
 <script>
 /* =========================================================
    ICONS
@@ -611,7 +612,7 @@ const deckById=Object.fromEntries(DECKS.map(d=>[d.id,d]));
    cs[id] = {ivl, due, reps, lapses, first:'know'|'hard'|'dont', firstDay}
    ========================================================= */
 const DEFAULT={v:6,reviewStyle:'light',tricky:[],pri:[],onboarded:false,trip:null,dailyNew:10,streak:0,lastStreakDay:null,
-  selected:['eat','health','signs','transit','shop','fun'],diff:[1,2,3],cs:{},bookmarks:[],missDays:{},newDone:{day:0,n:0},
+  selected:['eat','health','signs','transit','shop','stay','fun'],diff:[1,2,3],cs:{},bookmarks:[],missDays:{},newDone:{day:0,n:0},
   settings:{autoAudio:false,haptics:true,reminder:false,retention:90}};
 let S;
 function load(){try{const s=JSON.parse(localStorage.getItem('signswipe')||'{}');S=Object.assign(structuredClone(DEFAULT),s.v===6?s:{})}catch(e){S=structuredClone(DEFAULT)}}

@@ -48,9 +48,8 @@ def load_cards():
     html = (PROTOTYPE / "index.html").read_text(encoding="utf-8")
     pattern = re.compile(r"\{id:'(c\d+)',deck:'\w+',ko:'([^']+)'.*?exk:'([^']+)'", re.S)
     cards = [{"id": m[0], "word": m[1], "example": m[2]} for m in pattern.findall(html)]
-    private = PROTOTYPE / "private-deck.js"  # optional git-ignored coursework deck (JSON-style quotes)
-    if private.exists():
-        pat2 = re.compile(r"\{id:'(c\d+)',deck:'\w+',ko:\"([^\"]+)\".*?exk:\"([^\"]+)\"", re.S)
+    pat2 = re.compile(r"\{id:'(c\d+)',deck:'\w+',ko:\"([^\"]+)\".*?exk:\"([^\"]+)\"", re.S)
+    for private in sorted(PROTOTYPE.glob("private-deck*.js")):  # optional git-ignored coursework deck (JSON-style quotes)
         cards += [{"id": m[0], "word": m[1], "example": m[2]} for m in pat2.findall(private.read_text(encoding="utf-8"))]
     return cards
 
