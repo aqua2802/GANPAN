@@ -81,7 +81,8 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private enum class Fly { RIGHT, LEFT }
-private data class FlyRequest(val dir: Fly, val nonce: Long = System.nanoTime())
+/** a button press asking the top card to fly out; tied to that card so it can never act on the next one */
+private data class FlyRequest(val dir: Fly, val cardId: String, val nonce: Long = System.nanoTime())
 
 @Composable
 fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, onReport: (String) -> Unit) {
@@ -137,7 +138,7 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, onReport:
                     if (top != null) {
                         androidx.compose.runtime.key(top.id, s.round) {
                             TopCard(
-                                card = top, ui = u, images = images, lang = lang, fly = fly,
+                                card = top, ui = u, images = images, lang = lang, fly = fly, onFlyConsumed = { fly = null },
                                 onKnow = { buzz(); vm.know() },
                                 onDont = { buzz(); vm.dontKnow() },
                                 onBookmark = { buzz(); vm.bookmark() },
@@ -171,10 +172,10 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, onReport:
             val active = s.phase == Phase.CARD
             RoundButton("↺", stringResource(R.string.undo), enabled = s.canUndo, size = 48) { vm.undo() }
             RoundButton("✕", stringResource(R.string.dont_know), enabled = active, size = 64, color = Palette.dont) {
-                if (s.awaiting || s.flipped) fly = FlyRequest(Fly.LEFT) else { buzz(); vm.dontKnow() }
+                if (s.awaiting || s.flipped) fly = FlyRequest(Fly.LEFT, s.current ?: "") else { buzz(); vm.dontKnow() }
             }
             RoundButton("✓", stringResource(R.string.know), enabled = active, size = 64, color = Palette.know) {
-                if (s.awaiting) vm.next() else fly = FlyRequest(Fly.RIGHT)
+                if (s.awaiting) vm.next() else fly = FlyRequest(Fly.RIGHT, s.current ?: "")
             }
             val saved = s.current != null && s.current in s.bookmarks
             RoundButton(if (saved) "★" else "☆", stringResource(R.string.save), enabled = active && !s.flipped, size = 48) { vm.bookmark() }
@@ -186,7 +187,7 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, onReport:
 
 @Composable
 private fun TopCard(
-    card: Card, ui: StudyUi, images: ImageLoader, lang: String, fly: FlyRequest?,
+    card: Card, ui: StudyUi, images: ImageLoader, lang: String, fly: FlyRequest?, onFlyConsumed: () -> Unit,
     onKnow: () -> Unit, onDont: () -> Unit, onBookmark: () -> Unit, onTap: () -> Unit, onPeek: () -> Unit,
     onNext: () -> Unit, onPlay: (AudioKind) -> Unit, onReport: () -> Unit,
 ) {
@@ -218,7 +219,7 @@ private fun TopCard(
                 }
             }
         }
-        LaunchedEffect(fly) { fly?.let { judge(it.dir) } }
+        LaunchedEffect(fly) { fly?.takeIf { it.cardId == card.id }?.let { onFlyConsumed(); judge(it.dir) } }
 
         val dx = offset.value.x
         val dy = offset.value.y
