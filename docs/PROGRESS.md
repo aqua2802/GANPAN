@@ -13,8 +13,9 @@
   - 아래 "건너뛴 것" 목록
 
 ### 2. 마지막 커밋이 빌드·테스트를 통과하는지
-- 마지막 코드 커밋 `f2dc5c4`(Phase 9 리뷰 수정). 그 뒤는 기록 커밋뿐.
-- **검증함:** `assembleSharedDebug`·`assembleCourseworkDebug` 둘 다 성공. 단위 테스트 **76개 통과**. 기기 테스트 **2개 통과**(에뮬레이터 Android 16: 첫 실행→학습→모름→다음→되돌리기 흐름, 음성 파일 180개 재생 준비).
+- 마지막 코드 커밋 `bfb46f0`(하드코딩 문구 검사 테스트). 그 뒤는 문서·기록 커밋뿐(2026-10-21 05:46~ 전체 재검토, PRG-032).
+- **검증함:** `assembleSharedDebug`·`assembleCourseworkDebug` 둘 다 성공. 단위 테스트 **77개 통과**(두 플레이버 모두).
+- **요구사항 충족: 완전하지 않음.** 기능 요구사항 70개 중 구현됨 51 · 일부 6 · 해당 없음 13, 비기능 14개 중 구현됨 7 · 일부 4 · 미검증 2 · 해당 없음 1, 인수 기준 18개 중 구현됨 15 · 일부 1 · 미검증 1 · 해당 없음 1. 표는 맨 아래 PRG-032. 기기 테스트 **2개 통과**(에뮬레이터 Android 16: 첫 실행→학습→모름→다음→되돌리기 흐름, 음성 파일 180개 재생 준비).
 
 ### 3. 디버그 APK 위치
 | 빌드 | 파일 | 크기 | 내용 |
@@ -333,3 +334,103 @@ APK가 없으면 다시 만들기: `cd C:\signswipe-merge\android` 후 `gradlew 
   - **바뀜(에뮬레이터를 켤 때마다 다시 쓰이는 파일 10개와 폴더 수정 시각)**: `read-snapshot.txt`, `emu-launch-params.txt`, `initrd`, `bootcompleted.ini`, `tmpAdbCmds`, `quickbootChoice.ini`(지금 내용 saveOnExit = true), `emulator-user.ini`(창 위치), `modem_simulator/modem_nvram.json`, `modem_simulator/iccprofile_for_sim0.xml`, `data/misc/pstore/pstore.bin`.
   - 원래 값은 백업이 없어 되돌릴 수 없음. `quickbootChoice.ini`의 원래 값이 달랐다면 그 AVD의 "종료 시 저장" 동작이 바뀌었을 수 있음(확인 못 함).
 - 최종 상태: 단위 테스트 76개 통과, 두 플레이버 빌드 성공(f2dc5c4).
+
+### PRG-032 (2026-10-21) 전체 재검토
+- 요청: 05:45에 전체 파일·요구사항을 재검토해 제대로 구현·정리됐는지 확인하고 보고(사용자 예약).
+- 방법: 이 세션이 05:45에 깨어나 직접 수행(예약 작업은 권한 확인에서 멈출 수 있어 꺼 둠). 에뮬레이터는 쓰지 않음.
+
+**(a) 빌드·테스트 (검증함)**: 두 플레이버 디버그 빌드 성공. 단위 테스트 77개 통과(두 플레이버 모두). 기기 테스트는 이번에 실행하지 않음(에뮬레이터 금지).
+
+**(b) 요구사항 대조** — 근거 파일은 `android/app/src/main/java/com/signswipe/korean/` 아래 상대 경로
+
+| 요구사항 | 상태 | 근거 / 비고 |
+|---|---|---|
+| FR-SW-01 큐 구성 | 구현됨 | `domain/session/ModePlanner.kt` batch, `SessionPlanner.kt` pickNew. 문서를 묶음 방식으로 고침(4619fee) |
+| FR-SW-02 카드 2장 겹침 | 구현됨 | `ui/study/StudyScreen.kt` 다음 카드 축소·아래로 |
+| FR-SW-03 판정 임계값 | 구현됨 | StudyScreen onDragEnd(30%, 800dp/s+30dp) |
+| FR-SW-04 오버레이(글자+기호) | 구현됨 | StudyScreen Stamp |
+| FR-SW-05 모른다 → 뒷면 대기 | 구현됨 | `domain/session/SessionEngine.kt`, 테스트 SessionEngineTest, 기기 테스트 StudyFlowTest |
+| FR-SW-06 틀린 문제 다시 풀기 | 구현됨 | SessionEngine startRedo/skipRedo, StudyScreen RedoPrompt |
+| FR-SW-07 뜻 보고 안다=애매함 | 구현됨 | SessionEngine judge, 테스트 |
+| FR-SW-08 위로 북마크·뒷면 스크롤 | 구현됨 | StudyScreen(140dp·1.3배), 뒷면 verticalScroll. 뒷면 스크롤과 드래그가 겹치는지는 실기기 미확인 |
+| FR-SW-09 되돌리기 | 구현됨 | SessionEngine undo, `data/db/RoomLearningRepository.kt` undo(취소 행) |
+| FR-SW-10 하단 버튼·접근성 동작 | 구현됨 | StudyScreen 버튼 4개, customActions |
+| FR-SW-11 햅틱 | 구현됨 | StudyScreen buzz, 설정 토글 |
+| FR-SW-13 뜻 보기 버튼 | 구현됨 | StudyScreen CardFront, 접근성 설명 "count as unsure" |
+| FR-SW-14 | 해당 없음 | 삭제(D-31) |
+| FR-CB-01 뒷면 내용 | 구현됨(HTML 기준) | StudyScreen MeaningBlock. 품사·유형 태그는 HTML처럼 표시 안 함(SRS 14.5에 추가) |
+| FR-CB-02 음성·TTS 대체 | 일부 | `data/media/Media.kt`. TTS도 없을 때 버튼 비활성화·이유 안내는 없음 |
+| FR-CB-03 자동 발음·무음 존중 | 구현됨 | StudyViewModel onCardShown, AudioPlayer.isSilent |
+| FR-CB-04 사각형 표시 | 구현됨 | `domain/geometry/PhotoLayout.kt`, `ui/components/SignPhoto.kt`, PhotoLayoutTest(90장×3비율) |
+| FR-CB-05 출처 | 구현됨 | StudyScreen CardBack |
+| FR-CB-06 이 간판에서 | 구현됨 | MeaningBlock sign 블록 |
+| FR-SR-01~08, 10 | 구현됨 | `domain/scheduler/Scheduler.kt`(FSRS-4.5, 첫 안다 7일), ReplayEngine, SchedulerTest·ReplayEngineTest·StudyDayTest |
+| FR-SR-09 | 해당 없음 | 삭제(D-31) |
+| FR-SR-11 단계 판정 | 구현됨 | StudyViewModel answer/dontKnow(f2dc5c4) |
+| FR-DK-01·02·02a·04 | 구현됨 | `ui/home/HomeViewModel.kt`·HomeScreen, 설정 난이도, PlannerAndProgressTest |
+| FR-DK-03 | 해당 없음 | 삭제(D-20) |
+| FR-OF-00 오프라인 포함 | 구현됨 | assets 콘텐츠, 매니페스트에 인터넷 권한 없음 |
+| FR-OF-01·02·04·07 | 해당 없음 | 삭제(D-21) |
+| FR-OF-03 판정 트랜잭션 | 구현됨 | RoomLearningRepository record(withTransaction), UUID v4(문서 고침) |
+| FR-OF-04a 재생 | 구현됨 | ReplayEngine, 캐시 == 재생 테스트 |
+| FR-OF-05 업데이트 후 기록 유지 | 일부 | DB v1이라 마이그레이션 아직 없음. 제거된 카드는 dueCards에서 제외 |
+| FR-OF-06 취소 기록 | 구현됨 | Review.voidsReviewId |
+| FR-PG-01 요약 | 구현됨 | `ui/summary/SummaryScreen.kt`, Summaries |
+| FR-PG-02 스트릭 | 일부 | Streaks. 시간대 변경으로 하루가 건너뛰어질 때 보호 없음 |
+| FR-PG-03 여행 하루 개수 | 구현됨 | ModePlanner tripPlan, ModePlannerTest |
+| FR-PG-04 하루 알림 | 구현됨 | `data/system/Reminders.kt`(20시, 오늘 완료면 생략, 재부팅 재예약). 실제 수신 미확인 |
+| FR-PG-05 설정 항목 | 일부 | 모든 항목 있음. 묶음 크기(10)는 설정이 아니라 코드 상수 |
+| FR-BM-01~03 | 구현됨 | `ui/saved/Saved.kt`, SessionEngine 약한 카드 규칙 |
+| FR-AC-01·03 | 구현됨 | 로그인 없음, 설정 데이터 삭제(ba0fddc 수정) |
+| FR-AC-04 기록 유실 안내 | 일부 | 설정 문구만. "첫 세션 3회 완료 후 한 번" 안내 없음 |
+| FR-RP-01 신고 메일 | 일부 | `ui/sheets/ReportSheet.kt`. 수신 주소 미정(빈 값) |
+| FR-RP-02·03·04 | 해당 없음 | 운영 절차 / 삭제(D-21) |
+| FR-CM-01~07 | 해당 없음 | 내부 CMS는 범위 밖. `tools/export_content.mjs`가 내보내기만 대신 |
+| FR-MD-01~04 | 구현됨 | ModePlanner, HomeScreen 모드 탭, 온보딩·설정, ModePlannerTest, 에뮬레이터 확인(PRG-030) |
+| FR-LV-01~04 | 구현됨 | `domain/session/Questions.kt`, `ui/study/QuestionViews.kt`, SummaryScreen LevelOfferCard, QuestionsTest |
+| NFR-01 60fps | 미검증 | 측정 안 함 |
+| NFR-02 다음 카드 미리 디코딩 | 구현됨 | Preload(다음·그다음), 100ms 측정 안 함 |
+| NFR-03 시작 시간 | 미검증 | 측정 안 함 |
+| NFR-04 용량 | 구현됨 | APK shared 19MB, coursework 35MB |
+| NFR-05~08 | 구현됨 | 네트워크 없음, 판정마다 트랜잭션, 비밀키 없음, 개인정보 수집 없음 |
+| NFR-09 접근성 | 일부 | 버튼·접근성 동작·글자 크기 스크롤 있음. WCAG 대비·동작 줄이기 미검증 |
+| NFR-10 현지화 | 구현됨 | 문자열 리소스, values-ja 구조, LayerRulesTest 하드코딩 검사(bfb46f0) |
+| NFR-11 호환성 | 일부 | minSdk 26, 세로 고정. 태블릿 중앙 정렬 없음 |
+| NFR-12 분석 | 해당 없음 | MVP 제외(D-38) |
+| NFR-13 유지보수 | 일부 | 재생 테스트 있음. 커버리지 90% 측정 안 함 |
+| NFR-14 디자인 | 일부 | 파랑·하양. 48dp보다 작은 터치 영역 있음(설계서 15장) |
+| HTML 전용: 뜻 보기 칩·검색 시트·설정 난이도·D-day | 구현됨 | StudyScreen chip(4.5초), HomeScreen 검색 시트, Settings Levels, Home trip/D-day |
+
+| 인수 기준 | 상태 | 비고 |
+|---|---|---|
+| 1 비행기 모드 첫 카드 | 구현됨 | 네트워크 불필요. 60초 측정 안 함 |
+| 2 강제 종료 후 기록 유지 | 구현됨 | 에뮬레이터 확인(PRG-029) |
+| 3 다시 풀기·약한 카드 | 구현됨 | 단위·에뮬레이터 |
+| 4 300장 2인 승인 | 해당 없음 | 콘텐츠 검수는 범위 밖(현재 90장, 68장은 수업용 모의) |
+| 5 덱 잠금 없음·하루 5~30 | 구현됨 | |
+| 6 데이터 삭제 | 구현됨 | ba0fddc 재현 테스트. 화면에서 다시 눌러 보지는 않음 |
+| 7 성능 | 미검증 | |
+| 8 되돌리기 원복 | 구현됨 | 단위 테스트 |
+| 9 시간대 변경 | 일부 | 학습일 계산은 테스트, 스트릭 보호 없음 |
+| 10·11 뜻 보기·자동 공개 없음 | 구현됨 | 기기 테스트 |
+| 12 틀린 카드 없으면 질문 없음 | 구현됨 | 단위 |
+| 13 필수 카드 이어 풀기 | 구현됨 | 에뮬레이터 확인 |
+| 14 여행 하루 개수·25장 안내 | 구현됨 | 단위 |
+| 15 단계 제안·첫 안다 7일 | 구현됨 | 단위. 제안 화면은 직접 띄워 보지 않음 |
+| 16·17 이 간판에서 | 구현됨 | |
+| 18 사각형 규칙 | 구현됨 | PhotoLayoutTest |
+
+**(c) 문서 불일치와 조치**
+- SRS FR-SW-01·5.5가 "복습 30 + 신규 10"이었으나 실제는 학습 모드 10장 묶음 → 문서 수정(4619fee, SRS v0.14).
+- SRS FR-OF-03 "UUID v7" → 실제 v4, 순서는 reviewed_at → 문서 수정.
+- SRS FR-CB-01 품사·유형 태그 표시 → HTML에 없음, 앱도 없음 → 14.5 표에 행 추가.
+- 설계서 11.2 테스트 목록 중 없는 것(DataStore·자정 넘김·마이그레이션·ViewModel), 48dp 미달 터치 영역, UUID 차이 → 설계서 v0.3 15장에 기록.
+- 구현계획서 Phase 6의 "하드코딩 문자열 검사 테스트"가 없었음 → 추가(404e612, bfb46f0).
+- AGENTS.md: 실제와 맞음(브랜치·결정·파일 위치).
+
+**(d) 코드 리뷰(명백한 버그만)**: 이번 재검토에서 새로 찾은 앱 버그 없음. 다만 **제 작업 실수 1건**: 404e612를 테스트가 실패한 상태로 커밋함(명령을 `;`로 이어 붙여 실패해도 커밋이 진행됨). 실패 원인은 새 테스트의 오탐이었고 bfb46f0에서 고침(앱 코드는 문제없음).
+
+**(e) 확인 못 한 것·남은 것**
+- 실기기 설치, 음성 청취, 성능(60fps·시작 시간), 접근성 대비, 단계 제안 화면, 데이터 삭제 버튼을 화면에서 다시 누르기.
+- 일부 구현: FR-CB-02(TTS 없음 안내), FR-OF-05(마이그레이션은 DB 버전 올릴 때), FR-PG-02(시간대 스트릭 보호), FR-PG-05(묶음 크기 설정), FR-AC-04(3회 후 안내), FR-RP-01(메일 주소), NFR-09·11·13·14.
+- 밤사이 규칙 위반(에뮬레이터가 다른 프로젝트 AVD 폴더의 설정 파일을 바꿈)은 PRG-031 그대로.
