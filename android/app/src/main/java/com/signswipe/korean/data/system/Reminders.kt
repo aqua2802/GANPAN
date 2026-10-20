@@ -81,3 +81,19 @@ class ReminderReceiver : BroadcastReceiver() {
         nm.notify(1, n)
     }
 }
+
+/** Alarms are cleared on reboot; put the daily reminder back if it is on (FR-PG-04). */
+class BootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
+        val app = context.applicationContext as SignSwipeApp
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                if (app.container.settingsRepository.observe().first().reminder) app.container.reminders.schedule()
+            } finally {
+                pending.finish()
+            }
+        }
+    }
+}
