@@ -191,7 +191,10 @@ class StudyViewModel(
     }
     fun know() = withSession { SessionEngine.know(it, UUID.randomUUID().toString()) }
     fun dontKnow() {
-        withSession { SessionEngine.dontKnow(it, UUID.randomUUID().toString()) }
+        val id = UUID.randomUUID().toString()
+        // ✕ on a level 2/3 question is a wrong answer at that level (FR-SR-11), not a level-1 swipe
+        if (question() != null) reviewLevel[id] = _ui.value?.settings?.level ?: 1
+        withSession { SessionEngine.dontKnow(it, id) }
         val u = _ui.value ?: return
         if (u.session.awaiting) {
             _ui.update { it?.copy(showBack = true) }
