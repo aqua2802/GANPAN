@@ -49,7 +49,11 @@ import com.signswipe.korean.ui.theme.Radius
 fun SummaryScreen(
     outcome: SessionOutcome?, content: Content, lang: String,
     hasMore: suspend () -> Boolean, onDone: () -> Unit, onMore: () -> Unit,
+    images: com.signswipe.korean.data.media.ImageLoader? = null,
+    onLevel: (to: Int) -> Unit = {}, onDeclineLevel: (to: Int) -> Unit = {},
 ) {
+    var offerHandled by remember { mutableStateOf(false) }
+    var laterNote by remember { mutableStateOf(false) }
     var more by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { more = hasMore() }
     Column(
@@ -80,6 +84,14 @@ fun SummaryScreen(
             val sec = outcome.durationMs / 1000
             Stat("%d:%02d".format(sec / 60, sec % 60), stringResource(R.string.time))
         }
+        val offer = outcome.levelOffer
+        if (offer != null && !offerHandled && images != null) {
+            Spacer(Modifier.height(16.dp))
+            LevelOfferCard(offer, outcome.sampleCardId, content, images, lang,
+                onYes = { to -> offerHandled = true; onLevel(to) },
+                onNo = { to -> offerHandled = true; if (offer is com.signswipe.korean.domain.session.LevelOffer.Up) { laterNote = true; onDeclineLevel(to) } })
+        }
+        if (laterNote) Text(stringResource(R.string.level_later_note), color = Palette.ink3, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp))
         Spacer(Modifier.height(18.dp))
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.medium)).background(Palette.surface).padding(16.dp)) {
             Text("🔥 " + pluralStringResource(R.plurals.streak_days, outcome.streak, outcome.streak), fontWeight = FontWeight.SemiBold, color = Palette.ink)
@@ -109,6 +121,42 @@ fun SummaryScreen(
         if (more) {
             Spacer(Modifier.height(10.dp))
             GhostButton(stringResource(R.string.one_more_session), onClick = onMore)
+        }
+    }
+}
+
+/** D-34: an example question in the next format, then "Try it" / "Later" (later = never asked again) */
+@Composable
+private fun LevelOfferCard(
+    offer: com.signswipe.korean.domain.session.LevelOffer, sampleId: String?, content: Content,
+    images: com.signswipe.korean.data.media.ImageLoader, lang: String, onYes: (Int) -> Unit, onNo: (Int) -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.medium)).background(Palette.accentSoft).padding(16.dp)) {
+        when (offer) {
+            is com.signswipe.korean.domain.session.LevelOffer.Up -> {
+                Text(stringResource(R.string.level_offer_title), fontWeight = FontWeight.Bold, color = Palette.ink, fontSize = 17.sp)
+                Text(stringResource(if (offer.to == 2) R.string.level_offer_body2 else R.string.level_offer_body3), color = Palette.ink2, fontSize = 14.sp)
+                val sample = sampleId?.let { content.cardsById[it] } ?: content.cards.first()
+                val q = remember(sample.id, offer.to) {
+                    com.signswipe.korean.domain.session.Questions.forCard(sample, content, offer.to, firstTime = false, index = 0, lang = lang, random = kotlin.random.Random(7))
+                }
+                if (q != null) {
+                    Spacer(Modifier.height(10.dp))
+                    Box(Modifier.fillMaxWidth().height(380.dp).clip(RoundedCornerShape(16.dp))) {
+                        com.signswipe.korean.ui.study.QuestionFace(q, content, images, lang, enabled = false) {}
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                PrimaryButton(stringResource(R.string.try_it)) { onYes(offer.to) }
+                androidx.compose.material3.TextButton(onClick = { onNo(offer.to) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.later), color = Palette.ink3) }
+            }
+            is com.signswipe.korean.domain.session.LevelOffer.Down -> {
+                Text(stringResource(R.string.level_down_title), fontWeight = FontWeight.Bold, color = Palette.ink, fontSize = 17.sp)
+                Text(stringResource(R.string.level_down_body), color = Palette.ink2, fontSize = 14.sp)
+                Spacer(Modifier.height(12.dp))
+                PrimaryButton(stringResource(R.string.go_back_level)) { onYes(offer.to) }
+                androidx.compose.material3.TextButton(onClick = { onNo(offer.to) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.keep_level), color = Palette.ink3) }
+            }
         }
     }
 }

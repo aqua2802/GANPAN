@@ -196,6 +196,27 @@
     <string name="range_all">All</string>
     <string name="learning_mode">Learning mode</string>
 
+    <!-- question levels (D-33, D-34) -->
+    <string name="q_what_means">What does the outlined word mean?</string>
+    <string name="q_which_one">Which one says “%1$s”?</string>
+    <string name="q_build_word">The hidden word means “%1$s”. Tap the blocks in order.</string>
+    <string name="q_check">Check</string>
+    <string name="level_offer_title">Ready for a harder way?</string>
+    <string name="level_offer_body2">You knew 9 out of 10. Next time, signs you already know come as 4-choice questions, like this one.</string>
+    <string name="level_offer_body3">You got 9 out of 10 right. Next, the word is hidden and you build it from blocks, like this one.</string>
+    <string name="try_it">Try it</string>
+    <string name="later">Later</string>
+    <string name="level_later_note">OK. You can change this anytime in Settings. We won\'t ask again.</string>
+    <string name="level_down_title">Go back a level?</string>
+    <string name="level_down_body">This round was tough. An easier format may help the signs stick.</string>
+    <string name="go_back_level">Go back a level</string>
+    <string name="keep_level">Keep this level</string>
+    <string name="question_level">Question level</string>
+    <string name="question_level_hint">New signs are always swiped first</string>
+    <string name="level_1">Swipe</string>
+    <string name="level_2">Choose</string>
+    <string name="level_3">Build</string>
+
     <!-- reminder -->
     <string name="reminder_channel">Daily reminder</string>
     <string name="reminder_title">Time for a few signs</string>

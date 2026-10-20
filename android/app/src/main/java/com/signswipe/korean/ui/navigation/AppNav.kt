@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -40,6 +42,7 @@ fun AppNav(c: AppContainer, startOnboarding: Boolean) {
     val nav = rememberNavController()
     val content = c.contentRepository.load()
     val lang by c.languageFlow.collectAsState(initial = "en")
+    val scope = rememberCoroutineScope()
     fun startStudy(req: SessionRequest) {
         c.sessionHub.request = req
         nav.navigate(Routes.STUDY) { launchSingleTop = true }
@@ -74,7 +77,7 @@ fun AppNav(c: AppContainer, startOnboarding: Boolean) {
                         StudyExit.NONE -> Unit
                     }
                 }
-                StudyScreen(vm, c.imageLoader, lang, onReport = openReport)
+                StudyScreen(vm, c.imageLoader, lang, content, onReport = openReport)
             }
             composable(Routes.SUMMARY) {
                 SummaryScreen(
@@ -82,6 +85,9 @@ fun AppNav(c: AppContainer, startOnboarding: Boolean) {
                     hasMore = { c.hasMoreToStudy() },
                     onDone = { nav.popBackStack(Routes.HOME, inclusive = false) },
                     onMore = { startStudy(SessionRequest(extra = true)) },
+                    images = c.imageLoader,
+                    onLevel = { to -> scope.launch { c.settingsRepository.update { it.copy(level = to) } } },
+                    onDeclineLevel = { to -> scope.launch { c.settingsRepository.update { it.copy(declinedLevels = it.declinedLevels + to) } } },
                 )
             }
             composable(Routes.SAVED) {

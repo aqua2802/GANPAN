@@ -85,7 +85,7 @@ private enum class Fly { RIGHT, LEFT }
 private data class FlyRequest(val dir: Fly, val cardId: String, val nonce: Long = System.nanoTime())
 
 @Composable
-fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, onReport: (String) -> Unit) {
+fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, content: com.signswipe.korean.domain.model.Content, onReport: (String) -> Unit) {
     val ui by vm.ui.collectAsState()
     val u = ui
     Column(
@@ -139,6 +139,7 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, onReport:
                         androidx.compose.runtime.key(top.id, s.round) {
                             TopCard(
                                 card = top, ui = u, images = images, lang = lang, fly = fly, onFlyConsumed = { fly = null },
+                                question = vm.question(), content = content, onAnswer = { buzz(); vm.answer(it) },
                                 onKnow = { buzz(); vm.know() },
                                 onDont = { buzz(); vm.dontKnow() },
                                 onBookmark = { buzz(); vm.bookmark() },
@@ -174,7 +175,8 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, onReport:
             RoundButton("✕", stringResource(R.string.dont_know), enabled = active, size = 64, color = Palette.dont) {
                 if (s.awaiting || s.flipped) fly = FlyRequest(Fly.LEFT, s.current ?: "") else { buzz(); vm.dontKnow() }
             }
-            RoundButton("✓", stringResource(R.string.know), enabled = active, size = 64, color = Palette.know) {
+            val asking = vm.question() != null && !s.awaiting
+            RoundButton("✓", stringResource(R.string.know), enabled = active && !asking, size = 64, color = Palette.know) {
                 if (s.awaiting) vm.next() else fly = FlyRequest(Fly.RIGHT, s.current ?: "")
             }
             val saved = s.current != null && s.current in s.bookmarks
@@ -188,6 +190,7 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, onReport:
 @Composable
 private fun TopCard(
     card: Card, ui: StudyUi, images: ImageLoader, lang: String, fly: FlyRequest?, onFlyConsumed: () -> Unit,
+    question: com.signswipe.korean.domain.session.Question?, content: com.signswipe.korean.domain.model.Content, onAnswer: (String) -> Unit,
     onKnow: () -> Unit, onDont: () -> Unit, onBookmark: () -> Unit, onTap: () -> Unit, onPeek: () -> Unit,
     onNext: () -> Unit, onPlay: (AudioKind) -> Unit, onReport: () -> Unit,
 ) {
@@ -243,7 +246,8 @@ private fun TopCard(
                         CustomAccessibilityAction(saveLabel) { onBookmark(); true },
                     )
                 }
-                .pointerInput(card.id, s.awaiting, s.flipped) {
+                .pointerInput(card.id, s.awaiting, s.flipped, question) {
+                    if (question != null && !s.awaiting) return@pointerInput // questions are answered by tapping, not swiping
                     val tracker = VelocityTracker()
                     var acc = Offset.Zero // read synchronously: offset.value may lag behind a fast fling
                     detectDragGestures(
@@ -273,7 +277,8 @@ private fun TopCard(
                 },
         ) {
             if (rotation <= 90f) {
-                CardFront(card, bmp, ui, onTap, onPeek)
+                if (question != null) QuestionFace(question, content, images, lang, enabled = !s.awaiting, onPick = onAnswer)
+                else CardFront(card, bmp, ui, onTap, onPeek)
             } else {
                 Box(Modifier.fillMaxSize().graphicsLayer { rotationY = 180f }) {
                     CardBack(card, bmp, lang, awaiting = s.awaiting, onTap = onTap, onNext = { judge(Fly.LEFT) }, onPlay = onPlay, onReport = onReport)

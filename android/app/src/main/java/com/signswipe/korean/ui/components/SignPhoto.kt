@@ -55,7 +55,7 @@ fun Preload(loader: ImageLoader, card: Card?) {
 
 /** Draws the sign photo with the target word's outline: thin blue line, thin white outer line, nothing inside (FR-CB-04). */
 @Composable
-fun SignPhoto(card: Card, bitmap: ImageBitmap?, frame: PhotoFrame, modifier: Modifier = Modifier) {
+fun SignPhoto(card: Card, bitmap: ImageBitmap?, frame: PhotoFrame, modifier: Modifier = Modifier, maskWord: Boolean = false) {
     BoxWithConstraints(modifier.clipToBounds().background(Palette.signBackdrop)) {
         val density = LocalDensity.current
         val wPx = with(density) { maxWidth.toPx() }
@@ -82,6 +82,7 @@ fun SignPhoto(card: Card, bitmap: ImageBitmap?, frame: PhotoFrame, modifier: Mod
         }
         Canvas(Modifier.fillMaxSize()) {
             if (bitmap != null) drawPhoto(bitmap, placement.image, view, scale)
+            if (maskWord) drawMask(placement, view, scale)
             drawOutlines(placement, view, scale, strokeScale)
         }
     }
@@ -97,6 +98,20 @@ private fun DrawScope.drawPhoto(bitmap: ImageBitmap, box: GBox, view: GBox, scal
         dstOffset = IntOffset(x.roundToInt(), y.roundToInt()),
         dstSize = IntSize((box.w * scale).roundToInt().coerceAtLeast(1), (box.h * scale).roundToInt().coerceAtLeast(1)),
     )
+}
+
+/** level 3 hides the target word (FR-LV-03): fill its outline so only the place of the word shows */
+private fun DrawScope.drawMask(p: Placement, view: GBox, scale: Float) {
+    for (q in p.outlines) {
+        val path = Path().apply {
+            q.forEachIndexed { i, pt ->
+                val x = ((pt.x - view.x) * scale).toFloat(); val y = ((pt.y - view.y) * scale).toFloat()
+                if (i == 0) moveTo(x, y) else lineTo(x, y)
+            }
+            close()
+        }
+        drawPath(path, Palette.sunken)
+    }
 }
 
 private fun DrawScope.drawOutlines(p: Placement, view: GBox, scale: Float, strokeScale: Double) {

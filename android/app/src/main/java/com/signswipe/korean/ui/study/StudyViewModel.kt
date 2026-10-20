@@ -71,6 +71,9 @@ class StudyViewModel(
     private var finished = false
     /** essential mode: position of the first card of this session, so progress can be saved as cards are done */
     private var essentialStart: Int? = null
+    private val questionCache = HashMap<String, com.signswipe.korean.domain.session.Question?>()
+    /** level of the question each review answered, saved with the review */
+    private val reviewLevel = HashMap<String, Int>()
     private val sessionId = UUID.randomUUID().toString()
 
     init {
@@ -106,6 +109,34 @@ class StudyViewModel(
 
     fun card(id: String?): Card? = id?.let { content.cardsById[it] }
 
+    /** the level 2/3 question for the current card, or null for a swipe card (FR-LV-01) */
+    fun question(): com.signswipe.korean.domain.session.Question? {
+        val u = _ui.value ?: return null
+        val s = u.session
+        val id = s.current ?: return null
+        val key = "$id#${s.round}#${s.roundDone}"
+        return questionCache.getOrPut(key) {
+            val c = card(id) ?: return@getOrPut null
+            com.signswipe.korean.domain.session.Questions.forCard(
+                c, content, u.settings.level, firstTime = id in s.newIds, index = s.roundDone,
+                lang = u.settings.contentLanguage, random = kotlin.random.Random(key.hashCode()),
+            )
+        }
+    }
+
+    /** answer a level 2/3 question: right counts as "know", wrong as "don't know" and shows the back (FR-SR-11) */
+    fun answer(picked: String) {
+        val q = question() ?: return
+        val id = UUID.randomUUID().toString()
+        reviewLevel[id] = _ui.value?.settings?.level ?: 1
+        if (com.signswipe.korean.domain.session.Questions.isCorrect(q, picked)) {
+            withSession { SessionEngine.know(it, id) }
+        } else {
+            withSession { SessionEngine.dontKnow(it, id) }
+            _ui.update { it?.copy(showBack = true) }
+        }
+    }
+
     private fun apply(t: Transition) {
         val before = _ui.value ?: return
         val cardChanged = before.session.current != t.state.current || before.session.round != t.state.round
@@ -131,7 +162,7 @@ class StudyViewModel(
     private suspend fun run(e: Effect) {
         val settings = _ui.value?.settings ?: Settings()
         when (e) {
-            is Effect.Record -> learning.record(newReview(e.cardId, e.reviewId, e.rating, e.flipped, e.mode, e.isSessionRepeat, null, settings), e.weak)
+            is Effect.Record -> learning.record(newReview(e.cardId, e.reviewId, e.rating, e.flipped, e.mode, e.isSessionRepeat, null, settings, reviewLevel[e.reviewId] ?: 1), e.weak)
             is Effect.Void -> learning.undo(newReview(e.cardId, UUID.randomUUID().toString(), com.signswipe.korean.domain.model.Rating.AGAIN, false, ReviewMode.SCHEDULED, false, e.voidsReviewId, settings), e.weakBefore)
             is Effect.Bookmark -> learning.setBookmark(e.cardId, e.on, clock.nowMillis())
         }
@@ -139,11 +170,11 @@ class StudyViewModel(
 
     private fun newReview(
         cardId: String, id: String, rating: com.signswipe.korean.domain.model.Rating, flipped: Boolean,
-        mode: ReviewMode, repeat: Boolean, voids: String?, settings: Settings,
+        mode: ReviewMode, repeat: Boolean, voids: String?, settings: Settings, level: Int = 1,
     ): Review {
         val at = StudyDay.monotonic(clock.nowMillis(), lastReviewAt)
         lastReviewAt = at
-        return Review(id, cardId, rating, flipped, mode, 1, repeat, voids, sessionId, at, StudyDay.of(at, clock.zone()), settings.retention)
+        return Review(id, cardId, rating, flipped, mode, level, repeat, voids, sessionId, at, StudyDay.of(at, clock.zone()), settings.retention)
     }
 
     private fun onCardShown() {
@@ -204,6 +235,9 @@ class StudyViewModel(
                 streak = Streaks.current(days, today),
                 streakCountedToday = today in days,
                 dueTomorrow = ProgressCalc.dueTomorrow(states, today),
+                levelOffer = if (completed && u.session.mode != ReviewMode.WEAK) com.signswipe.korean.domain.session.LevelOffers.after(u.session, u.settings.level, u.settings.declinedLevels) else null,
+                sampleCardId = u.session.results.lastOrNull { it.rating == com.signswipe.korean.domain.model.Rating.GOOD && it.cardId !in u.session.newIds }?.cardId
+                    ?: u.session.results.lastOrNull { it.rating == com.signswipe.korean.domain.model.Rating.GOOD }?.cardId,
             )
             _exit.value = StudyExit.SUMMARY
         }

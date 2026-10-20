@@ -136,6 +136,13 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onDeleted: () -> U
                     }
                 }
             }
+            SettingRow(stringResource(R.string.question_level), stringResource(R.string.question_level_hint)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    listOf(1 to R.string.level_1, 2 to R.string.level_2, 3 to R.string.level_3).forEach { (l, label) ->
+                        Chip(stringResource(label), st.level == l) { vm.update { it.copy(level = l) } }
+                    }
+                }
+            }
             SettingRow(stringResource(R.string.trip_range), null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     listOf(TripRange.ESSENTIAL to R.string.range_essential, TripRange.CORE to R.string.range_core, TripRange.ALL to R.string.range_all).forEach { (r, label) ->

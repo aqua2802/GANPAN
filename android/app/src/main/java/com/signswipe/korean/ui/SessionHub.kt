@@ -20,6 +20,10 @@ data class SessionOutcome(
     val streak: Int,
     val streakCountedToday: Boolean,
     val dueTomorrow: Int,
+    /** offer a harder or easier level after this batch (D-34) */
+    val levelOffer: com.signswipe.korean.domain.session.LevelOffer? = null,
+    /** a card the learner just got right, used for the example question */
+    val sampleCardId: String? = null,
 )
 
 /** Hands the session request from Home/Saved to Study, and the outcome from Study to Summary. */
