@@ -52,6 +52,8 @@ data class Card(
     val audioExample: String,
     /** folder inside assets that holds this card's image and audio */
     val assetRoot: String,
+    /** position inside its essential group (D-30), null for non-essential cards */
+    val essentialOrder: Int? = null,
 )
 
 data class Deck(val id: String, val order: Int, val ko: String, val title: LocalizedText)

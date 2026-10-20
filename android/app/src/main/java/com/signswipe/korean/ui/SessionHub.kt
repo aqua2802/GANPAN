@@ -8,6 +8,8 @@ data class SessionRequest(
     val cardIds: List<String>? = null,
     val mode: ReviewMode = ReviewMode.SCHEDULED,
     val nothingDue: Boolean = false,
+    /** "10 more": go past today's share in the trip-date mode (FR-MD-04) */
+    val extra: Boolean = false,
 )
 
 data class SessionOutcome(

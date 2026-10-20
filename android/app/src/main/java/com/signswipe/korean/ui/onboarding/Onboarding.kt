@@ -47,6 +47,8 @@ import com.signswipe.korean.core.StudyDay
 import com.signswipe.korean.data.media.ImageLoader
 import com.signswipe.korean.domain.model.Content
 import com.signswipe.korean.domain.model.Settings
+import com.signswipe.korean.domain.model.StudyMode
+import com.signswipe.korean.domain.model.TripRange
 import com.signswipe.korean.domain.repository.LearningRepository
 import com.signswipe.korean.domain.repository.SettingsRepository
 import com.signswipe.korean.domain.session.TripGoal
@@ -81,11 +83,14 @@ class OnboardingViewModel(
 
     fun suggestion(trip: LocalDate): Int? = TripGoal.suggest(trip, today, content.cards.size)
 
-    fun finish(language: String, trip: LocalDate?, done: () -> Unit) {
+    fun finish(language: String, trip: LocalDate?, done: () -> Unit, mode: StudyMode = StudyMode.FREE, range: TripRange = TripRange.ALL) {
         viewModelScope.launch {
             val goal = trip?.let { suggestion(it) }
             settings.update {
-                it.copy(onboarded = true, contentLanguage = language, tripDate = if (goal != null) trip else null, dailyNew = goal ?: it.dailyNew)
+                it.copy(
+                    onboarded = true, contentLanguage = language, tripDate = if (goal != null) trip else null, dailyNew = goal ?: it.dailyNew,
+                    studyMode = if (mode == StudyMode.TRIP && goal == null) StudyMode.FREE else mode, tripRange = range,
+                )
             }
             learning.observeStates().first()
             done()
@@ -101,13 +106,15 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
     var trip by remember { mutableStateOf<LocalDate?>(null) }
     var notYet by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
-    val finish = { vm.finish(lang, trip, onDone) }
+    var mode by remember { mutableStateOf(StudyMode.FREE) }
+    var range by remember { mutableStateOf(TripRange.ALL) }
+    val finish = { vm.finish(lang, trip, onDone, mode, range) }
 
     Column(Modifier.fillMaxSize().background(Palette.bg).statusBarsPadding().navigationBarsPadding().padding(22.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             if (step > 0) {
                 Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    repeat(3) { i -> Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(9.dp)).background(if (i < step) Palette.accent else Palette.line2)) }
+                    repeat(4) { i -> Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(9.dp)).background(if (i < step) Palette.accent else Palette.line2)) }
                 }
             } else Spacer(Modifier.weight(1f))
             TextButton(onClick = { vm.finish("en", null, onDone) }) { Text(stringResource(R.string.skip), color = Palette.ink3) }
@@ -157,6 +164,25 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
                     }
                 }
                 3 -> {
+                    Text(stringResource(R.string.mode_title), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
+                    Text(stringResource(R.string.mode_body), fontSize = 15.sp, color = Palette.ink2)
+                    Spacer(Modifier.height(18.dp))
+                    listOf(
+                        Triple(StudyMode.FREE, R.string.mode_free, R.string.mode_free_desc),
+                        Triple(StudyMode.ESSENTIAL, R.string.mode_essential, R.string.mode_essential_desc),
+                        Triple(StudyMode.TRIP, R.string.mode_trip, R.string.mode_trip_desc),
+                    ).forEach { (m, t, d) ->
+                        Column(
+                            Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(Radius.medium)).background(Palette.surface)
+                                .border(if (mode == m) 2.dp else 0.dp, if (mode == m) Palette.accent else Color.Transparent, RoundedCornerShape(Radius.medium))
+                                .clickable { mode = m }.padding(16.dp),
+                        ) {
+                            Text(stringResource(t), fontWeight = FontWeight.SemiBold, color = Palette.ink)
+                            Text(stringResource(d), fontSize = 13.sp, color = Palette.ink2)
+                        }
+                    }
+                }
+                4 -> {
                     Text(stringResource(R.string.ob_trip_title), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
                     Text(stringResource(R.string.ob_trip_body), fontSize = 15.sp, color = Palette.ink2)
                     Spacer(Modifier.height(18.dp))
@@ -164,6 +190,16 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.medium)).background(Palette.surface).clickable { picking = true }.padding(18.dp),
                     ) { Text(trip?.toString() ?: stringResource(R.string.pick_date), color = if (trip == null) Palette.ink3 else Palette.ink, fontWeight = FontWeight.SemiBold) }
                     Spacer(Modifier.height(14.dp))
+                    if (mode == StudyMode.TRIP) {
+                        Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            listOf(TripRange.ESSENTIAL to R.string.range_essential, TripRange.CORE to R.string.range_core, TripRange.ALL to R.string.range_all).forEach { (r, l) ->
+                                Text(
+                                    stringResource(l), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = if (range == r) Color.White else Palette.ink2,
+                                    modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(if (range == r) Palette.accent else Palette.sunken).clickable { range = r }.padding(horizontal = 12.dp, vertical = 7.dp),
+                                )
+                            }
+                        }
+                    }
                     val goal = trip?.let { vm.suggestion(it) } ?: Settings.DEFAULT_DAILY_NEW
                     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.medium)).background(Palette.accentSoft).padding(16.dp)) {
                         Text(stringResource(R.string.daily_goal), fontSize = 12.sp, color = Palette.ink3, fontWeight = FontWeight.SemiBold)
@@ -179,9 +215,10 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
                 if (!notYet) TextButton(onClick = { notYet = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ob_read_no), color = Palette.ink3) }
                 else TextButton(onClick = { step = 3 }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.continue_anyway), color = Palette.ink3) }
             }
-            3 -> {
+            3 -> PrimaryButton(stringResource(R.string.continue_)) { if (mode == StudyMode.ESSENTIAL) finish() else step = 4 }
+            4 -> {
                 PrimaryButton(stringResource(R.string.start_learning), onClick = finish)
-                TextButton(onClick = { trip = null; vm.finish(lang, null, onDone) }, modifier = Modifier.fillMaxWidth()) {
+                TextButton(onClick = { trip = null; vm.finish(lang, null, onDone, if (mode == StudyMode.TRIP) StudyMode.FREE else mode) }, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.ob_no_date), color = Palette.ink3)
                 }
             }

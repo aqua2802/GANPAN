@@ -1,0 +1,9 @@
+{
+  "_note": "Priority tiers (SRS D-30). essential = the one-day essentials, split by group; core = common next steps; every other card is general. Chosen by the assistant on 2026-10-22 (user asked not to be woken); change freely and re-run tools/export_content.mjs.",
+  "essential": {
+    "emergency": ["c08", "c09", "c47", "c56", "c110", "c86", "c74", "c61", "c35", "c106"],
+    "transit": ["c16", "c17", "c18", "c19", "c29", "c50", "c72", "c108", "c90", "c107"],
+    "daily": ["c12", "c22", "c53", "c41", "c81", "c51", "c97", "c62", "c49", "c48"]
+  },
+  "core": ["c45", "c30", "c13", "c85", "c80", "c11", "c79", "c33", "c34", "c95", "c92", "c91", "c94", "c71", "c96", "c109", "c101", "c103", "c93", "c83"]
+}

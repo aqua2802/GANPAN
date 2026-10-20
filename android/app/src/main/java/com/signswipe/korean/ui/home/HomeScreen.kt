@@ -41,6 +41,8 @@ import androidx.compose.ui.unit.sp
 import com.signswipe.korean.R
 import com.signswipe.korean.data.media.ImageLoader
 import com.signswipe.korean.domain.model.Card
+import com.signswipe.korean.domain.model.StudyMode
+import androidx.compose.material3.TextButton
 import com.signswipe.korean.ui.SessionRequest
 import com.signswipe.korean.ui.components.CardRow
 import com.signswipe.korean.ui.components.IconChip
@@ -79,20 +81,77 @@ fun HomeScreen(
         }
         val u = ui ?: return@Column
 
-        // today
-        Column(Modifier.fillMaxWidth().padding(top = 18.dp).clip(RoundedCornerShape(Radius.large)).background(Palette.surface).padding(20.dp)) {
-            Text(stringResource(R.string.today), color = Palette.ink3, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-            Text(
-                if (u.todayCount > 0) pluralStringResource(R.plurals.cards_count, u.todayCount, u.todayCount) else stringResource(R.string.nothing_due),
-                fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Palette.ink,
-            )
-            if (u.todayCount > 0) Text(stringResource(R.string.today_split, u.dueCount, u.newCount), color = Palette.ink2, fontSize = 14.sp)
-            u.tripDays?.let { d ->
-                Spacer(Modifier.height(6.dp))
-                Text(if (d > 0) pluralStringResource(R.plurals.days_until_korea, d.toInt(), d.toInt()) else stringResource(R.string.in_korea), color = Palette.accent2, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        // learning mode (D-29)
+        Row(Modifier.fillMaxWidth().padding(top = 16.dp).clip(RoundedCornerShape(14.dp)).background(Palette.sunken).padding(4.dp)) {
+            listOf(StudyMode.FREE to R.string.mode_free, StudyMode.ESSENTIAL to R.string.mode_essential, StudyMode.TRIP to R.string.mode_trip).forEach { (m, label) ->
+                val on = u.mode == m
+                Box(
+                    Modifier.weight(1f).height(38.dp).clip(RoundedCornerShape(11.dp)).background(if (on) Palette.surface else Color.Transparent)
+                        .clickable { vm.setMode(m) },
+                    contentAlignment = Alignment.Center,
+                ) { Text(stringResource(label), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = if (on) Palette.ink else Palette.ink3) }
             }
-            Spacer(Modifier.height(16.dp))
-            PrimaryButton(stringResource(if (u.todayCount > 0) R.string.start_swiping else R.string.free_practice), onClick = onStart)
+        }
+
+        // today
+        Column(Modifier.fillMaxWidth().padding(top = 12.dp).clip(RoundedCornerShape(Radius.large)).background(Palette.surface).padding(20.dp)) {
+            when (u.mode) {
+                StudyMode.ESSENTIAL -> {
+                    Text(stringResource(R.string.essential_title), color = Palette.ink3, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.essential_progress, u.essentialDone, u.essentialTotal), fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
+                    Text(stringResource(R.string.essential_groups), color = Palette.ink2, fontSize = 14.sp)
+                    Spacer(Modifier.height(10.dp))
+                    ProgressBar(listOf((u.essentialDone.toFloat() / u.essentialTotal.coerceAtLeast(1)) to Palette.accent))
+                    Spacer(Modifier.height(16.dp))
+                    if (u.essentialDone >= u.essentialTotal) {
+                        Text(stringResource(R.string.essential_done), color = Palette.accent2, fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.height(10.dp))
+                        PrimaryButton(stringResource(R.string.start_over)) { vm.restartEssentials() }
+                    } else {
+                        PrimaryButton(stringResource(if (u.essentialDone == 0) R.string.start_swiping else R.string.continue_where_left), onClick = onStart)
+                        if (u.essentialDone > 0) TextButton(onClick = { vm.restartEssentials() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.start_over), color = Palette.ink3) }
+                    }
+                }
+                else -> {
+                    Text(stringResource(R.string.today), color = Palette.ink3, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        if (u.todayCount > 0) pluralStringResource(R.plurals.cards_count, u.todayCount, u.todayCount) else stringResource(R.string.nothing_due),
+                        fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Palette.ink,
+                    )
+                    if (u.todayCount > 0) Text(stringResource(R.string.today_split, u.dueCount, u.newCount), color = Palette.ink2, fontSize = 14.sp)
+                    if (u.mode == StudyMode.TRIP) {
+                        val t = u.trip
+                        Spacer(Modifier.height(6.dp))
+                        if (t == null) {
+                            Text(stringResource(R.string.trip_needs_date), color = Palette.ink2, fontSize = 14.sp)
+                            TextButton(onClick = onSettings) { Text(stringResource(R.string.set_trip_date)) }
+                        } else if (t.daysLeft <= 0) {
+                            Text(stringResource(R.string.in_korea_try_essentials), color = Palette.accent2, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                            TextButton(onClick = { vm.setMode(StudyMode.ESSENTIAL) }) { Text(stringResource(R.string.mode_essential)) }
+                        } else {
+                            Text(stringResource(R.string.trip_pace, t.daysLeft.toInt(), t.perDay, t.remaining), color = Palette.accent2, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                            if (t.tooMany) {
+                                Text(stringResource(R.string.trip_too_many), color = Palette.ink2, fontSize = 13.sp)
+                                TextButton(onClick = { vm.setMode(StudyMode.ESSENTIAL) }) { Text(stringResource(R.string.mode_essential)) }
+                            }
+                        }
+                    } else {
+                        u.tripDays?.let { d ->
+                            Spacer(Modifier.height(6.dp))
+                            Text(if (d > 0) pluralStringResource(R.plurals.days_until_korea, d.toInt(), d.toInt()) else stringResource(R.string.in_korea), color = Palette.accent2, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                    Spacer(Modifier.height(16.dp))
+                    when {
+                        u.todayCount > 0 -> PrimaryButton(stringResource(R.string.start_swiping), onClick = onStart)
+                        u.moreAvailable -> PrimaryButton(stringResource(R.string.ten_more)) { onStartCards(SessionRequest(extra = true)) }
+                        else -> PrimaryButton(stringResource(R.string.free_practice), onClick = onStart)
+                    }
+                    if (u.todayCount > 0 && u.moreAvailable) {
+                        Text(stringResource(R.string.goal_hint), color = Palette.ink3, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
+                    }
+                }
+            }
         }
 
         // weak signs (D-31)

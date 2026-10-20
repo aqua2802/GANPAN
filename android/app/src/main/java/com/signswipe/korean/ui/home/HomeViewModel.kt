@@ -12,7 +12,9 @@ import com.signswipe.korean.domain.repository.LearningRepository
 import com.signswipe.korean.domain.repository.SettingsRepository
 import com.signswipe.korean.domain.session.DeckProgress
 import com.signswipe.korean.domain.session.ProgressCalc
-import com.signswipe.korean.domain.session.SessionPlanner
+import com.signswipe.korean.domain.session.ModePlanner
+import com.signswipe.korean.domain.session.TripPlan
+import com.signswipe.korean.domain.model.StudyMode
 import com.signswipe.korean.domain.session.Streaks
 import com.signswipe.korean.domain.session.TripGoal
 import com.signswipe.korean.ui.SessionRequest
@@ -32,6 +34,12 @@ data class HomeUi(
     val tripDays: Long?,
     val streak: Int,
     val decks: List<DeckRow>,
+    val mode: StudyMode,
+    val essentialDone: Int,
+    val essentialTotal: Int,
+    val trip: TripPlan?,
+    /** new cards are left beyond today's goal: offer "10 more" */
+    val moreAvailable: Boolean,
 )
 
 class HomeViewModel(
@@ -39,15 +47,21 @@ class HomeViewModel(
     private val learning: LearningRepository,
     private val settings: SettingsRepository,
     private val clock: Clock,
-    private val planner: SessionPlanner = SessionPlanner(),
+    private val planner: ModePlanner = ModePlanner(),
 ) : ViewModel() {
 
     val ui: StateFlow<HomeUi?> = combine(
         learning.observeStates(), settings.observe(), learning.observeWeak(), learning.observeStreakDays(),
     ) { states, s, weak, days ->
         val today = StudyDay.today(clock)
-        val plan = planner.plan(content, states, s, today)
+        val plan = planner.batch(content, states, s, today)
+        val essentials = planner.essentials(content).size
         HomeUi(
+            mode = s.studyMode,
+            essentialDone = s.essentialPosition.coerceAtMost(essentials),
+            essentialTotal = essentials,
+            trip = planner.tripPlan(content, states, s, today),
+            moreAvailable = !planner.batch(content, states, s, today, extra = true).practice,
             todayCount = if (plan.practice) 0 else plan.cardIds.size,
             dueCount = plan.dueCount,
             newCount = plan.newCount,
@@ -70,6 +84,15 @@ class HomeViewModel(
                 if (next.isEmpty()) s else s.copy(selectedDecks = if (next == all) null else next)
             }
         }
+    }
+
+    fun setMode(mode: StudyMode) {
+        viewModelScope.launch { settings.update { it.copy(studyMode = mode) } }
+    }
+
+    /** start the one-day essentials again from the first card (FR-MD-03) */
+    fun restartEssentials() {
+        viewModelScope.launch { settings.update { it.copy(essentialPosition = 0) } }
     }
 
     fun weakRequest(): SessionRequest? {

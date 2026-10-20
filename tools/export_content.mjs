@@ -57,6 +57,10 @@ function jpegSize(file) {
 }
 
 const lang = en => ({ en: en ?? null, ja: null });
+const prio = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'priorities.json'), 'utf8'));
+const essentialGroup = {};
+for (const [g, ids] of Object.entries(prio.essential)) ids.forEach((id, i) => { essentialGroup[id] = { g, i } });
+const coreIds = new Set(prio.core);
 const order = {};
 const out = { shared: [], private: [] };
 for (const c of cards) {
@@ -70,7 +74,9 @@ for (const c of cards) {
   const img = 'images/' + path.basename(p.src);
   const card = {
     id: c.id, deck: c.deck, order: order[c.deck], difficulty: c.d,
-    priority: 'general', essentialGroup: null,
+    priority: essentialGroup[c.id] ? 'essential' : coreIds.has(c.id) ? 'core' : 'general',
+    essentialGroup: essentialGroup[c.id]?.g ?? null,
+    essentialOrder: essentialGroup[c.id]?.i ?? null,
     ko: c.ko, romanization: c.rom, meaning: lang(c.en), tags: c.tags || [],
     exampleKo: c.exk, example: lang(c.exe), tip: c.tip ? lang(c.tip) : null,
     sign: g ? { ko: g[0], romanization: g[1], meaning: lang(g[2]) } : null,

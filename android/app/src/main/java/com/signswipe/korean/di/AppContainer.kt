@@ -18,7 +18,7 @@ import com.signswipe.korean.domain.repository.SettingsRepository
 import com.signswipe.korean.domain.scheduler.Fsrs45Scheduler
 import com.signswipe.korean.domain.scheduler.ReplayEngine
 import com.signswipe.korean.domain.scheduler.Scheduler
-import com.signswipe.korean.domain.session.SessionPlanner
+import com.signswipe.korean.domain.session.ModePlanner
 import com.signswipe.korean.ui.SessionHub
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -45,10 +45,10 @@ class AppContainer(context: Context) {
     /** meaning language; falls back to English inside the content model (D-37) */
     val languageFlow: Flow<String> get() = settingsRepository.observe().map { it.contentLanguage }.distinctUntilChanged()
 
+    /** whether "one more session" makes sense after a summary */
     suspend fun hasMoreToStudy(): Boolean {
-        val plan = SessionPlanner().plan(
-            contentRepository.load(), learningRepository.observeStates().first(), settingsRepository.observe().first(), StudyDay.today(clock),
-        )
-        return !plan.practice
+        val s = settingsRepository.observe().first()
+        val plan = ModePlanner().batch(contentRepository.load(), learningRepository.observeStates().first(), s, StudyDay.today(clock), extra = true)
+        return !plan.practice && plan.cardIds.isNotEmpty()
     }
 }

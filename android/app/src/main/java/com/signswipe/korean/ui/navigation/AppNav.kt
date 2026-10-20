@@ -81,7 +81,7 @@ fun AppNav(c: AppContainer, startOnboarding: Boolean) {
                     outcome = c.sessionHub.outcome, content = content, lang = lang,
                     hasMore = { c.hasMoreToStudy() },
                     onDone = { nav.popBackStack(Routes.HOME, inclusive = false) },
-                    onMore = { startStudy(SessionRequest()) },
+                    onMore = { startStudy(SessionRequest(extra = true)) },
                 )
             }
             composable(Routes.SAVED) {

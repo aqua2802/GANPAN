@@ -41,6 +41,7 @@ internal data class CardDto(
     val difficulty: Int,
     val priority: String = "general",
     val essentialGroup: String? = null,
+    val essentialOrder: Int? = null,
     val ko: String,
     val romanization: String,
     val meaning: Map<String, String?>,
@@ -113,6 +114,7 @@ object ContentParser {
             audioWord = audio.word,
             audioExample = audio.example,
             assetRoot = root,
+            essentialOrder = essentialOrder,
         )
     }
 }

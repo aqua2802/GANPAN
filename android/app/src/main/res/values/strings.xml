@@ -168,6 +168,34 @@
     <string name="send_report">Send report</string>
     <string name="report_copied">No mail app found. The report was copied so you can paste it.</string>
 
+    <!-- learning modes (D-29) -->
+    <string name="mode_free">Free study</string>
+    <string name="mode_essential">Essentials</string>
+    <string name="mode_trip">Trip plan</string>
+    <string name="mode_title">How do you want to learn?</string>
+    <string name="mode_body">You can switch anytime from the home screen.</string>
+    <string name="mode_free_desc">10 signs at a time, as many rounds as you like.</string>
+    <string name="mode_essential_desc">Landing soon? The must-know signs for emergencies, getting around and daily life, in one go.</string>
+    <string name="mode_trip_desc">Pick your trip date and how much to cover. We split it into a daily plan.</string>
+    <string name="essential_title">Must-know signs</string>
+    <string name="essential_progress">%1$d/%2$d</string>
+    <string name="essential_groups">Emergency → Getting around → Daily life</string>
+    <string name="essential_done">All done. You know the must-know signs.</string>
+    <string name="start_over">Start over</string>
+    <string name="continue_where_left">Continue where you left off</string>
+    <string name="trip_needs_date">Set your trip date to get a daily plan.</string>
+    <string name="set_trip_date">Set trip date</string>
+    <string name="in_korea_try_essentials">Already in Korea? Try the must-know signs.</string>
+    <string name="trip_pace">%1$d days left · %2$d a day · %3$d to go</string>
+    <string name="trip_too_many">That is a lot for each day. The must-know signs may help more.</string>
+    <string name="ten_more">10 more signs</string>
+    <string name="goal_hint">Done with today\'s goal? You can always do 10 more.</string>
+    <string name="trip_range">Trip plan covers</string>
+    <string name="range_essential">Must-know</string>
+    <string name="range_core">+ Common</string>
+    <string name="range_all">All</string>
+    <string name="learning_mode">Learning mode</string>
+
     <!-- reminder -->
     <string name="reminder_channel">Daily reminder</string>
     <string name="reminder_title">Time for a few signs</string>

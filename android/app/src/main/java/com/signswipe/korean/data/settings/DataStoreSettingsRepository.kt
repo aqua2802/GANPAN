@@ -10,6 +10,8 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.signswipe.korean.domain.model.Settings
+import com.signswipe.korean.domain.model.StudyMode
+import com.signswipe.korean.domain.model.TripRange
 import com.signswipe.korean.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -27,6 +29,11 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         val reminder = booleanPreferencesKey("reminder")
         val decks = stringSetPreferencesKey("selectedDecks")
         val difficulties = stringSetPreferencesKey("difficulties")
+        val mode = stringPreferencesKey("studyMode")
+        val range = stringPreferencesKey("tripRange")
+        val essentialPos = intPreferencesKey("essentialPosition")
+        val level = intPreferencesKey("level")
+        val declined = stringSetPreferencesKey("declinedLevels")
     }
 
     override fun observe(): Flow<Settings> = store.data.map { it.toSettings() }
@@ -46,6 +53,11 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
             val decks = s.selectedDecks
             if (decks != null) prefs[K.decks] = decks else prefs.remove(K.decks)
             prefs[K.difficulties] = s.difficulties.map { it.toString() }.toSet()
+            prefs[K.mode] = s.studyMode.name
+            prefs[K.range] = s.tripRange.name
+            prefs[K.essentialPos] = s.essentialPosition.coerceAtLeast(0)
+            prefs[K.level] = s.level.coerceIn(1, 3)
+            prefs[K.declined] = s.declinedLevels.map { it.toString() }.toSet()
         }
     }
 
@@ -66,6 +78,11 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
             reminder = this[K.reminder] ?: d.reminder,
             selectedDecks = this[K.decks],
             difficulties = this[K.difficulties]?.mapNotNull { it.toIntOrNull() }?.toSet()?.ifEmpty { null } ?: d.difficulties,
+            studyMode = this[K.mode]?.let { runCatching { StudyMode.valueOf(it) }.getOrNull() } ?: d.studyMode,
+            tripRange = this[K.range]?.let { runCatching { TripRange.valueOf(it) }.getOrNull() } ?: d.tripRange,
+            essentialPosition = this[K.essentialPos] ?: d.essentialPosition,
+            level = this[K.level] ?: d.level,
+            declinedLevels = this[K.declined]?.mapNotNull { it.toIntOrNull() }?.toSet() ?: d.declinedLevels,
         )
     }
 }

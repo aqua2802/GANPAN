@@ -53,6 +53,8 @@ import com.signswipe.korean.core.StudyDay
 import com.signswipe.korean.data.system.Reminders
 import com.signswipe.korean.domain.model.Content
 import com.signswipe.korean.domain.model.Settings
+import com.signswipe.korean.domain.model.StudyMode
+import com.signswipe.korean.domain.model.TripRange
 import com.signswipe.korean.domain.repository.LearningRepository
 import com.signswipe.korean.domain.repository.SettingsRepository
 import com.signswipe.korean.domain.session.TripGoal
@@ -127,6 +129,20 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onDeleted: () -> U
         }
         val st = s ?: return@Column
         Group(stringResource(R.string.learning)) {
+            SettingRow(stringResource(R.string.learning_mode), null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    listOf(StudyMode.FREE to R.string.mode_free, StudyMode.ESSENTIAL to R.string.mode_essential, StudyMode.TRIP to R.string.mode_trip).forEach { (m, label) ->
+                        Chip(stringResource(label), st.studyMode == m) { vm.update { it.copy(studyMode = m) } }
+                    }
+                }
+            }
+            SettingRow(stringResource(R.string.trip_range), null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    listOf(TripRange.ESSENTIAL to R.string.range_essential, TripRange.CORE to R.string.range_core, TripRange.ALL to R.string.range_all).forEach { (r, label) ->
+                        Chip(stringResource(label), st.tripRange == r) { vm.update { it.copy(tripRange = r) } }
+                    }
+                }
+            }
             SettingRow(stringResource(R.string.daily_new), stringResource(R.string.daily_new_range)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     StepButton("−") { vm.update { it.copy(dailyNew = (it.dailyNew - 1).coerceAtLeast(Settings.MIN_DAILY_NEW)) } }
@@ -218,6 +234,15 @@ private fun ToggleRow(title: String, sub: String?, on: Boolean, onChange: (Boole
     SettingRow(title, sub) {
         Switch(checked = on, onCheckedChange = onChange, colors = SwitchDefaults.colors(checkedTrackColor = Palette.accent))
     }
+}
+
+@Composable
+private fun Chip(text: String, on: Boolean, onClick: () -> Unit) {
+    Text(
+        text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = if (on) Color.White else Palette.ink2,
+        modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(if (on) Palette.accent else Palette.sunken).clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+    )
 }
 
 @Composable

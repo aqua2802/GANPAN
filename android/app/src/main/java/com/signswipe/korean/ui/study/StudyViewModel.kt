@@ -18,7 +18,8 @@ import com.signswipe.korean.domain.session.Effect
 import com.signswipe.korean.domain.session.Phase
 import com.signswipe.korean.domain.session.ProgressCalc
 import com.signswipe.korean.domain.session.SessionEngine
-import com.signswipe.korean.domain.session.SessionPlanner
+import com.signswipe.korean.domain.session.ModePlanner
+import com.signswipe.korean.domain.model.StudyMode
 import com.signswipe.korean.domain.session.SessionState
 import com.signswipe.korean.domain.session.Streaks
 import com.signswipe.korean.domain.session.Summaries
@@ -55,7 +56,7 @@ class StudyViewModel(
     private val clock: Clock,
     private val audio: AudioPlayer,
     private val hub: SessionHub,
-    private val planner: SessionPlanner = SessionPlanner(),
+    private val planner: ModePlanner = ModePlanner(),
 ) : ViewModel() {
     private val _ui = MutableStateFlow<StudyUi?>(null)
     val ui: StateFlow<StudyUi?> = _ui.asStateFlow()
@@ -68,6 +69,8 @@ class StudyViewModel(
     private var nothingDue = false
     private var chipJob: Job? = null
     private var finished = false
+    /** essential mode: position of the first card of this session, so progress can be saved as cards are done */
+    private var essentialStart: Int? = null
     private val sessionId = UUID.randomUUID().toString()
 
     init {
@@ -83,13 +86,19 @@ class StudyViewModel(
                 nothingDue = req.nothingDue
                 req.cardIds to req.mode
             } else {
-                val plan = planner.plan(content, states, settings, today)
+                val plan = planner.batch(content, states, settings, today, extra = req.extra)
                 nothingDue = plan.nothingDue
-                plan.cardIds to if (plan.practice) ReviewMode.PRACTICE else ReviewMode.SCHEDULED
+                val mode = when {
+                    plan.practice -> ReviewMode.PRACTICE
+                    settings.studyMode == StudyMode.ESSENTIAL -> ReviewMode.ESSENTIAL
+                    else -> ReviewMode.SCHEDULED
+                }
+                if (mode == ReviewMode.ESSENTIAL) essentialStart = settings.essentialPosition
+                plan.cardIds to mode
             }
             val known = ids.filter { it in content.cardsById }
             val session = SessionEngine.start(mode, known, weak, bookmarks, newIds = known.filter { it !in states }.toSet())
-            _ui.value = StudyUi(session, settings = settings, practice = mode != ReviewMode.SCHEDULED)
+            _ui.value = StudyUi(session, settings = settings, practice = mode == ReviewMode.PRACTICE || mode == ReviewMode.WEAK)
             onCardShown()
             if (session.phase == Phase.DONE) _exit.value = StudyExit.HOME
         }
@@ -107,7 +116,16 @@ class StudyViewModel(
             chipJob = viewModelScope.launch { delay(CHIP_MS); _ui.update { u -> u?.copy(session = SessionEngine.dismissChip(u.session)) } }
         }
         if (cardChanged) onCardShown()
+        saveEssentialPosition(t.state)
         if (t.state.phase == Phase.DONE) finish(completed = true)
+    }
+
+    /** FR-MD-03: remember how far the one-day essentials got, so the next visit resumes there */
+    private fun saveEssentialPosition(s: SessionState) {
+        val start = essentialStart ?: return
+        if (s.round != 1) return
+        val pos = start + s.roundDone
+        viewModelScope.launch { writeLock.withLock { settingsRepo.update { it.copy(essentialPosition = pos) } } }
     }
 
     private suspend fun run(e: Effect) {
