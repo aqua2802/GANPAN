@@ -14,6 +14,16 @@ class LayerRulesTest {
         assertTrue("android imports in domain: $bad", bad.isEmpty())
     }
 
+    /** every visible text comes from string resources so languages can be added without code changes (NFR-10, D-37) */
+    @Test fun uiHasNoHardcodedText() {
+        val literal = Regex("""\bText\(\s*"[^"]*[A-Za-z]{2,}""")
+        val bad = File("src/main/java/com/signswipe/korean/ui").walkTopDown()
+            .filter { it.extension == "kt" }
+            .flatMap { f -> f.readLines().mapIndexedNotNull { i, line -> if (literal.containsMatchIn(line)) "${f.name}:${i + 1}" else null } }
+            .toList()
+        assertTrue("hardcoded UI text: $bad", bad.isEmpty())
+    }
+
     @Test fun domainDoesNotDependOnDataOrUi() {
         val bad = File("src/main/java/com/signswipe/korean/domain").walkTopDown()
             .filter { it.extension == "kt" }
