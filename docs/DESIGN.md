@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | 0.1 |
+| 문서 버전 | 0.2 (구현 결과 반영, 2026-10-22) |
 | 작성일 | 2026-10-21 |
 | 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.12, HTML 프로토타입 `design/prototype/index.html` (충돌 시 HTML 우선, 예외는 SRS 14.5) |
 | 작성 | Claude (요청: 최재혁) |
@@ -138,13 +138,13 @@ HTML 프로토타입의 카드 데이터(`index.html`의 `CARDS`·`PHOTOS`·`SIG
 | `bookmarks` | `cardId`(PK), `createdAt` | |
 | `weak_cards` | `cardId`(PK), `addedAt` | 약한 카드 목록(FR-BM-03) |
 | `streak_days` | `studyDay`(PK), `completedBy`(session/practice) | |
-| `essential_progress` | `id=1`, `position`, `startedAt`, `updatedAt` | 필수 카드 이어 풀기(Phase 8) |
+| (없음) | | 필수 카드 이어 풀기 위치는 테이블 대신 설정(6.2)의 `essentialPosition`에 저장(구현 시 변경: 값 하나라 더 단순) |
 
 - 판정 1건은 **한 트랜잭션**으로 저장합니다: `reviews` 추가 + `card_states` 갱신 + 필요하면 `weak_cards` 추가(NFR-06).
 - 스키마 버전을 올릴 때는 Room 마이그레이션을 쓰고, `reviews`는 절대 지우지 않습니다(FR-OF-05).
 
 ### 6.2 설정(DataStore)
-`onboarded`, `uiLanguage`(en), `contentLanguage`(en), `dailyNew`(5~30, 기본 10), `tripDate`, `retention`(0.80~0.95, 기본 0.90), `autoAudio`, `haptics`, `reminder`(on/off, 시각 20:00), `selectedDecks`, `difficulties`, `studyMode`·`tripRange`·`level`·`level2Declined`·`level3Declined`(Phase 8~9), `newDoneDay`·`newDoneCount`(오늘 쓴 신규 수).
+`onboarded`, `uiLanguage`(en), `contentLanguage`(en), `dailyNew`(5~30, 기본 10), `tripDate`, `retention`(0.80~0.95, 기본 0.90), `autoAudio`, `haptics`, `reminder`(on/off, 시각 20:00), `selectedDecks`, `difficulties`, `studyMode`·`tripRange`·`essentialPosition`·`level`·`declinedLevels`(Phase 8~9), `newDoneDay`·`newDoneCount`(오늘 쓴 신규 수).
 
 ## 7. domain 핵심 구성요소
 
@@ -307,3 +307,13 @@ HTML CSS 변수(파랑·하양 팔레트, 곡률, 그림자)를 `ui/theme`의 �
 - 기준 브랜치 `master` **[사용자 결정]**. 문서 커밋 후 `feature/android-app` 브랜치에서 개발합니다.
 - Phase마다: 구현 → 커밋 → 코드 리뷰(명백한 버그나 버그를 일으킬 것이 명백한 것만) → 수정 커밋. 커밋 메시지는 한국어.
 - 각 Phase 끝에 `docs/PROGRESS.md`에 기록하고, 실행한 검증만 "검증함"으로 적습니다.
+
+## 15. 구현 결과와 설계 대비 차이 (2026-10-22)
+| 항목 | 설계 | 구현 | 이유 |
+|---|---|---|---|
+| 필수 카드 이어 풀기 위치 | Room `essential_progress` 테이블 | DataStore `essentialPosition` | 값 하나라 테이블이 과함 |
+| 라이브러리 버전 | 최신 | Compose BOM 2025.08.00 등 SDK 36에 맞는 버전 | 최신판이 PC에 없는 SDK 37을 요구 |
+| 아이콘 | (미정) | 기호 문자(✕ ✓ ↺ ☆ 🔊) | 아이콘 라이브러리 추가 없이 |
+| 학습 화면 ViewModel 테스트 | ViewModel 테스트(11.1) | 없음. 세션 엔진 단위 테스트와 기기 화면 테스트로 대신 | 시간 |
+| 사진 파일 누락 시 카드 건너뛰기(10장) | 건너뛰기 | 미구현(사진 자리만 어둡게). 번들 콘텐츠 테스트가 빌드 전에 파일 존재를 보장 | 실제로 생기지 않음 |
+| 시간대 변경으로 하루가 건너뛰어질 때 스트릭 보호 | 보호 | 연속일 계산만 | 시간 |
