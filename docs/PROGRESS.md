@@ -218,3 +218,10 @@
 - 수행: `docs/PRD_SRS.md` v0.11. 결정 D-29~D-35 추가, D-24·D-25는 D-31로 대체됨 표시. 5.3·5.4·5.5·5.6 수정, 5.8 새로 씀, 15.13(FR-MD-01~04, FR-LV-01~04) 신설, FR-SW-06·14, FR-SR-04·09·10·11, FR-PG-03·05, FR-BM-01·03, 16장 데이터 모델(priority, essential_group, weak_list, essential_progress, level), 인수 기준 3·12~15 수정. `AGENTS.md`의 확정 결정 목록도 갱신.
 - 미실행: 프로토타입(`index.html`)에는 아직 반영 안 함. 필수 카드 약 30장 선정(카드별 등급·분류 지정) 안 함.
 - 남은 작업: 필수 30장 후보를 뽑아 사용자 확인, 프로토타입에 모드·약한 카드·단계 2·3 구현, 첫 복습 7일 반영.
+
+### PRG-028 (2026-10-21) Kotlin 전환: SRS v0.12, 설계서, 구현계획서
+- 요청: 강의 진도 대비 점검 후, 사용자 결정(Kotlin 네이티브, 파랑·하양 유지, 다국어 구조, 독창 기능은 마지막 Phase)에 따라 SRS 갱신 → 설계서 → 구현계획서 작성.
+- 수행: `docs/PRD_SRS.md` v0.12(D-36 Kotlin, D-37 다국어·직역 금지, D-38 HTML 우선·차이표 14.5·분석 제외, 14.1 기술표, NFR-01·10·11·12·13·14). `docs/DESIGN.md` v0.1(계층·DI·TDD·Room·FSRS-4.5·세션 상태 기계·기하·다국어·테스트 케이스). `docs/IMPLEMENTATION-PLAN.md` v0.1(Phase 1~9, 27MD, 독창 기능은 8·9). `AGENTS.md` 파일 위치·확정 결정 갱신.
+- 확인함: `.env`는 `.gitignore` 첫 줄이고 깃 기록에 한 번도 커밋된 적 없음(저장소에는 `.env.example`만). PC의 Android SDK(`C:\Users\aqua2\AndroidDev\Sdk`, android-36, build-tools 36)와 Android Studio 내장 JDK 존재.
+- 이번에 하지 않음(사용자 결정): Gemini TTS, 음성 선택 설정, "모름" 팝업, API 키 입력 프롬프트, main 브랜치 이름 변경.
+- 남은 작업: `feature/android-app` 브랜치에서 Phase 1부터 구현.
