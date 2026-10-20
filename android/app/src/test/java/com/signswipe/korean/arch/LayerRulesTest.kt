@@ -16,10 +16,16 @@ class LayerRulesTest {
 
     /** every visible text comes from string resources so languages can be added without code changes (NFR-10, D-37) */
     @Test fun uiHasNoHardcodedText() {
-        val literal = Regex("""\bText\(\s*"[^"]*[A-Za-z]{2,}""")
+        val literal = Regex("""\bText\(\s*"((?:[^"\\]|\\.)*)"""")
+        // words left after removing ${...} / $name templates are hardcoded text
+        fun hasWords(s: String) = Regex("[A-Za-z]{2,}").containsMatchIn(s.replace(Regex("""\$\{[^}]*\}"""), "").replace(Regex("""\$\w+"""), "").replace(Regex("""\$\{.*"""), ""))
         val bad = File("src/main/java/com/signswipe/korean/ui").walkTopDown()
             .filter { it.extension == "kt" }
-            .flatMap { f -> f.readLines().mapIndexedNotNull { i, line -> if (literal.containsMatchIn(line)) "${f.name}:${i + 1}" else null } }
+            .flatMap { f ->
+                f.readLines().mapIndexedNotNull { i, line ->
+                    if (literal.findAll(line).any { hasWords(it.groupValues[1]) }) "${f.name}:${i + 1}" else null
+                }
+            }
             .toList()
         assertTrue("hardcoded UI text: $bad", bad.isEmpty())
     }
