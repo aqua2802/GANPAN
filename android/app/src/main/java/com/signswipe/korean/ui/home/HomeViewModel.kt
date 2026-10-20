@@ -1,0 +1,90 @@
+package com.signswipe.korean.ui.home
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.signswipe.korean.core.Clock
+import com.signswipe.korean.core.StudyDay
+import com.signswipe.korean.domain.model.Card
+import com.signswipe.korean.domain.model.Content
+import com.signswipe.korean.domain.model.Deck
+import com.signswipe.korean.domain.model.ReviewMode
+import com.signswipe.korean.domain.repository.LearningRepository
+import com.signswipe.korean.domain.repository.SettingsRepository
+import com.signswipe.korean.domain.session.DeckProgress
+import com.signswipe.korean.domain.session.ProgressCalc
+import com.signswipe.korean.domain.session.SessionPlanner
+import com.signswipe.korean.domain.session.Streaks
+import com.signswipe.korean.domain.session.TripGoal
+import com.signswipe.korean.ui.SessionRequest
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+data class DeckRow(val deck: Deck, val progress: DeckProgress, val selected: Boolean)
+
+data class HomeUi(
+    val todayCount: Int,
+    val dueCount: Int,
+    val newCount: Int,
+    val weakIds: List<String>,
+    val tripDays: Long?,
+    val streak: Int,
+    val decks: List<DeckRow>,
+)
+
+class HomeViewModel(
+    private val content: Content,
+    private val learning: LearningRepository,
+    private val settings: SettingsRepository,
+    private val clock: Clock,
+    private val planner: SessionPlanner = SessionPlanner(),
+) : ViewModel() {
+
+    val ui: StateFlow<HomeUi?> = combine(
+        learning.observeStates(), settings.observe(), learning.observeWeak(), learning.observeStreakDays(),
+    ) { states, s, weak, days ->
+        val today = StudyDay.today(clock)
+        val plan = planner.plan(content, states, s, today)
+        HomeUi(
+            todayCount = if (plan.practice) 0 else plan.cardIds.size,
+            dueCount = plan.dueCount,
+            newCount = plan.newCount,
+            weakIds = weak.filter { it in content.cardsById },
+            tripDays = s.tripDate?.let { TripGoal.daysUntil(it, today) },
+            streak = Streaks.current(days, today),
+            decks = content.visibleDecks.map { d ->
+                DeckRow(d, ProgressCalc.deck(content, states, d.id), s.selectedDecks?.contains(d.id) ?: true)
+            },
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** keeps at least one deck selected (FR-DK-02) */
+    fun toggleDeck(id: String) {
+        viewModelScope.launch {
+            settings.update { s ->
+                val all = content.visibleDecks.map { it.id }.toSet()
+                val cur = s.selectedDecks ?: all
+                val next = if (id in cur) cur - id else cur + id
+                if (next.isEmpty()) s else s.copy(selectedDecks = if (next == all) null else next)
+            }
+        }
+    }
+
+    fun weakRequest(): SessionRequest? {
+        val ids = ui.value?.weakIds.orEmpty()
+        return if (ids.isEmpty()) null else SessionRequest(ids.take(10), ReviewMode.WEAK)
+    }
+
+    /** Korean, romanization or meaning; case, spaces and hyphens ignored (FR-DK-04) */
+    fun search(query: String, lang: String): List<Card> {
+        val q = norm(query)
+        if (q.isEmpty()) return emptyList()
+        return content.cards.filter { c ->
+            norm(c.ko).contains(q) || norm(c.romanization).contains(q) || norm(c.meaning.get(lang) ?: "").contains(q)
+        }.take(30)
+    }
+
+    private fun norm(s: String) = s.lowercase().replace(" ", "").replace("-", "")
+}

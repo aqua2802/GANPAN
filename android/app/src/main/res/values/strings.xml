@@ -1,4 +1,175 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default and complete language for the MVP (SRS D-37). -->
 <resources>
     <string name="app_name">SignSwipe Korean</string>
+
+    <!-- study -->
+    <string name="close">Close</string>
+    <string name="show_meaning">뜻 보기</string>
+    <string name="show_meaning_a11y">Show meaning. This card will count as unsure.</string>
+    <string name="know">Know</string>
+    <string name="dont_know">Don\'t know</string>
+    <string name="saved_stamp">Saved</string>
+    <string name="undo">Undo</string>
+    <string name="save">Save</string>
+    <string name="next">Next</string>
+    <string name="review_tag">복습</string>
+    <string name="progress_count">%1$d/%2$d</string>
+    <string name="progress_count_review">복습 %1$d/%2$d</string>
+    <string name="play_word">Play pronunciation</string>
+    <string name="play_example">Play example</string>
+    <string name="on_this_sign">On this sign</string>
+    <string name="photo_credit">Photo: %1$s · %2$s</string>
+    <string name="photo_private">Private mock photo (coursework only)</string>
+    <string name="report">Report</string>
+    <string name="chip_show_meaning">뜻 보기 · %1$s</string>
+    <string name="sheet_note">Just checking. This doesn\'t change your review schedule.</string>
+    <string name="saved_toast">Saved to bookmarks</string>
+    <string name="removed_toast">Removed from bookmarks</string>
+    <string name="undone_toast">Undone</string>
+    <string name="redo_badge">First pass done</string>
+    <string name="redo_title">다시 볼 카드 %1$d장</string>
+    <string name="redo_body">These are the signs you missed. See them once more now, or later from Weak signs on the home screen.</string>
+    <string name="redo_start">See them again</string>
+    <string name="redo_later">Later</string>
+    <string name="loading">Loading…</string>
+
+    <string name="app_short">SignSwipe</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Korean, romanization or meaning</string>
+    <string name="no_results">No signs found.</string>
+    <string name="back">Back</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- home -->
+    <string name="today">Today</string>
+    <plurals name="cards_count">
+        <item quantity="one">%d card</item>
+        <item quantity="other">%d cards</item>
+    </plurals>
+    <string name="nothing_due">All caught up</string>
+    <string name="today_split">%1$d to review · %2$d new</string>
+    <plurals name="days_until_korea">
+        <item quantity="one">%d day until Korea</item>
+        <item quantity="other">%d days until Korea</item>
+    </plurals>
+    <string name="in_korea">You\'re in Korea. Enjoy the signs!</string>
+    <string name="start_swiping">Start swiping</string>
+    <string name="free_practice">Free practice</string>
+    <string name="weak_signs">Weak signs</string>
+    <string name="practice">Practice</string>
+    <string name="decks">Decks</string>
+    <string name="decks_hint">Tap to include</string>
+    <string name="deck_counts">%1$d of %2$d learned</string>
+
+    <!-- summary -->
+    <string name="done">Done</string>
+    <string name="session_complete">Session complete</string>
+    <string name="session_ended">Session ended early</string>
+    <string name="knew_it">KNEW IT</string>
+    <string name="swipes">swipes</string>
+    <string name="newly_learned">newly learned</string>
+    <string name="time">time</string>
+    <plurals name="streak_days">
+        <item quantity="one">%d-day streak</item>
+        <item quantity="other">%d-day streak</item>
+    </plurals>
+    <string name="streak_counted">Counted for today. Come back tomorrow to keep it going.</string>
+    <string name="streak_not_counted">Finish a whole session to count today.</string>
+    <string name="look_again">Look again</string>
+    <string name="nothing_to_review">Nothing left to review. Nice work.</string>
+    <plurals name="recovered">
+        <item quantity="one">%d card recovered on the second look.</item>
+        <item quantity="other">%d cards recovered on the second look.</item>
+    </plurals>
+    <string name="next_review_practice">Practice mode, so your schedule stayed the same.</string>
+    <plurals name="due_tomorrow">
+        <item quantity="one">%d card due tomorrow. Signs you knew come back in a week, further apart each time.</item>
+        <item quantity="other">%d cards due tomorrow. Signs you knew come back in a week, further apart each time.</item>
+    </plurals>
+    <string name="one_more_session">One more session</string>
+
+    <!-- onboarding -->
+    <string name="skip">Skip</string>
+    <string name="ob_title">Read the street before you land.</string>
+    <string name="ob_body">You can already sound out Hangul. Now learn what the signs around you actually mean, one swipe at a time.</string>
+    <string name="get_started">Get started</string>
+    <string name="continue_">Continue</string>
+    <string name="ob_lang_title">Learn in which language?</string>
+    <string name="ob_lang_body">Meanings and example translations will use this language.</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="ob_read_title">Can you read these out loud?</string>
+    <string name="ob_read_body">No need to know the meaning yet. Just sound them out.</string>
+    <string name="ob_read_not_yet">No problem. Hangul takes about a day to learn, and you can still continue now.</string>
+    <string name="ob_read_yes">Yes, I can read them</string>
+    <string name="ob_read_no">Not yet</string>
+    <string name="continue_anyway">Continue anyway</string>
+    <string name="ob_trip_title">When are you going to Korea?</string>
+    <string name="ob_trip_body">We\'ll pace your daily goal so you finish the signs by then.</string>
+    <string name="pick_date">Pick a date</string>
+    <string name="daily_goal">Daily goal</string>
+    <plurals name="new_signs_a_day">
+        <item quantity="one">%d new sign a day</item>
+        <item quantity="other">%d new signs a day</item>
+    </plurals>
+    <string name="goal_default">Default pace. Add a trip date to personalize it.</string>
+    <string name="goal_trip">Paced to finish before your trip.</string>
+    <string name="start_learning">Start learning</string>
+    <string name="ob_no_date">I\'m already in Korea / not sure yet</string>
+
+    <!-- saved -->
+    <string name="saved_title">Saved</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="bookmarks_empty">Swipe a card up to bookmark it.</string>
+    <string name="weak_empty">No weak signs. Missed cards show up here.</string>
+    <string name="practice_these">Practice these</string>
+    <string name="practice_note">Practice doesn\'t change your review schedule. Weak signs you know leave the list.</string>
+
+    <!-- settings -->
+    <string name="settings_title">Settings</string>
+    <string name="learning">Learning</string>
+    <string name="daily_new">Daily new signs</string>
+    <string name="daily_new_range">5–30 a day</string>
+    <string name="trip_date">Trip date</string>
+    <string name="not_set">Not set</string>
+    <string name="change">Change</string>
+    <string name="clear">Clear</string>
+    <string name="target_memory">Target memory</string>
+    <string name="target_memory_hint">Higher means more reviews</string>
+    <string name="auto_audio">Auto-play pronunciation</string>
+    <string name="auto_audio_hint">Off: sound only when you tap play</string>
+    <string name="haptics">Haptics</string>
+    <string name="reminder">Daily reminder</string>
+    <string name="reminder_hint">8:00 PM, local notification</string>
+    <string name="levels">Levels</string>
+    <string name="levels_hint">Which signs to add</string>
+    <string name="level_basic">Basic</string>
+    <string name="level_common">Common</string>
+    <string name="level_extra">Extra</string>
+    <string name="your_data">Your data</string>
+    <string name="on_device">Stored on this device only</string>
+    <string name="on_device_hint">No account, no server. If you delete the app or change phones, your progress may be lost.</string>
+    <string name="meaning_language">Meaning language</string>
+    <string name="delete_data">Delete all my data</string>
+    <string name="delete_hint">Reviews, schedule, bookmarks, streak and settings</string>
+    <string name="delete_sure">This cannot be undone. Tap again to delete.</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm">Delete now</string>
+    <string name="voice_credit">Voice: Typecast · 부끄</string>
+
+    <!-- report -->
+    <string name="report_title">Report this card</string>
+    <string name="reason_translation">Wrong translation</string>
+    <string name="reason_image">Inappropriate image</string>
+    <string name="reason_privacy">Shows personal information</string>
+    <string name="reason_copyright">Copyright</string>
+    <string name="reason_other">Something else</string>
+    <string name="send_report">Send report</string>
+    <string name="report_copied">No mail app found. The report was copied so you can paste it.</string>
+
+    <!-- reminder -->
+    <string name="reminder_channel">Daily reminder</string>
+    <string name="reminder_title">Time for a few signs</string>
+    <string name="reminder_text">A quick swipe session keeps your streak going.</string>
 </resources>

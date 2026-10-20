@@ -1,0 +1,27 @@
+package com.signswipe.korean.ui
+
+import com.signswipe.korean.domain.model.ReviewMode
+import com.signswipe.korean.domain.session.SessionSummary
+
+/** What the next study session should contain. Null cardIds means "plan a regular session now". */
+data class SessionRequest(
+    val cardIds: List<String>? = null,
+    val mode: ReviewMode = ReviewMode.SCHEDULED,
+    val nothingDue: Boolean = false,
+)
+
+data class SessionOutcome(
+    val summary: SessionSummary,
+    val completed: Boolean,
+    val practice: Boolean,
+    val durationMs: Long,
+    val streak: Int,
+    val streakCountedToday: Boolean,
+    val dueTomorrow: Int,
+)
+
+/** Hands the session request from Home/Saved to Study, and the outcome from Study to Summary. */
+class SessionHub {
+    var request: SessionRequest = SessionRequest()
+    var outcome: SessionOutcome? = null
+}

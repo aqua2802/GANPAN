@@ -1,0 +1,206 @@
+package com.signswipe.korean.ui.onboarding
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.signswipe.korean.R
+import com.signswipe.korean.core.Clock
+import com.signswipe.korean.core.StudyDay
+import com.signswipe.korean.data.media.ImageLoader
+import com.signswipe.korean.domain.model.Content
+import com.signswipe.korean.domain.model.Settings
+import com.signswipe.korean.domain.repository.LearningRepository
+import com.signswipe.korean.domain.repository.SettingsRepository
+import com.signswipe.korean.domain.session.TripGoal
+import com.signswipe.korean.ui.components.PhotoFrame
+import com.signswipe.korean.ui.components.PrimaryButton
+import com.signswipe.korean.ui.components.SignPhoto
+import com.signswipe.korean.ui.components.rememberSignBitmap
+import com.signswipe.korean.ui.theme.Palette
+import com.signswipe.korean.ui.theme.Radius
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
+
+/** Languages offered for meanings; only "ready" ones can be picked (D-37: English now, Japanese structure only). */
+data class UiLanguage(val code: String, val label: String, val ready: Boolean)
+
+val SUPPORTED_LANGUAGES = listOf(
+    UiLanguage("en", "English", true),
+    UiLanguage("ja", "日本語", false),
+    UiLanguage("zh", "简体中文", false),
+)
+
+class OnboardingViewModel(
+    val content: Content,
+    private val learning: LearningRepository,
+    private val settings: SettingsRepository,
+    private val clock: Clock,
+) : ViewModel() {
+    val today: LocalDate get() = StudyDay.today(clock)
+
+    fun suggestion(trip: LocalDate): Int? = TripGoal.suggest(trip, today, content.cards.size)
+
+    fun finish(language: String, trip: LocalDate?, done: () -> Unit) {
+        viewModelScope.launch {
+            val goal = trip?.let { suggestion(it) }
+            settings.update {
+                it.copy(onboarded = true, contentLanguage = language, tripDate = if (goal != null) trip else null, dailyNew = goal ?: it.dailyNew)
+            }
+            learning.observeStates().first()
+            done()
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () -> Unit) {
+    var step by remember { mutableIntStateOf(0) }
+    var lang by remember { mutableStateOf("en") }
+    var trip by remember { mutableStateOf<LocalDate?>(null) }
+    var notYet by remember { mutableStateOf(false) }
+    var picking by remember { mutableStateOf(false) }
+    val finish = { vm.finish(lang, trip, onDone) }
+
+    Column(Modifier.fillMaxSize().background(Palette.bg).statusBarsPadding().navigationBarsPadding().padding(22.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            if (step > 0) {
+                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    repeat(3) { i -> Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(9.dp)).background(if (i < step) Palette.accent else Palette.line2)) }
+                }
+            } else Spacer(Modifier.weight(1f))
+            TextButton(onClick = { vm.finish("en", null, onDone) }) { Text(stringResource(R.string.skip), color = Palette.ink3) }
+        }
+        Spacer(Modifier.height(18.dp))
+        Column(Modifier.weight(1f)) {
+            when (step) {
+                0 -> {
+                    Spacer(Modifier.height(40.dp))
+                    Box(Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(Palette.accent), contentAlignment = Alignment.Center) {
+                        Text("간", color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(Modifier.height(24.dp))
+                    Text(stringResource(R.string.ob_title), fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Palette.ink, lineHeight = 36.sp)
+                    Spacer(Modifier.height(12.dp))
+                    Text(stringResource(R.string.ob_body), fontSize = 16.sp, color = Palette.ink2, lineHeight = 24.sp)
+                }
+                1 -> {
+                    Text(stringResource(R.string.ob_lang_title), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
+                    Text(stringResource(R.string.ob_lang_body), fontSize = 15.sp, color = Palette.ink2)
+                    Spacer(Modifier.height(18.dp))
+                    SUPPORTED_LANGUAGES.forEach { l ->
+                        Row(
+                            Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(Radius.medium)).background(Palette.surface)
+                                .border(if (lang == l.code) 2.dp else 0.dp, if (lang == l.code) Palette.accent else Color.Transparent, RoundedCornerShape(Radius.medium))
+                                .clickable(enabled = l.ready) { lang = l.code }.padding(18.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(l.label, fontWeight = FontWeight.SemiBold, color = if (l.ready) Palette.ink else Palette.ink3, modifier = Modifier.weight(1f))
+                            if (!l.ready) Text(stringResource(R.string.coming_soon), fontSize = 12.sp, color = Palette.ink3)
+                        }
+                    }
+                }
+                2 -> {
+                    Text(stringResource(R.string.ob_read_title), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
+                    Text(stringResource(R.string.ob_read_body), fontSize = 15.sp, color = Palette.ink2)
+                    Spacer(Modifier.height(18.dp))
+                    val samples = listOf("c22", "c09", "c12").mapNotNull { vm.content.cardsById[it] }.ifEmpty { vm.content.cards.take(3) }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        samples.forEach { c ->
+                            SignPhoto(c, rememberSignBitmap(images, c), PhotoFrame.Crop(0.75), Modifier.weight(1f).aspectRatio(0.75f).clip(RoundedCornerShape(14.dp)))
+                        }
+                    }
+                    if (notYet) {
+                        Spacer(Modifier.height(14.dp))
+                        Text(stringResource(R.string.ob_read_not_yet), fontSize = 14.sp, color = Palette.ink2)
+                    }
+                }
+                3 -> {
+                    Text(stringResource(R.string.ob_trip_title), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
+                    Text(stringResource(R.string.ob_trip_body), fontSize = 15.sp, color = Palette.ink2)
+                    Spacer(Modifier.height(18.dp))
+                    Box(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.medium)).background(Palette.surface).clickable { picking = true }.padding(18.dp),
+                    ) { Text(trip?.toString() ?: stringResource(R.string.pick_date), color = if (trip == null) Palette.ink3 else Palette.ink, fontWeight = FontWeight.SemiBold) }
+                    Spacer(Modifier.height(14.dp))
+                    val goal = trip?.let { vm.suggestion(it) } ?: Settings.DEFAULT_DAILY_NEW
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.medium)).background(Palette.accentSoft).padding(16.dp)) {
+                        Text(stringResource(R.string.daily_goal), fontSize = 12.sp, color = Palette.ink3, fontWeight = FontWeight.SemiBold)
+                        Text(pluralStringResource(R.plurals.new_signs_a_day, goal, goal), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
+                        Text(stringResource(if (trip == null) R.string.goal_default else R.string.goal_trip), fontSize = 13.sp, color = Palette.ink2)
+                    }
+                }
+            }
+        }
+        when (step) {
+            2 -> {
+                PrimaryButton(stringResource(R.string.ob_read_yes)) { step = 3 }
+                if (!notYet) TextButton(onClick = { notYet = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ob_read_no), color = Palette.ink3) }
+                else TextButton(onClick = { step = 3 }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.continue_anyway), color = Palette.ink3) }
+            }
+            3 -> {
+                PrimaryButton(stringResource(R.string.start_learning), onClick = finish)
+                TextButton(onClick = { trip = null; vm.finish(lang, null, onDone) }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.ob_no_date), color = Palette.ink3)
+                }
+            }
+            else -> PrimaryButton(stringResource(if (step == 0) R.string.get_started else R.string.continue_)) { step++ }
+        }
+    }
+
+    if (picking) {
+        val tomorrowMs = vm.today.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
+        val state = rememberDatePickerState(initialSelectedDateMillis = trip?.atStartOfDay()?.toInstant(ZoneOffset.UTC)?.toEpochMilli())
+        DatePickerDialog(
+            onDismissRequest = { picking = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    state.selectedDateMillis?.let { ms -> if (ms >= tomorrowMs) trip = Instant.ofEpochMilli(ms).atZone(ZoneOffset.UTC).toLocalDate() }
+                    picking = false
+                }) { Text(stringResource(R.string.ok)) }
+            },
+            dismissButton = { TextButton(onClick = { picking = false }) { Text(stringResource(R.string.cancel)) } },
+        ) { DatePicker(state) }
+    }
+}
