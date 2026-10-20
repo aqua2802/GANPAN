@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Japanese: structure only (SRS D-37). Write from the Korean source in natural Japanese, never translate the English literally.
+     Strings missing here fall back to values/strings.xml (English). -->
+<resources>
+</resources>

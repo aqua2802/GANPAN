@@ -1,0 +1,1554 @@
+{
+ "contentVersion": 1,
+ "decks": [
+  {
+   "id": "eat",
+   "order": 1,
+   "ko": "먹기",
+   "title": {
+    "en": "Eat & Drink",
+    "ja": null
+   }
+  },
+  {
+   "id": "health",
+   "order": 2,
+   "ko": "건강·응급",
+   "title": {
+    "en": "Health & Help",
+    "ja": null
+   }
+  },
+  {
+   "id": "signs",
+   "order": 3,
+   "ko": "표지·경고",
+   "title": {
+    "en": "Signs & Notices",
+    "ja": null
+   }
+  },
+  {
+   "id": "transit",
+   "order": 4,
+   "ko": "교통·길찾기",
+   "title": {
+    "en": "Subway & Bus",
+    "ja": null
+   }
+  },
+  {
+   "id": "shop",
+   "order": 5,
+   "ko": "쇼핑",
+   "title": {
+    "en": "Shopping",
+    "ja": null
+   }
+  },
+  {
+   "id": "stay",
+   "order": 6,
+   "ko": "숙소·생활 서비스",
+   "title": {
+    "en": "Stay & Services",
+    "ja": null
+   }
+  },
+  {
+   "id": "fun",
+   "order": 7,
+   "ko": "놀거리",
+   "title": {
+    "en": "Nights Out",
+    "ja": null
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "c08",
+   "deck": "health",
+   "order": 1,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "약국",
+   "romanization": "yakguk",
+   "meaning": {
+    "en": "pharmacy",
+    "ja": null
+   },
+   "tags": [
+    "place",
+    "Sino-Korean"
+   ],
+   "exampleKo": "근처에 약국 있어요?",
+   "example": {
+    "en": "Is there a pharmacy nearby?",
+    "ja": null
+   },
+   "tip": {
+    "en": "Look for 약 or a green cross. At night, look for '휴일지킴이 약국' (on-duty pharmacy).",
+    "ja": null
+   },
+   "sign": {
+    "ko": "더건강한 약국",
+    "romanization": "deongeonganghan yakguk",
+    "meaning": {
+     "en": "“The Healthier Pharmacy” (the shop’s name)",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c08.jpg",
+    "w": 1080,
+    "h": 810,
+    "quads": [
+     [
+      [
+       0.241,
+       0.347
+      ],
+      [
+       0.3064,
+       0.3592
+      ],
+      [
+       0.3,
+       0.4197
+      ],
+      [
+       0.2346,
+       0.4075
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Rickinasia",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:COVID19_South_Korea_pharmacy_long_line.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c08_word.mp3",
+    "example": "audio/c08_ex.mp3"
+   }
+  },
+  {
+   "id": "c09",
+   "deck": "health",
+   "order": 2,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "병원",
+   "romanization": "byeongwon",
+   "meaning": {
+    "en": "hospital",
+    "ja": null
+   },
+   "tags": [
+    "place",
+    "Sino-Korean"
+   ],
+   "exampleKo": "병원에 가야 돼요.",
+   "example": {
+    "en": "I need to go to the hospital.",
+    "ja": null
+   },
+   "tip": {
+    "en": "Small neighborhood clinics are 의원 (e.g. 내과의원). Big ones are 병원.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "국군춘천병원",
+    "romanization": "gukgun chuncheon byeongwon",
+    "meaning": {
+     "en": "Armed Forces Chuncheon Hospital",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c09.jpg",
+    "w": 1080,
+    "h": 810,
+    "quads": [
+     [
+      [
+       0.63,
+       0.515
+      ],
+      [
+       0.82,
+       0.515
+      ],
+      [
+       0.82,
+       0.685
+      ],
+      [
+       0.63,
+       0.685
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Lesrepubdecoreemilitaribles",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Directional_sign_of_ROK_Armed_Forces_Chuncheon_Hospital.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c09_word.mp3",
+    "example": "audio/c09_ex.mp3"
+   }
+  },
+  {
+   "id": "c11",
+   "deck": "health",
+   "order": 3,
+   "difficulty": 2,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "치과",
+   "romanization": "chigwa",
+   "meaning": {
+    "en": "dentist",
+    "ja": null
+   },
+   "tags": [
+    "place",
+    "Sino-Korean"
+   ],
+   "exampleKo": "이가 아파서 치과에 가요.",
+   "example": {
+    "en": "My tooth hurts, so I'm going to the dentist.",
+    "ja": null
+   },
+   "tip": {
+    "en": "과 (gwa) means a medical department: 안과 eye, 피부과 skin, 소아과 children.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "행복이 가득한 치과의원",
+    "romanization": "haengbogi gadeukan chigwauiwon",
+    "meaning": {
+     "en": "“Dental clinic full of happiness” (the clinic’s name)",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c11.jpg",
+    "w": 1080,
+    "h": 810,
+    "quads": [
+     [
+      [
+       0.5089,
+       0.3896
+      ],
+      [
+       0.5453,
+       0.3896
+      ],
+      [
+       0.5453,
+       0.4944
+      ],
+      [
+       0.5089,
+       0.4944
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Choi Kwang-mo",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:2020-07-05_things_places_in_south_korea_IMG_2275.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c11_word.mp3",
+    "example": "audio/c11_ex.mp3"
+   }
+  },
+  {
+   "id": "c12",
+   "deck": "signs",
+   "order": 1,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "화장실",
+   "romanization": "hwajangsil",
+   "meaning": {
+    "en": "restroom",
+    "ja": null
+   },
+   "tags": [
+    "notice",
+    "Sino-Korean"
+   ],
+   "exampleKo": "화장실이 어디예요?",
+   "example": {
+    "en": "Where is the restroom?",
+    "ja": null
+   },
+   "tip": {
+    "en": "Public restrooms are free and common in subway stations and big buildings.",
+    "ja": null
+   },
+   "sign": null,
+   "image": {
+    "path": "images/c12.jpg",
+    "w": 810,
+    "h": 1080,
+    "quads": [
+     [
+      [
+       0.3329,
+       0.1903
+      ],
+      [
+       0.5644,
+       0.2552
+      ],
+      [
+       0.5427,
+       0.2986
+      ],
+      [
+       0.3113,
+       0.2337
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "쉰지식인",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Gusan_Station_Public_toilet.JPG",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c12_word.mp3",
+    "example": "audio/c12_ex.mp3"
+   }
+  },
+  {
+   "id": "c13",
+   "deck": "signs",
+   "order": 2,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "금연",
+   "romanization": "geumyeon",
+   "meaning": {
+    "en": "no smoking",
+    "ja": null
+   },
+   "tags": [
+    "notice",
+    "Sino-Korean"
+   ],
+   "exampleKo": "여기는 금연 구역이에요.",
+   "example": {
+    "en": "This is a no-smoking area.",
+    "ja": null
+   },
+   "tip": {
+    "en": "Fines apply in many public places. Smoking areas are marked 흡연구역.",
+    "ja": null
+   },
+   "sign": null,
+   "image": {
+    "path": "images/c13.jpg",
+    "w": 1080,
+    "h": 810,
+    "quads": [
+     [
+      [
+       0.335,
+       0.15
+      ],
+      [
+       0.69,
+       0.15
+      ],
+      [
+       0.69,
+       0.32
+      ],
+      [
+       0.335,
+       0.32
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Piotrus",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Anyang011.JPG",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c13_word.mp3",
+    "example": "audio/c13_ex.mp3"
+   }
+  },
+  {
+   "id": "c16",
+   "deck": "transit",
+   "order": 1,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "나가는 곳",
+   "romanization": "naganeun got",
+   "meaning": {
+    "en": "way out, exit",
+    "ja": null
+   },
+   "tags": [
+    "subway",
+    "native"
+   ],
+   "exampleKo": "나가는 곳이 어디예요?",
+   "example": {
+    "en": "Where is the way out?",
+    "ja": null
+   },
+   "tip": {
+    "en": "Yellow signs in the subway always point the way out. 곳 means “place”.",
+    "ja": null
+   },
+   "sign": null,
+   "image": {
+    "path": "images/c16.jpg",
+    "w": 810,
+    "h": 1080,
+    "quads": [
+     [
+      [
+       0.7767,
+       0.4851
+      ],
+      [
+       0.9191,
+       0.4851
+      ],
+      [
+       0.9191,
+       0.5114
+      ],
+      [
+       0.7767,
+       0.5114
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Striker9498",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:20260609_%EC%82%BC%EC%84%B1%EC%97%AD_8%EB%B2%88_%EC%B6%9C%EA%B5%AC.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c16_word.mp3",
+    "example": "audio/c16_ex.mp3"
+   }
+  },
+  {
+   "id": "c17",
+   "deck": "transit",
+   "order": 2,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "갈아타는 곳",
+   "romanization": "garataneun got",
+   "meaning": {
+    "en": "transfer",
+    "ja": null
+   },
+   "tags": [
+    "subway",
+    "native"
+   ],
+   "exampleKo": "2호선 갈아타는 곳은 저쪽이에요.",
+   "example": {
+    "en": "The transfer to Line 2 is that way.",
+    "ja": null
+   },
+   "tip": {
+    "en": "갈아타다 means “to change (vehicles)”. Follow the line color, not just the number.",
+    "ja": null
+   },
+   "sign": null,
+   "image": {
+    "path": "images/c17.jpg",
+    "w": 1080,
+    "h": 810,
+    "quads": [
+     [
+      [
+       0.315,
+       0.185
+      ],
+      [
+       0.565,
+       0.185
+      ],
+      [
+       0.565,
+       0.27
+      ],
+      [
+       0.315,
+       0.27
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Pectus Solentis",
+    "license": "CC BY-SA 2.0 kr",
+    "url": "https://commons.wikimedia.org/wiki/File:%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c17_word.mp3",
+    "example": "audio/c17_ex.mp3"
+   }
+  },
+  {
+   "id": "c18",
+   "deck": "transit",
+   "order": 3,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "타는 곳",
+   "romanization": "taneun got",
+   "meaning": {
+    "en": "boarding area, platform",
+    "ja": null
+   },
+   "tags": [
+    "subway",
+    "native"
+   ],
+   "exampleKo": "택시 타는 곳은 1층에 있어요.",
+   "example": {
+    "en": "The taxi stand is on the first floor.",
+    "ja": null
+   },
+   "tip": {
+    "en": "You will see 타는 곳 for trains, buses and taxis. 타다 means “to ride”.",
+    "ja": null
+   },
+   "sign": null,
+   "image": {
+    "path": "images/c18.jpg",
+    "w": 1080,
+    "h": 810,
+    "quads": [
+     [
+      [
+       0.4416,
+       0.3477
+      ],
+      [
+       0.5204,
+       0.3477
+      ],
+      [
+       0.5204,
+       0.3784
+      ],
+      [
+       0.4416,
+       0.3784
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Kimge2020",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EB%AC%B8%ED%99%94%EC%A0%84%EB%8B%B9%EC%97%AD_%ED%83%80%EB%8A%94_%EA%B3%B3.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c18_word.mp3",
+    "example": "audio/c18_ex.mp3"
+   }
+  },
+  {
+   "id": "c19",
+   "deck": "transit",
+   "order": 4,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "출구",
+   "romanization": "chulgu",
+   "meaning": {
+    "en": "exit",
+    "ja": null
+   },
+   "tags": [
+    "subway",
+    "Sino-Korean"
+   ],
+   "exampleKo": "3번 출구로 나오세요.",
+   "example": {
+    "en": "Come out of Exit 3.",
+    "ja": null
+   },
+   "tip": {
+    "en": "Meeting spots are usually given as a subway exit number: “시청역 3번 출구”.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "삼성역 출구 안내도",
+    "romanization": "samseongyeok chulgu annaedo",
+    "meaning": {
+     "en": "Samseong Station exit guide map",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c19.jpg",
+    "w": 1080,
+    "h": 810,
+    "quads": [
+     [
+      [
+       0.3652,
+       0.1205
+      ],
+      [
+       0.4415,
+       0.1258
+      ],
+      [
+       0.4386,
+       0.2007
+      ],
+      [
+       0.3623,
+       0.1954
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Striker9498",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c19_word.mp3",
+    "example": "audio/c19_ex.mp3"
+   }
+  },
+  {
+   "id": "c22",
+   "deck": "shop",
+   "order": 1,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "편의점",
+   "romanization": "pyeonuijeom",
+   "meaning": {
+    "en": "convenience store",
+    "ja": null
+   },
+   "tags": [
+    "place",
+    "Sino-Korean"
+   ],
+   "exampleKo": "편의점에서 물 샀어요.",
+   "example": {
+    "en": "I bought water at the convenience store.",
+    "ja": null
+   },
+   "tip": {
+    "en": "Open 24/7 with ATMs, T-money top-ups, and hot water for cup ramyeon.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "마이도시 편의점",
+    "romanization": "maidosi pyeonuijeom",
+    "meaning": {
+     "en": "“My City” convenience store",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c22.jpg",
+    "w": 810,
+    "h": 1080,
+    "quads": [
+     [
+      [
+       0.565,
+       0.365
+      ],
+      [
+       0.87,
+       0.365
+      ],
+      [
+       0.87,
+       0.47
+      ],
+      [
+       0.565,
+       0.47
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Choi Kwang-mo",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:20200710_231334_things_places_in_south_korea_IMG_3328.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c22_word.mp3",
+    "example": "audio/c22_ex.mp3"
+   }
+  },
+  {
+   "id": "c29",
+   "deck": "transit",
+   "order": 5,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "택시",
+   "romanization": "taeksi",
+   "meaning": {
+    "en": "taxi",
+    "ja": null
+   },
+   "tags": [
+    "vehicle",
+    "Sino-Korean"
+   ],
+   "exampleKo": "택시 타는 곳은 어디예요?",
+   "example": {
+    "en": "Where is the taxi stand?",
+    "ja": null
+   },
+   "tip": {
+    "en": "Call apps like Kakao T are common. Taxis show 빈차 (vacant) in the windshield.",
+    "ja": null
+   },
+   "sign": null,
+   "image": {
+    "path": "images/c29.jpg",
+    "w": 1080,
+    "h": 720,
+    "quads": [
+     [
+      [
+       0.4603,
+       0.1345
+      ],
+      [
+       0.5297,
+       0.1345
+      ],
+      [
+       0.5297,
+       0.1732
+      ],
+      [
+       0.4603,
+       0.1732
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "대한민국역사박물관 현대사아카이브",
+    "license": "KOGL Type 1",
+    "url": "https://commons.wikimedia.org/wiki/File:Taxi_in_Gwangju,_South_Korea_(Taxi_stop).jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c29_word.mp3",
+    "example": "audio/c29_ex.mp3"
+   }
+  },
+  {
+   "id": "c30",
+   "deck": "eat",
+   "order": 1,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "커피",
+   "romanization": "keopi",
+   "meaning": {
+    "en": "coffee",
+    "ja": null
+   },
+   "tags": [
+    "drink",
+    "loanword"
+   ],
+   "exampleKo": "커피 한 잔 주세요.",
+   "example": {
+    "en": "One coffee, please.",
+    "ja": null
+   },
+   "tip": {
+    "en": "Cafe signs often use Hangul spelling of English words. 아메리카노 is the default order.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "스타벅스 커피",
+    "romanization": "seutabeokseu keopi",
+    "meaning": {
+     "en": "Starbucks Coffee",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c30.jpg",
+    "w": 1080,
+    "h": 720,
+    "quads": [
+     [
+      [
+       0.5919,
+       0.3403
+      ],
+      [
+       0.9372,
+       0.2327
+      ],
+      [
+       0.9345,
+       0.4957
+      ],
+      [
+       0.5945,
+       0.5854
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Mario Sánchez Prada",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2012-05-11_shop_sign_of_Starbucks_in_Insadong.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c30_word.mp3",
+    "example": "audio/c30_ex.mp3"
+   }
+  },
+  {
+   "id": "c31",
+   "deck": "fun",
+   "order": 1,
+   "difficulty": 2,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "노래방",
+   "romanization": "noraebang",
+   "meaning": {
+    "en": "karaoke room",
+    "ja": null
+   },
+   "tags": [
+    "place",
+    "Sino-Korean"
+   ],
+   "exampleKo": "친구들이랑 노래방에 갔어요.",
+   "example": {
+    "en": "I went to a karaoke room with my friends.",
+    "ja": null
+   },
+   "tip": {
+    "en": "You rent a private room by the hour. 노래 means “song”, 방 means “room”.",
+    "ja": null
+   },
+   "sign": null,
+   "image": {
+    "path": "images/c31.jpg",
+    "w": 607,
+    "h": 1080,
+    "quads": [
+     [
+      [
+       0.778,
+       0.4793
+      ],
+      [
+       0.8325,
+       0.4793
+      ],
+      [
+       0.8325,
+       0.5422
+      ],
+      [
+       0.778,
+       0.5422
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "oatsy40",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Neon_Signs_(15593741201).jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c31_word.mp3",
+    "example": "audio/c31_ex.mp3"
+   }
+  },
+  {
+   "id": "c32",
+   "deck": "transit",
+   "order": 6,
+   "difficulty": 2,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "터미널",
+   "romanization": "teomineol",
+   "meaning": {
+    "en": "terminal (bus terminal)",
+    "ja": null
+   },
+   "tags": [
+    "transport",
+    "Sino-Korean"
+   ],
+   "exampleKo": "고속터미널에서 부산행 버스를 타요.",
+   "example": {
+    "en": "I take the bus to Busan at the express bus terminal.",
+    "ja": null
+   },
+   "tip": {
+    "en": "터미널 is “terminal” in Hangul. The sign here reads 고속터미널 (express bus terminal); 고속 means “high speed”, as in intercity buses.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "고속터미널",
+    "romanization": "gosok teomineol",
+    "meaning": {
+     "en": "Express Bus Terminal",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c32.jpg",
+    "w": 1080,
+    "h": 608,
+    "quads": [
+     [
+      [
+       0.457,
+       0.19
+      ],
+      [
+       0.715,
+       0.19
+      ],
+      [
+       0.715,
+       0.38
+      ],
+      [
+       0.457,
+       0.38
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "배재덕",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:923_Express_Bus_Terminal.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c32_word.mp3",
+    "example": "audio/c32_ex.mp3"
+   }
+  },
+  {
+   "id": "c33",
+   "deck": "shop",
+   "order": 2,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "시장",
+   "romanization": "sijang",
+   "meaning": {
+    "en": "market",
+    "ja": null
+   },
+   "tags": [
+    "place",
+    "Sino-Korean"
+   ],
+   "exampleKo": "시장에서 과일을 샀어요.",
+   "example": {
+    "en": "I bought fruit at the market.",
+    "ja": null
+   },
+   "tip": {
+    "en": "Traditional markets are called 전통시장. Prices are often friendly to bargain over.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "관광수산시장",
+    "romanization": "gwangwang susan sijang",
+    "meaning": {
+     "en": "Tourist and fish market (Sokcho Central Market)",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c33.jpg",
+    "w": 1080,
+    "h": 737,
+    "quads": [
+     [
+      [
+       0.6214,
+       0.5298
+      ],
+      [
+       0.7453,
+       0.5298
+      ],
+      [
+       0.7453,
+       0.6595
+      ],
+      [
+       0.6214,
+       0.6595
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Bernard Gagnon",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sokcho_Central_Market_01.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c33_word.mp3",
+    "example": "audio/c33_ex.mp3"
+   }
+  },
+  {
+   "id": "c34",
+   "deck": "signs",
+   "order": 3,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "주차",
+   "romanization": "jucha",
+   "meaning": {
+    "en": "parking",
+    "ja": null
+   },
+   "tags": [
+    "notice",
+    "Sino-Korean"
+   ],
+   "exampleKo": "여기에 주차해도 돼요?",
+   "example": {
+    "en": "Can I park here?",
+    "ja": null
+   },
+   "tip": {
+    "en": "You will see 주차장 (parking lot) and 주차금지 (no parking).",
+    "ja": null
+   },
+   "sign": {
+    "ko": "장애인 전용 주차구역",
+    "romanization": "jangaein jeonyong juchagugyeok",
+    "meaning": {
+     "en": "Parking area reserved for people with disabilities",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c34.jpg",
+    "w": 1080,
+    "h": 913,
+    "quads": [
+     [
+      [
+       0.5838,
+       0.0472
+      ],
+      [
+       0.7634,
+       0.0472
+      ],
+      [
+       0.7634,
+       0.1704
+      ],
+      [
+       0.5838,
+       0.1704
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Jyoo1011",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EC%9E%A5%EC%95%A0%EC%9D%B8_%EC%A0%84%EC%9A%A9_%EC%A3%BC%EC%B0%A8%EA%B5%AC%EC%97%AD_%ED%91%9C%EC%A7%80_%EB%AA%A8%EC%8A%B5.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c34_word.mp3",
+    "example": "audio/c34_ex.mp3"
+   }
+  },
+  {
+   "id": "c35",
+   "deck": "signs",
+   "order": 4,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "주의",
+   "romanization": "juui",
+   "meaning": {
+    "en": "caution",
+    "ja": null
+   },
+   "tags": [
+    "notice",
+    "Sino-Korean"
+   ],
+   "exampleKo": "미끄러우니 주의하세요.",
+   "example": {
+    "en": "It is slippery, so be careful.",
+    "ja": null
+   },
+   "tip": {
+    "en": "Seen on floor and stair signs. 주의 comes before the thing to watch out for.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "보행 중 스마트폰 주의",
+    "romanization": "bohaeng jung seumateupon juui",
+    "meaning": {
+     "en": "Watch out for smartphone use while walking",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c35.jpg",
+    "w": 810,
+    "h": 1080,
+    "quads": [
+     [
+      [
+       0.6079,
+       0.5386
+      ],
+      [
+       0.6868,
+       0.5386
+      ],
+      [
+       0.6868,
+       0.5646
+      ],
+      [
+       0.6079,
+       0.5646
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Robin van der Vliet",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EB%B3%B4%ED%96%89_%EC%A4%91_%EC%8A%A4%EB%A7%88%ED%8A%B8_%ED%8F%B0%EC%A3%BC%EC%9D%98.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c35_word.mp3",
+    "example": "audio/c35_ex.mp3"
+   }
+  },
+  {
+   "id": "c36",
+   "deck": "signs",
+   "order": 5,
+   "difficulty": 2,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "주정차금지",
+   "romanization": "jujeongcha geumji",
+   "meaning": {
+    "en": "no stopping or parking",
+    "ja": null
+   },
+   "tags": [
+    "notice",
+    "Sino-Korean"
+   ],
+   "exampleKo": "여기는 주정차금지예요.",
+   "example": {
+    "en": "You cannot stop or park here.",
+    "ja": null
+   },
+   "tip": {
+    "en": "주정차 packs 주차 (parking) and 정차 (stopping). 금지 means “prohibited”.",
+    "ja": null
+   },
+   "sign": null,
+   "image": {
+    "path": "images/c36.jpg",
+    "w": 1080,
+    "h": 810,
+    "quads": [
+     [
+      [
+       0.37,
+       0.5
+      ],
+      [
+       0.615,
+       0.5
+      ],
+      [
+       0.615,
+       0.575
+      ],
+      [
+       0.37,
+       0.575
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "P.Ctnt",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Korean_Sign_-_No_Parking_or_Stopping_1.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c36_word.mp3",
+    "example": "audio/c36_ex.mp3"
+   }
+  },
+  {
+   "id": "c37",
+   "deck": "eat",
+   "order": 2,
+   "difficulty": 1,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "김밥",
+   "romanization": "gimbap",
+   "meaning": {
+    "en": "gimbap, seaweed rice roll",
+    "ja": null
+   },
+   "tags": [
+    "food",
+    "native"
+   ],
+   "exampleKo": "김밥 두 줄 주세요.",
+   "example": {
+    "en": "Two rolls of gimbap, please.",
+    "ja": null
+   },
+   "tip": {
+    "en": "Counted in 줄 (rolls). Gimbap shops are cheap, quick and open early.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "김밥천국",
+    "romanization": "gimbap cheonguk",
+    "meaning": {
+     "en": "“Gimbap Heaven” (a gimbap restaurant chain)",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c37.jpg",
+    "w": 1080,
+    "h": 810,
+    "quads": [
+     [
+      [
+       0.1021,
+       0.4431
+      ],
+      [
+       0.251,
+       0.4278
+      ],
+      [
+       0.251,
+       0.5521
+      ],
+      [
+       0.1021,
+       0.5674
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Ryuch",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kimbap_heaven.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c37_word.mp3",
+    "example": "audio/c37_ex.mp3"
+   }
+  },
+  {
+   "id": "c38",
+   "deck": "eat",
+   "order": 3,
+   "difficulty": 2,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "삼겹살",
+   "romanization": "samgyeopsal",
+   "meaning": {
+    "en": "grilled pork belly",
+    "ja": null
+   },
+   "tags": [
+    "food",
+    "native"
+   ],
+   "exampleKo": "오늘 저녁에 삼겹살 먹을까요?",
+   "example": {
+    "en": "Shall we have pork belly tonight?",
+    "ja": null
+   },
+   "tip": {
+    "en": "Usually ordered by portion (1인분) with a minimum of two portions.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "삼겹살, 목살",
+    "romanization": "samgyeopsal, moksal",
+    "meaning": {
+     "en": "Pork belly, pork neck",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c38.jpg",
+    "w": 1080,
+    "h": 720,
+    "quads": [
+     [
+      [
+       0.2667,
+       0.4648
+      ],
+      [
+       0.3849,
+       0.4789
+      ],
+      [
+       0.3849,
+       0.5563
+      ],
+      [
+       0.2667,
+       0.5422
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "bryan... (Flickr)",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Busan_(31877216178).jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c38_word.mp3",
+    "example": "audio/c38_ex.mp3"
+   }
+  },
+  {
+   "id": "c39",
+   "deck": "eat",
+   "order": 4,
+   "difficulty": 2,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "통닭",
+   "romanization": "tongdak",
+   "meaning": {
+    "en": "whole fried chicken",
+    "ja": null
+   },
+   "tags": [
+    "food",
+    "native"
+   ],
+   "exampleKo": "통닭 한 마리 주세요.",
+   "example": {
+    "en": "One whole fried chicken, please.",
+    "ja": null
+   },
+   "tip": {
+    "en": "통 means “whole”. Chicken is counted in 마리, the counter for animals.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "가마치통닭",
+    "romanization": "gamachi tongdak",
+    "meaning": {
+     "en": "“Gamachi” whole fried chicken (a chicken restaurant)",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c39.jpg",
+    "w": 1080,
+    "h": 810,
+    "quads": [
+     [
+      [
+       0.413,
+       0.2065
+      ],
+      [
+       0.5277,
+       0.1626
+      ],
+      [
+       0.5418,
+       0.2283
+      ],
+      [
+       0.4271,
+       0.2722
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Choi Kwang-mo",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:20200806_170238_things_places_in_south_korea_IMG_9650.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c39_word.mp3",
+    "example": "audio/c39_ex.mp3"
+   }
+  },
+  {
+   "id": "c40",
+   "deck": "eat",
+   "order": 5,
+   "difficulty": 2,
+   "priority": "general",
+   "essentialGroup": null,
+   "ko": "맛집",
+   "romanization": "matjip",
+   "meaning": {
+    "en": "famous or good restaurant",
+    "ja": null
+   },
+   "tags": [
+    "place",
+    "native"
+   ],
+   "exampleKo": "이 근처에 맛집 있어요?",
+   "example": {
+    "en": "Is there a good restaurant near here?",
+    "ja": null
+   },
+   "tip": {
+    "en": "맛 is “taste”, 집 is “house”. Search maps for 맛집 to find well-reviewed places.",
+    "ja": null
+   },
+   "sign": {
+    "ko": "버섯전골맛집",
+    "romanization": "beoseot jeongol matjip",
+    "meaning": {
+     "en": "Mushroom hotpot restaurant (a well-known place)",
+     "ja": null
+    }
+   },
+   "image": {
+    "path": "images/c40.jpg",
+    "w": 810,
+    "h": 1080,
+    "quads": [
+     [
+      [
+       0.4229,
+       0.4167
+      ],
+      [
+       0.6167,
+       0.3659
+      ],
+      [
+       0.6167,
+       0.4667
+      ],
+      [
+       0.4229,
+       0.5031
+      ]
+     ]
+    ]
+   },
+   "credit": {
+    "author": "Choi Kwang-mo",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:2020-07-05_things_places_in_south_korea_IMG_2226.jpg",
+    "private": false
+   },
+   "audio": {
+    "word": "audio/c40_word.mp3",
+    "example": "audio/c40_ex.mp3"
+   }
+  }
+ ]
+}

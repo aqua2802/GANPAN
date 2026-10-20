@@ -1,0 +1,8 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+# private coursework mock content (web photos, copyright of the original owners)
+app/src/coursework/assets/
