@@ -70,6 +70,16 @@ class RoomLearningRepositoryTest {
         assertTrue(repo.observeWeak().first().isEmpty())
     }
 
+    /** "Delete all my data" runs from a ViewModel on the main thread; Room forbids blocking calls there */
+    @Test fun deleteAllWorksWhenCalledFromTheMainThread() = runBlocking {
+        val strict = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), AppDatabase::class.java).build()
+        val r = RoomLearningRepository(strict, replay)
+        r.record(review("a", Rating.GOOD, DAY0), WeakChange.NONE)
+        r.deleteAll()
+        assertTrue(r.allReviews().isEmpty())
+        strict.close()
+    }
+
     @Test fun bookmarksStreakAndDeleteAll() = runBlocking {
         repo.setBookmark("a", true, 1)
         repo.markStreakDay(DAY0, StreakSource.SESSION)

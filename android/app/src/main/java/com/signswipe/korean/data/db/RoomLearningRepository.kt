@@ -9,8 +9,10 @@ import com.signswipe.korean.domain.repository.LearningRepository
 import com.signswipe.korean.domain.repository.StreakSource
 import com.signswipe.korean.domain.repository.WeakChange
 import com.signswipe.korean.domain.scheduler.ReplayEngine
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
 /**
@@ -66,7 +68,8 @@ class RoomLearningRepository(
 
     override suspend fun lastReviewAt(): Long? = dao.lastReviewAt()
     override suspend fun allReviews(): List<Review> = dao.allReviews().map { it.toDomain() }
-    override suspend fun deleteAll() = db.clearAllTables()
+    // clearAllTables blocks and Room refuses it on the main thread, where ViewModels call this (FR-AC-03)
+    override suspend fun deleteAll() = withContext(Dispatchers.IO) { db.clearAllTables() }
 }
 
 internal fun Review.toEntity() = ReviewEntity(
