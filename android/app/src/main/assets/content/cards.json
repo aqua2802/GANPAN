@@ -7,7 +7,7 @@
    "ko": "먹기",
    "title": {
     "en": "Eat & Drink",
-    "ja": null
+    "ja": "グルメ・カフェ"
    }
   },
   {
@@ -16,7 +16,7 @@
    "ko": "건강·응급",
    "title": {
     "en": "Health & Help",
-    "ja": null
+    "ja": "病院・緊急"
    }
   },
   {
@@ -25,7 +25,7 @@
    "ko": "표지·경고",
    "title": {
     "en": "Signs & Notices",
-    "ja": null
+    "ja": "標識・注意書き"
    }
   },
   {
@@ -34,7 +34,7 @@
    "ko": "교통·길찾기",
    "title": {
     "en": "Subway & Bus",
-    "ja": null
+    "ja": "地下鉄・バス"
    }
   },
   {
@@ -43,7 +43,7 @@
    "ko": "쇼핑",
    "title": {
     "en": "Shopping",
-    "ja": null
+    "ja": "ショッピング"
    }
   },
   {
@@ -52,7 +52,7 @@
    "ko": "숙소·생활 서비스",
    "title": {
     "en": "Stay & Services",
-    "ja": null
+    "ja": "宿泊・生活サービス"
    }
   },
   {
@@ -61,7 +61,7 @@
    "ko": "놀거리",
    "title": {
     "en": "Nights Out",
-    "ja": null
+    "ja": "夜遊び・エンタメ"
    }
   }
  ],
@@ -76,9 +76,12 @@
    "essentialOrder": 0,
    "ko": "약국",
    "romanization": "yakguk",
+   "reading": {
+    "ja": "ヤックク"
+   },
    "meaning": {
     "en": "pharmacy",
-    "ja": null
+    "ja": "薬局"
    },
    "tags": [
     "place",
@@ -87,18 +90,21 @@
    "exampleKo": "근처에 약국 있어요?",
    "example": {
     "en": "Is there a pharmacy nearby?",
-    "ja": null
+    "ja": "近くに薬局はありますか？"
    },
    "tip": {
     "en": "Look for 약 or a green cross. At night, look for '휴일지킴이 약국' (on-duty pharmacy).",
-    "ja": null
+    "ja": "「약」（薬）の字か緑の十字が目印。夜や休日は「휴일지킴이 약국」（休日当番薬局）を探しましょう。"
    },
    "sign": {
     "ko": "더건강한 약국",
     "romanization": "deongeonganghan yakguk",
+    "reading": {
+     "ja": "トゴンガンハン ヤックク"
+    },
     "meaning": {
      "en": "“The Healthier Pharmacy” (the shop’s name)",
-     "ja": null
+     "ja": "「もっと健康な薬局」（店名）"
     }
    },
    "image": {
@@ -147,9 +153,12 @@
    "essentialOrder": 1,
    "ko": "병원",
    "romanization": "byeongwon",
+   "reading": {
+    "ja": "ピョンウォン"
+   },
    "meaning": {
     "en": "hospital",
-    "ja": null
+    "ja": "病院"
    },
    "tags": [
     "place",
@@ -158,18 +167,21 @@
    "exampleKo": "병원에 가야 돼요.",
    "example": {
     "en": "I need to go to the hospital.",
-    "ja": null
+    "ja": "病院に行かないといけません。"
    },
    "tip": {
     "en": "Small neighborhood clinics are 의원 (e.g. 내과의원). Big ones are 병원.",
-    "ja": null
+    "ja": "漢字で書くと「病院」。街の小さな診療所は「의원」（医院）で、内科なら「내과의원」（内科医院）です。"
    },
    "sign": {
     "ko": "국군춘천병원",
     "romanization": "gukgun chuncheon byeongwon",
+    "reading": {
+     "ja": "ククグン チュンチョン ピョンウォン"
+    },
     "meaning": {
      "en": "Armed Forces Chuncheon Hospital",
-     "ja": null
+     "ja": "国軍春川病院"
     }
    },
    "image": {
@@ -218,9 +230,12 @@
    "essentialOrder": null,
    "ko": "치과",
    "romanization": "chigwa",
+   "reading": {
+    "ja": "チックァ"
+   },
    "meaning": {
     "en": "dentist",
-    "ja": null
+    "ja": "歯医者（歯科）"
    },
    "tags": [
     "place",
@@ -229,18 +244,21 @@
    "exampleKo": "이가 아파서 치과에 가요.",
    "example": {
     "en": "My tooth hurts, so I'm going to the dentist.",
-    "ja": null
+    "ja": "歯が痛いので歯医者に行きます。"
    },
    "tip": {
     "en": "과 (gwa) means a medical department: 안과 eye, 피부과 skin, 소아과 children.",
-    "ja": null
+    "ja": "「과」は漢字の「科」。안과＝眼科、피부과＝皮膚科、소아과＝小児科と、日本語と同じ感覚で読めます。"
    },
    "sign": {
     "ko": "행복이 가득한 치과의원",
     "romanization": "haengbogi gadeukan chigwauiwon",
+    "reading": {
+     "ja": "ヘンボギ カドゥカン チックァウィウォン"
+    },
     "meaning": {
      "en": "“Dental clinic full of happiness” (the clinic’s name)",
-     "ja": null
+     "ja": "「幸せいっぱいの歯科医院」（医院名）"
     }
    },
    "image": {
@@ -289,9 +307,12 @@
    "essentialOrder": 0,
    "ko": "화장실",
    "romanization": "hwajangsil",
+   "reading": {
+    "ja": "ファジャンシル"
+   },
    "meaning": {
     "en": "restroom",
-    "ja": null
+    "ja": "トイレ"
    },
    "tags": [
     "notice",
@@ -300,11 +321,11 @@
    "exampleKo": "화장실이 어디예요?",
    "example": {
     "en": "Where is the restroom?",
-    "ja": null
+    "ja": "トイレはどこですか？"
    },
    "tip": {
     "en": "Public restrooms are free and common in subway stations and big buildings.",
-    "ja": null
+    "ja": "地下鉄の駅や大きなビルには、無料で使える公衆トイレがたくさんあります。"
    },
    "sign": null,
    "image": {
@@ -353,9 +374,12 @@
    "essentialOrder": null,
    "ko": "금연",
    "romanization": "geumyeon",
+   "reading": {
+    "ja": "クミョン"
+   },
    "meaning": {
     "en": "no smoking",
-    "ja": null
+    "ja": "禁煙"
    },
    "tags": [
     "notice",
@@ -364,11 +388,11 @@
    "exampleKo": "여기는 금연 구역이에요.",
    "example": {
     "en": "This is a no-smoking area.",
-    "ja": null
+    "ja": "ここは禁煙エリアです。"
    },
    "tip": {
     "en": "Fines apply in many public places. Smoking areas are marked 흡연구역.",
-    "ja": null
+    "ja": "漢字で「禁煙」。公共の場所の多くは、違反すると罰金があります。喫煙所は「흡연구역」（喫煙区域）です。"
    },
    "sign": null,
    "image": {
@@ -417,9 +441,12 @@
    "essentialOrder": 0,
    "ko": "나가는 곳",
    "romanization": "naganeun got",
+   "reading": {
+    "ja": "ナガヌン ゴッ"
+   },
    "meaning": {
     "en": "way out, exit",
-    "ja": null
+    "ja": "出口（出る所）"
    },
    "tags": [
     "subway",
@@ -428,11 +455,11 @@
    "exampleKo": "나가는 곳이 어디예요?",
    "example": {
     "en": "Where is the way out?",
-    "ja": null
+    "ja": "出口はどこですか？"
    },
    "tip": {
     "en": "Yellow signs in the subway always point the way out. 곳 means “place”.",
-    "ja": null
+    "ja": "地下鉄の黄色い案内板は、必ず出口の方向を指しています。「곳」は「所」という意味です。"
    },
    "sign": null,
    "image": {
@@ -481,9 +508,12 @@
    "essentialOrder": 1,
    "ko": "갈아타는 곳",
    "romanization": "garataneun got",
+   "reading": {
+    "ja": "カラタヌン ゴッ"
+   },
    "meaning": {
     "en": "transfer",
-    "ja": null
+    "ja": "乗り換え口"
    },
    "tags": [
     "subway",
@@ -492,11 +522,11 @@
    "exampleKo": "2호선 갈아타는 곳은 저쪽이에요.",
    "example": {
     "en": "The transfer to Line 2 is that way.",
-    "ja": null
+    "ja": "2号線への乗り換えはあちらです。"
    },
    "tip": {
     "en": "갈아타다 means “to change (vehicles)”. Follow the line color, not just the number.",
-    "ja": null
+    "ja": "「갈아타다」は「乗り換える」。番号だけでなく路線の色をたどると迷いにくいです。"
    },
    "sign": null,
    "image": {
@@ -545,9 +575,12 @@
    "essentialOrder": 2,
    "ko": "타는 곳",
    "romanization": "taneun got",
+   "reading": {
+    "ja": "タヌン ゴッ"
+   },
    "meaning": {
     "en": "boarding area, platform",
-    "ja": null
+    "ja": "乗り場"
    },
    "tags": [
     "subway",
@@ -556,11 +589,11 @@
    "exampleKo": "택시 타는 곳은 1층에 있어요.",
    "example": {
     "en": "The taxi stand is on the first floor.",
-    "ja": null
+    "ja": "タクシー乗り場は1階にあります。"
    },
    "tip": {
     "en": "You will see 타는 곳 for trains, buses and taxis. 타다 means “to ride”.",
-    "ja": null
+    "ja": "電車・バス・タクシーのどれにも使われます。「타다」は「乗る」という意味です。"
    },
    "sign": null,
    "image": {
@@ -609,9 +642,12 @@
    "essentialOrder": 3,
    "ko": "출구",
    "romanization": "chulgu",
+   "reading": {
+    "ja": "チュルグ"
+   },
    "meaning": {
     "en": "exit",
-    "ja": null
+    "ja": "出口"
    },
    "tags": [
     "subway",
@@ -620,18 +656,21 @@
    "exampleKo": "3번 출구로 나오세요.",
    "example": {
     "en": "Come out of Exit 3.",
-    "ja": null
+    "ja": "3番出口から出てきてください。"
    },
    "tip": {
     "en": "Meeting spots are usually given as a subway exit number: “시청역 3번 출구”.",
-    "ja": null
+    "ja": "漢字で「出口」。待ち合わせは「시청역 3번 출구」（市庁駅3番出口）のように出口番号で決めるのが定番です。"
    },
    "sign": {
     "ko": "삼성역 출구 안내도",
     "romanization": "samseongyeok chulgu annaedo",
+    "reading": {
+     "ja": "サムソンニョク チュルグ アンネド"
+    },
     "meaning": {
      "en": "Samseong Station exit guide map",
-     "ja": null
+     "ja": "三成（サムソン）駅 出口案内図"
     }
    },
    "image": {
@@ -680,9 +719,12 @@
    "essentialOrder": 1,
    "ko": "편의점",
    "romanization": "pyeonuijeom",
+   "reading": {
+    "ja": "ピョニジョム"
+   },
    "meaning": {
     "en": "convenience store",
-    "ja": null
+    "ja": "コンビニ"
    },
    "tags": [
     "place",
@@ -691,18 +733,21 @@
    "exampleKo": "편의점에서 물 샀어요.",
    "example": {
     "en": "I bought water at the convenience store.",
-    "ja": null
+    "ja": "コンビニで水を買いました。"
    },
    "tip": {
     "en": "Open 24/7 with ATMs, T-money top-ups, and hot water for cup ramyeon.",
-    "ja": null
+    "ja": "24時間営業の店が多く、ATM、T-moneyのチャージ、カップラーメン用のお湯もそろっています。"
    },
    "sign": {
     "ko": "마이도시 편의점",
     "romanization": "maidosi pyeonuijeom",
+    "reading": {
+     "ja": "マイドシ ピョニジョム"
+    },
     "meaning": {
      "en": "“My City” convenience store",
-     "ja": null
+     "ja": "「マイ都市」コンビニ（店名。도시は「都市」）"
     }
    },
    "image": {
@@ -751,9 +796,12 @@
    "essentialOrder": 4,
    "ko": "택시",
    "romanization": "taeksi",
+   "reading": {
+    "ja": "テクシ"
+   },
    "meaning": {
     "en": "taxi",
-    "ja": null
+    "ja": "タクシー"
    },
    "tags": [
     "vehicle",
@@ -762,11 +810,11 @@
    "exampleKo": "택시 타는 곳은 어디예요?",
    "example": {
     "en": "Where is the taxi stand?",
-    "ja": null
+    "ja": "タクシー乗り場はどこですか？"
    },
    "tip": {
     "en": "Call apps like Kakao T are common. Taxis show 빈차 (vacant) in the windshield.",
-    "ja": null
+    "ja": "カカオTなどの配車アプリがよく使われます。空車はフロントガラスに「빈차」（空車）と表示されています。"
    },
    "sign": null,
    "image": {
@@ -815,9 +863,12 @@
    "essentialOrder": null,
    "ko": "커피",
    "romanization": "keopi",
+   "reading": {
+    "ja": "コピ"
+   },
    "meaning": {
     "en": "coffee",
-    "ja": null
+    "ja": "コーヒー"
    },
    "tags": [
     "drink",
@@ -826,18 +877,21 @@
    "exampleKo": "커피 한 잔 주세요.",
    "example": {
     "en": "One coffee, please.",
-    "ja": null
+    "ja": "コーヒーを1杯ください。"
    },
    "tip": {
     "en": "Cafe signs often use Hangul spelling of English words. 아메리카노 is the default order.",
-    "ja": null
+    "ja": "カフェの看板は英語をハングルで書いたものが多いです。定番の注文は「아메리카노」（アメリカーノ）。"
    },
    "sign": {
     "ko": "스타벅스 커피",
     "romanization": "seutabeokseu keopi",
+    "reading": {
+     "ja": "スタボクス コピ"
+    },
     "meaning": {
      "en": "Starbucks Coffee",
-     "ja": null
+     "ja": "スターバックスコーヒー"
     }
    },
    "image": {
@@ -886,9 +940,12 @@
    "essentialOrder": null,
    "ko": "노래방",
    "romanization": "noraebang",
+   "reading": {
+    "ja": "ノレバン"
+   },
    "meaning": {
     "en": "karaoke room",
-    "ja": null
+    "ja": "カラオケ（個室）"
    },
    "tags": [
     "place",
@@ -897,11 +954,11 @@
    "exampleKo": "친구들이랑 노래방에 갔어요.",
    "example": {
     "en": "I went to a karaoke room with my friends.",
-    "ja": null
+    "ja": "友だちとカラオケに行きました。"
    },
    "tip": {
     "en": "You rent a private room by the hour. 노래 means “song”, 방 means “room”.",
-    "ja": null
+    "ja": "個室を時間単位で借りるスタイルです。「노래」は「歌」、「방」は「部屋」。"
    },
    "sign": null,
    "image": {
@@ -950,9 +1007,12 @@
    "essentialOrder": null,
    "ko": "터미널",
    "romanization": "teomineol",
+   "reading": {
+    "ja": "トミノル"
+   },
    "meaning": {
     "en": "terminal (bus terminal)",
-    "ja": null
+    "ja": "ターミナル（バスターミナル）"
    },
    "tags": [
     "transport",
@@ -961,18 +1021,21 @@
    "exampleKo": "고속터미널에서 부산행 버스를 타요.",
    "example": {
     "en": "I take the bus to Busan at the express bus terminal.",
-    "ja": null
+    "ja": "高速ターミナルで釜山行きのバスに乗ります。"
    },
    "tip": {
     "en": "터미널 is “terminal” in Hangul. The sign here reads 고속터미널 (express bus terminal); 고속 means “high speed”, as in intercity buses.",
-    "ja": null
+    "ja": "「터미널」は英語のterminalをハングルで書いたもの。この看板の「고속터미널」は高速バスターミナルで、「고속」は漢字の「高速」です。"
    },
    "sign": {
     "ko": "고속터미널",
     "romanization": "gosok teomineol",
+    "reading": {
+     "ja": "コソクトミノル"
+    },
     "meaning": {
      "en": "Express Bus Terminal",
-     "ja": null
+     "ja": "高速バスターミナル"
     }
    },
    "image": {
@@ -1021,9 +1084,12 @@
    "essentialOrder": null,
    "ko": "시장",
    "romanization": "sijang",
+   "reading": {
+    "ja": "シジャン"
+   },
    "meaning": {
     "en": "market",
-    "ja": null
+    "ja": "市場"
    },
    "tags": [
     "place",
@@ -1032,18 +1098,21 @@
    "exampleKo": "시장에서 과일을 샀어요.",
    "example": {
     "en": "I bought fruit at the market.",
-    "ja": null
+    "ja": "市場で果物を買いました。"
    },
    "tip": {
     "en": "Traditional markets are called 전통시장. Prices are often friendly to bargain over.",
-    "ja": null
+    "ja": "昔ながらの市場は「전통시장」（伝統市場）と呼ばれます。値段の交渉に応じてくれることもあります。"
    },
    "sign": {
     "ko": "관광수산시장",
     "romanization": "gwangwang susan sijang",
+    "reading": {
+     "ja": "クァングァン スサン シジャン"
+    },
     "meaning": {
      "en": "Tourist and fish market (Sokcho Central Market)",
-     "ja": null
+     "ja": "観光水産市場（束草中央市場）"
     }
    },
    "image": {
@@ -1092,9 +1161,12 @@
    "essentialOrder": null,
    "ko": "주차",
    "romanization": "jucha",
+   "reading": {
+    "ja": "チュチャ"
+   },
    "meaning": {
     "en": "parking",
-    "ja": null
+    "ja": "駐車"
    },
    "tags": [
     "notice",
@@ -1103,18 +1175,21 @@
    "exampleKo": "여기에 주차해도 돼요?",
    "example": {
     "en": "Can I park here?",
-    "ja": null
+    "ja": "ここに車を停めてもいいですか？"
    },
    "tip": {
     "en": "You will see 주차장 (parking lot) and 주차금지 (no parking).",
-    "ja": null
+    "ja": "漢字で「駐車」。「주차장」（駐車場）や「주차금지」（駐車禁止）もよく見かけます。"
    },
    "sign": {
     "ko": "장애인 전용 주차구역",
     "romanization": "jangaein jeonyong juchagugyeok",
+    "reading": {
+     "ja": "チャンエイン チョニョン チュチャグヨク"
+    },
     "meaning": {
      "en": "Parking area reserved for people with disabilities",
-     "ja": null
+     "ja": "障がい者専用駐車区域"
     }
    },
    "image": {
@@ -1163,9 +1238,12 @@
    "essentialOrder": 8,
    "ko": "주의",
    "romanization": "juui",
+   "reading": {
+    "ja": "チュイ"
+   },
    "meaning": {
     "en": "caution",
-    "ja": null
+    "ja": "注意"
    },
    "tags": [
     "notice",
@@ -1174,18 +1252,21 @@
    "exampleKo": "미끄러우니 주의하세요.",
    "example": {
     "en": "It is slippery, so be careful.",
-    "ja": null
+    "ja": "滑りやすいので気をつけてください。"
    },
    "tip": {
     "en": "Seen on floor and stair signs. 주의 comes before the thing to watch out for.",
-    "ja": null
+    "ja": "漢字で「注意」。床や階段の表示でよく見かけ、「足元注意」のように日本語と同じ並びで使われます。"
    },
    "sign": {
     "ko": "보행 중 스마트폰 주의",
     "romanization": "bohaeng jung seumateupon juui",
+    "reading": {
+     "ja": "ポヘン ジュン スマトゥポン チュイ"
+    },
     "meaning": {
      "en": "Watch out for smartphone use while walking",
-     "ja": null
+     "ja": "歩きスマホ注意"
     }
    },
    "image": {
@@ -1234,9 +1315,12 @@
    "essentialOrder": null,
    "ko": "주정차금지",
    "romanization": "jujeongcha geumji",
+   "reading": {
+    "ja": "チュジョンチャ グムジ"
+   },
    "meaning": {
     "en": "no stopping or parking",
-    "ja": null
+    "ja": "駐停車禁止"
    },
    "tags": [
     "notice",
@@ -1245,11 +1329,11 @@
    "exampleKo": "여기는 주정차금지예요.",
    "example": {
     "en": "You cannot stop or park here.",
-    "ja": null
+    "ja": "ここは駐停車禁止です。"
    },
    "tip": {
     "en": "주정차 packs 주차 (parking) and 정차 (stopping). 금지 means “prohibited”.",
-    "ja": null
+    "ja": "漢字にすると日本語とまったく同じ「駐停車禁止」。「주차」（駐車）と「정차」（停車）を合わせた言葉です。"
    },
    "sign": null,
    "image": {
@@ -1298,9 +1382,12 @@
    "essentialOrder": null,
    "ko": "김밥",
    "romanization": "gimbap",
+   "reading": {
+    "ja": "キムパプ"
+   },
    "meaning": {
     "en": "gimbap, seaweed rice roll",
-    "ja": null
+    "ja": "キンパ（韓国のり巻き）"
    },
    "tags": [
     "food",
@@ -1309,18 +1396,21 @@
    "exampleKo": "김밥 두 줄 주세요.",
    "example": {
     "en": "Two rolls of gimbap, please.",
-    "ja": null
+    "ja": "キンパを2本ください。"
    },
    "tip": {
     "en": "Counted in 줄 (rolls). Gimbap shops are cheap, quick and open early.",
-    "ja": null
+    "ja": "「줄」（本）で数えます。キンパ専門店は安くて早く、朝早くから開いています。"
    },
    "sign": {
     "ko": "김밥천국",
     "romanization": "gimbap cheonguk",
+    "reading": {
+     "ja": "キムパプ チョングク"
+    },
     "meaning": {
      "en": "“Gimbap Heaven” (a gimbap restaurant chain)",
-     "ja": null
+     "ja": "「キンパ天国」（キンパのチェーン店）"
     }
    },
    "image": {
@@ -1369,9 +1459,12 @@
    "essentialOrder": null,
    "ko": "삼겹살",
    "romanization": "samgyeopsal",
+   "reading": {
+    "ja": "サムギョプサル"
+   },
    "meaning": {
     "en": "grilled pork belly",
-    "ja": null
+    "ja": "サムギョプサル（豚バラの焼き肉）"
    },
    "tags": [
     "food",
@@ -1380,18 +1473,21 @@
    "exampleKo": "오늘 저녁에 삼겹살 먹을까요?",
    "example": {
     "en": "Shall we have pork belly tonight?",
-    "ja": null
+    "ja": "今夜はサムギョプサルを食べませんか？"
    },
    "tip": {
     "en": "Usually ordered by portion (1인분) with a minimum of two portions.",
-    "ja": null
+    "ja": "「1인분」（1人前）単位で注文し、2人前からのお店が多いです。"
    },
    "sign": {
     "ko": "삼겹살, 목살",
     "romanization": "samgyeopsal, moksal",
+    "reading": {
+     "ja": "サムギョプサル、モクサル"
+    },
     "meaning": {
      "en": "Pork belly, pork neck",
-     "ja": null
+     "ja": "サムギョプサル、豚肩ロース"
     }
    },
    "image": {
@@ -1440,9 +1536,12 @@
    "essentialOrder": null,
    "ko": "통닭",
    "romanization": "tongdak",
+   "reading": {
+    "ja": "トンダク"
+   },
    "meaning": {
     "en": "whole fried chicken",
-    "ja": null
+    "ja": "丸鶏のフライドチキン"
    },
    "tags": [
     "food",
@@ -1451,18 +1550,21 @@
    "exampleKo": "통닭 한 마리 주세요.",
    "example": {
     "en": "One whole fried chicken, please.",
-    "ja": null
+    "ja": "チキンを丸ごと1羽ください。"
    },
    "tip": {
     "en": "통 means “whole”. Chicken is counted in 마리, the counter for animals.",
-    "ja": null
+    "ja": "「통」は「丸ごと」という意味。鶏は動物を数える「마리」（匹・羽）で数えます。"
    },
    "sign": {
     "ko": "가마치통닭",
     "romanization": "gamachi tongdak",
+    "reading": {
+     "ja": "カマチ トンダク"
+    },
     "meaning": {
      "en": "“Gamachi” whole fried chicken (a chicken restaurant)",
-     "ja": null
+     "ja": "「カマチ」丸鶏チキン（チキン店）"
     }
    },
    "image": {
@@ -1511,9 +1613,12 @@
    "essentialOrder": null,
    "ko": "맛집",
    "romanization": "matjip",
+   "reading": {
+    "ja": "マッチプ"
+   },
    "meaning": {
     "en": "famous or good restaurant",
-    "ja": null
+    "ja": "おいしい店・人気店"
    },
    "tags": [
     "place",
@@ -1522,18 +1627,21 @@
    "exampleKo": "이 근처에 맛집 있어요?",
    "example": {
     "en": "Is there a good restaurant near here?",
-    "ja": null
+    "ja": "この近くにおいしいお店はありますか？"
    },
    "tip": {
     "en": "맛 is “taste”, 집 is “house”. Search maps for 맛집 to find well-reviewed places.",
-    "ja": null
+    "ja": "「맛」は「味」、「집」は「家・店」。地図アプリで「맛집」と検索すると評判の店が見つかります。"
    },
    "sign": {
     "ko": "버섯전골맛집",
     "romanization": "beoseot jeongol matjip",
+    "reading": {
+     "ja": "ポソッチョンゴル マッチプ"
+    },
     "meaning": {
      "en": "Mushroom hotpot restaurant (a well-known place)",
-     "ja": null
+     "ja": "きのこ鍋の人気店"
     }
    },
    "image": {

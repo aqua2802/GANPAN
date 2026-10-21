@@ -56,7 +56,10 @@ function jpegSize(file) {
   throw new Error('no size in ' + file);
 }
 
-const lang = en => ({ en: en ?? null, ja: null });
+// Japanese lives in tools/content_ja.json (D-39), keyed by card id; cards without an entry stay null (English fallback)
+const JA = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'content_ja.json'), 'utf8'));
+const lang = (en, ja) => ({ en: en ?? null, ja: ja ?? null });
+const reading = kana => (kana ? { ja: kana } : {});
 const prio = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'priorities.json'), 'utf8'));
 const essentialGroup = {};
 for (const [g, ids] of Object.entries(prio.essential)) ids.forEach((id, i) => { essentialGroup[id] = { g, i } });
@@ -72,14 +75,16 @@ for (const c of cards) {
   const g = signs[c.id];
   order[c.deck] = (order[c.deck] || 0) + 1;
   const img = 'images/' + path.basename(p.src);
+  const j = JA.cards[c.id] || {};
+  if (j.sign && !g) throw new Error('content_ja.json has a sign for ' + c.id + ' but the card has none');
   const card = {
     id: c.id, deck: c.deck, order: order[c.deck], difficulty: c.d,
     priority: essentialGroup[c.id] ? 'essential' : coreIds.has(c.id) ? 'core' : 'general',
     essentialGroup: essentialGroup[c.id]?.g ?? null,
     essentialOrder: essentialGroup[c.id]?.i ?? null,
-    ko: c.ko, romanization: c.rom, meaning: lang(c.en), tags: c.tags || [],
-    exampleKo: c.exk, example: lang(c.exe), tip: c.tip ? lang(c.tip) : null,
-    sign: g ? { ko: g[0], romanization: g[1], meaning: lang(g[2]) } : null,
+    ko: c.ko, romanization: c.rom, reading: reading(j.kana), meaning: lang(c.en, j.meaning), tags: c.tags || [],
+    exampleKo: c.exk, example: lang(c.exe, j.example), tip: c.tip ? lang(c.tip, j.tip) : null,
+    sign: g ? { ko: g[0], romanization: g[1], reading: reading(j.sign?.kana), meaning: lang(g[2], j.sign?.meaning) } : null,
     image: { path: img, w, h, quads: [quadOf(p)] },
     credit: isPrivate ? { author: null, license: null, url: p.page || null, private: true }
       : { author: p.author, license: p.license, url: p.page, private: false },
@@ -97,7 +102,8 @@ for (const c of cards) {
   (isPrivate ? out.private : out.shared).push(card);
 }
 
-const decks = ctx.DECKS.map((d, i) => ({ id: d.id, order: i + 1, ko: d.ko, title: lang(d.name) }));
+const decks = ctx.DECKS.map((d, i) => ({ id: d.id, order: i + 1, ko: d.ko, title: lang(d.name, JA.decks[d.id]) }));
+for (const id of Object.keys(JA.cards)) if (!cards.some(c => c.id === id)) throw new Error('content_ja.json has unknown card ' + id);
 const write = (dir, list, withDecks) => {
   fs.mkdirSync(dir, { recursive: true });
   const doc = { contentVersion: 1, ...(withDecks ? { decks } : {}), cards: list };

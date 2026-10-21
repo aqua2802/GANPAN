@@ -354,7 +354,7 @@ fun MeaningBlock(card: Card, lang: String, onPlay: (AudioKind) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(card.ko, fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
-            Text(card.romanization, fontSize = 15.sp, color = Palette.ink3)
+            Text(card.pronunciation(lang), fontSize = 15.sp, color = Palette.ink3)
         }
         RoundButton("🔊", stringResource(R.string.play_word), size = 44, color = Palette.accent) { onPlay(AudioKind.WORD) }
     }
@@ -365,7 +365,7 @@ fun MeaningBlock(card: Card, lang: String, onPlay: (AudioKind) -> Unit) {
         Column(Modifier.fillMaxWidth().background(Palette.accentSoft, RoundedCornerShape(14.dp)).padding(12.dp)) {
             Text(stringResource(R.string.on_this_sign), fontSize = 11.sp, color = Palette.ink3, fontWeight = FontWeight.SemiBold)
             Text(sign.ko, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Palette.ink)
-            Text(sign.romanization, fontSize = 12.sp, color = Palette.ink3)
+            Text(sign.pronunciation(lang), fontSize = 12.sp, color = Palette.ink3)
             Text(sign.meaning.get(lang) ?: "", fontSize = 14.sp, color = Palette.ink2)
         }
     }

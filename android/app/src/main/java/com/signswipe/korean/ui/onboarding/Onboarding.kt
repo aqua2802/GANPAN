@@ -63,15 +63,20 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
+import java.util.Locale
 
-/** Languages offered for meanings; only "ready" ones can be picked (D-37: English now, Japanese structure only). */
+/** Languages offered for meanings; only "ready" ones can be picked (D-39: English and Japanese). */
 data class UiLanguage(val code: String, val label: String, val ready: Boolean)
 
 val SUPPORTED_LANGUAGES = listOf(
     UiLanguage("en", "English", true),
-    UiLanguage("ja", "日本語", false),
+    UiLanguage("ja", "日本語", true),
     UiLanguage("zh", "简体中文", false),
 )
+
+/** the app's current language when meanings exist in it, otherwise English (D-39) */
+fun defaultContentLanguage(): String =
+    Locale.getDefault().language.takeIf { code -> SUPPORTED_LANGUAGES.any { it.code == code && it.ready } } ?: "en"
 
 class OnboardingViewModel(
     val content: Content,
@@ -102,7 +107,7 @@ class OnboardingViewModel(
 @Composable
 fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () -> Unit) {
     var step by remember { mutableIntStateOf(0) }
-    var lang by remember { mutableStateOf("en") }
+    var lang by remember { mutableStateOf(defaultContentLanguage()) }
     var trip by remember { mutableStateOf<LocalDate?>(null) }
     var notYet by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
@@ -117,7 +122,7 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
                     repeat(4) { i -> Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(9.dp)).background(if (i < step) Palette.accent else Palette.line2)) }
                 }
             } else Spacer(Modifier.weight(1f))
-            TextButton(onClick = { vm.finish("en", null, onDone) }) { Text(stringResource(R.string.skip), color = Palette.ink3) }
+            TextButton(onClick = { vm.finish(defaultContentLanguage(), null, onDone) }) { Text(stringResource(R.string.skip), color = Palette.ink3) }
         }
         Spacer(Modifier.height(18.dp))
         Column(Modifier.weight(1f)) {

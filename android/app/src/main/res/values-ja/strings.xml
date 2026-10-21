@@ -1,5 +1,210 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Japanese: structure only (SRS D-37). Write from the Korean source in natural Japanese, never translate the English literally.
-     Strings missing here fall back to values/strings.xml (English). -->
+<!-- Japanese (D-39, 2026-10-21). Written for Japanese travellers from the Korean source and the app's intent,
+     not translated from the English line by line. Not yet reviewed by a native speaker.
+     Korean labels that are part of the learning (뜻 보기, 복습, 다시 볼 카드) stay in values/strings.xml. -->
 <resources>
+    <!-- study -->
+    <string name="close">閉じる</string>
+    <string name="show_meaning_a11y">意味を見る。このカードは「あいまい」として記録されます。</string>
+    <string name="know">わかる</string>
+    <string name="dont_know">わからない</string>
+    <string name="saved_stamp">保存済み</string>
+    <string name="undo">元に戻す</string>
+    <string name="save">保存</string>
+    <string name="next">次へ</string>
+    <string name="play_word">発音を聞く</string>
+    <string name="play_example">例文を聞く</string>
+    <string name="on_this_sign">この看板では</string>
+    <string name="photo_credit">写真: %1$s · %2$s</string>
+    <string name="photo_private">非公開の練習用写真（授業用）</string>
+    <string name="report">報告</string>
+    <string name="sheet_note">確認だけなので、復習の予定は変わりません。</string>
+    <string name="saved_toast">ブックマークに保存しました</string>
+    <string name="removed_toast">ブックマークから外しました</string>
+    <string name="undone_toast">元に戻しました</string>
+    <string name="redo_badge">ひと通り終わりました</string>
+    <string name="redo_body">わからなかった看板です。今もう一度見るか、あとでホームの「苦手な看板」から見直せます。</string>
+    <string name="redo_start">もう一度見る</string>
+    <string name="redo_later">あとで</string>
+    <string name="loading">読み込み中…</string>
+
+    <string name="search">検索</string>
+    <string name="search_hint">ハングル・読み方・意味で検索</string>
+    <string name="no_results">見つかりませんでした。</string>
+    <string name="back">戻る</string>
+    <string name="ok">OK</string>
+    <string name="cancel">キャンセル</string>
+
+    <!-- home -->
+    <string name="today">今日</string>
+    <plurals name="cards_count">
+        <item quantity="other">%d枚</item>
+    </plurals>
+    <string name="nothing_due">今日の分は完了です</string>
+    <string name="today_split">復習 %1$d枚 · 新しい看板 %2$d枚</string>
+    <plurals name="days_until_korea">
+        <item quantity="other">韓国まであと%d日</item>
+    </plurals>
+    <string name="in_korea">韓国到着！街の看板を楽しんでください。</string>
+    <string name="start_swiping">スワイプを始める</string>
+    <string name="free_practice">自由に練習</string>
+    <string name="weak_signs">苦手な看板</string>
+    <string name="practice">練習</string>
+    <string name="decks">テーマ</string>
+    <string name="decks_hint">タップで選択</string>
+    <string name="deck_counts">%2$d枚中 %1$d枚 覚えた</string>
+
+    <!-- summary -->
+    <string name="done">完了</string>
+    <string name="session_complete">おつかれさまでした</string>
+    <string name="session_ended">途中で終了しました</string>
+    <string name="knew_it">わかった</string>
+    <string name="swipes">スワイプ</string>
+    <string name="newly_learned">新しく覚えた</string>
+    <string name="time">時間</string>
+    <plurals name="streak_days">
+        <item quantity="other">%d日連続</item>
+    </plurals>
+    <string name="streak_counted">今日の分はカウントされました。明日も続けましょう。</string>
+    <string name="streak_not_counted">最後までやり切ると、今日の分がカウントされます。</string>
+    <string name="look_again">もう一度見る</string>
+    <string name="nothing_to_review">見直す看板はもうありません。よくできました。</string>
+    <plurals name="recovered">
+        <item quantity="other">見直しで%d枚わかるようになりました。</item>
+    </plurals>
+    <string name="next_review_practice">練習モードなので、復習の予定は変わっていません。</string>
+    <plurals name="due_tomorrow">
+        <item quantity="other">明日の復習は%d枚。わかった看板は1週間後にまた出てきて、そのあとは間隔が少しずつ空きます。</item>
+    </plurals>
+    <string name="one_more_session">もう1セット</string>
+
+    <!-- onboarding -->
+    <string name="skip">スキップ</string>
+    <string name="ob_title">着く前に、街の看板を読めるように。</string>
+    <string name="ob_body">ハングルを声に出して読めるなら準備OK。あとは街の看板が実際に何を意味するのか、スワイプしながら覚えていきましょう。</string>
+    <string name="get_started">はじめる</string>
+    <string name="continue_">次へ</string>
+    <string name="ob_lang_title">何語で学びますか？</string>
+    <string name="ob_lang_body">意味や例文の訳がこの言語で表示されます。</string>
+    <string name="coming_soon">準備中</string>
+    <string name="ob_read_title">これ、声に出して読めますか？</string>
+    <string name="ob_read_body">意味はまだわからなくて大丈夫。読み方だけでOKです。</string>
+    <string name="ob_read_not_yet">大丈夫です。ハングルは1日ほどで覚えられますし、このまま先に進むこともできます。</string>
+    <string name="ob_read_yes">はい、読めます</string>
+    <string name="ob_read_no">まだ読めません</string>
+    <string name="continue_anyway">このまま進む</string>
+    <string name="ob_trip_title">韓国へはいつ行きますか？</string>
+    <string name="ob_trip_body">出発までに覚えきれるよう、1日の目標を調整します。</string>
+    <string name="pick_date">日付を選ぶ</string>
+    <string name="daily_goal">1日の目標</string>
+    <plurals name="new_signs_a_day">
+        <item quantity="other">1日%d枚の新しい看板</item>
+    </plurals>
+    <string name="goal_default">標準のペースです。旅行の日付を入れると自分に合わせられます。</string>
+    <string name="goal_trip">旅行までに終わるペースです。</string>
+    <string name="start_learning">学習を始める</string>
+    <string name="ob_no_date">もう韓国にいる / まだ決めていない</string>
+
+    <!-- saved -->
+    <string name="saved_title">保存</string>
+    <string name="bookmarks">ブックマーク</string>
+    <string name="bookmarks_empty">カードを上にスワイプするとブックマークできます。</string>
+    <string name="weak_empty">苦手な看板はありません。わからなかったカードがここに集まります。</string>
+    <string name="practice_these">これを練習する</string>
+    <string name="practice_note">練習しても復習の予定は変わりません。苦手な看板は「わかる」を選ぶとリストから外れます。</string>
+
+    <!-- settings -->
+    <string name="settings_title">設定</string>
+    <string name="learning">学習</string>
+    <string name="daily_new">1日に覚える新しい看板</string>
+    <string name="daily_new_range">1日5〜30枚</string>
+    <string name="trip_date">旅行の日付</string>
+    <string name="not_set">未設定</string>
+    <string name="change">変更</string>
+    <string name="clear">解除</string>
+    <string name="target_memory">記憶の目標</string>
+    <string name="target_memory_hint">高いほど復習が増えます</string>
+    <string name="auto_audio">発音を自動で再生</string>
+    <string name="auto_audio_hint">オフ: 再生ボタンを押したときだけ</string>
+    <string name="haptics">振動</string>
+    <string name="reminder">毎日のリマインダー</string>
+    <string name="reminder_hint">毎日20時にお知らせ（端末内の通知）</string>
+    <string name="levels">レベル</string>
+    <string name="levels_hint">追加する看板</string>
+    <string name="level_basic">基本</string>
+    <string name="level_common">よく見る</string>
+    <string name="level_extra">応用</string>
+    <string name="your_data">データ</string>
+    <string name="on_device">この端末にだけ保存</string>
+    <string name="on_device_hint">アカウントもサーバーもありません。アプリを削除したり機種変更したりすると、記録が消えることがあります。</string>
+    <string name="meaning_language">意味の言語</string>
+    <string name="delete_data">すべてのデータを削除</string>
+    <string name="delete_hint">学習記録・復習の予定・ブックマーク・連続記録・設定</string>
+    <string name="delete_sure">元に戻せません。もう一度タップすると削除します。</string>
+    <string name="delete">削除</string>
+    <string name="delete_confirm">今すぐ削除</string>
+    <string name="voice_credit">音声: Typecast · 부끄</string>
+
+    <!-- report -->
+    <string name="report_title">このカードを報告</string>
+    <string name="reason_translation">訳がおかしい</string>
+    <string name="reason_image">不適切な画像</string>
+    <string name="reason_privacy">個人情報が写っている</string>
+    <string name="reason_copyright">著作権</string>
+    <string name="reason_other">その他</string>
+    <string name="send_report">報告を送る</string>
+    <string name="report_copied">メールアプリが見つかりません。報告内容をコピーしたので、貼り付けて送ってください。</string>
+
+    <!-- learning modes (D-29) -->
+    <string name="mode_free">自由に学ぶ</string>
+    <string name="mode_essential">必須の看板</string>
+    <string name="mode_trip">旅行プラン</string>
+    <string name="mode_title">どうやって学びますか？</string>
+    <string name="mode_body">ホーム画面からいつでも切り替えられます。</string>
+    <string name="mode_free_desc">1回10枚。好きなだけ続けられます。</string>
+    <string name="mode_essential_desc">もうすぐ出発？緊急時・移動・日常生活で必ず見る看板を一気に覚えます。</string>
+    <string name="mode_trip_desc">旅行の日付と範囲を選ぶと、毎日の計画に分けます。</string>
+    <string name="essential_title">必ず覚えたい看板</string>
+    <string name="essential_groups">緊急・健康 → 移動 → 日常生活</string>
+    <string name="essential_done">完了！必須の看板はすべて覚えました。</string>
+    <string name="start_over">最初からやり直す</string>
+    <string name="continue_where_left">続きから</string>
+    <string name="trip_needs_date">旅行の日付を設定すると、毎日の計画が作られます。</string>
+    <string name="set_trip_date">旅行の日付を設定</string>
+    <string name="in_korea_try_essentials">もう韓国にいるなら、必須の看板から始めましょう。</string>
+    <string name="trip_pace">残り%1$d日 · 1日%2$d枚 · あと%3$d枚</string>
+    <string name="trip_too_many">1日の量が多めです。必須の看板に絞るほうが役立つかもしれません。</string>
+    <string name="ten_more">あと10枚</string>
+    <string name="goal_hint">今日の目標は達成？いつでもあと10枚できます。</string>
+    <string name="trip_range">旅行プランの範囲</string>
+    <string name="range_essential">必須</string>
+    <string name="range_core">＋よく見る</string>
+    <string name="range_all">すべて</string>
+    <string name="learning_mode">学習モード</string>
+
+    <!-- question levels (D-33, D-34) -->
+    <string name="q_what_means">囲まれた言葉の意味は？</string>
+    <string name="q_which_one">「%1$s」と書いてあるのはどれ？</string>
+    <string name="q_build_word">隠れた言葉の意味は「%1$s」。ブロックを順番にタップしてください。</string>
+    <string name="q_check">答え合わせ</string>
+    <string name="level_offer_title">もう少し難しくしてみますか？</string>
+    <string name="level_offer_body2">10枚中9枚わかりました。次からは、覚えた看板がこのような4択問題で出ます。</string>
+    <string name="level_offer_body3">10問中9問正解です。次は言葉が隠れていて、このようにブロックを組み立てて答えます。</string>
+    <string name="try_it">やってみる</string>
+    <string name="later">あとで</string>
+    <string name="level_later_note">わかりました。設定からいつでも変えられます。もう聞きません。</string>
+    <string name="level_down_title">レベルを1つ下げますか？</string>
+    <string name="level_down_body">今回は難しかったようです。やさしい形式のほうが覚えやすいかもしれません。</string>
+    <string name="go_back_level">1つ下げる</string>
+    <string name="keep_level">このままにする</string>
+    <string name="question_level">問題のレベル</string>
+    <string name="question_level_hint">新しい看板は、いつもスワイプから始まります</string>
+    <string name="level_1">スワイプ</string>
+    <string name="level_2">選ぶ</string>
+    <string name="level_3">組み立てる</string>
+
+    <!-- reminder -->
+    <string name="reminder_channel">毎日のリマインダー</string>
+    <string name="reminder_title">看板を少しだけ覚えましょう</string>
+    <string name="reminder_text">さっとスワイプするだけで、連続記録が続きます。</string>
 </resources>

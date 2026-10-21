@@ -100,12 +100,13 @@ class HomeViewModel(
         return if (ids.isEmpty()) null else SessionRequest(ids.take(10), ReviewMode.WEAK)
     }
 
-    /** Korean, romanization or meaning; case, spaces and hyphens ignored (FR-DK-04) */
+    /** Korean, romanization, reading (katakana, D-39) or meaning; case, spaces and hyphens ignored (FR-DK-04) */
     fun search(query: String, lang: String): List<Card> {
         val q = norm(query)
         if (q.isEmpty()) return emptyList()
         return content.cards.filter { c ->
-            norm(c.ko).contains(q) || norm(c.romanization).contains(q) || norm(c.meaning.get(lang) ?: "").contains(q)
+            norm(c.ko).contains(q) || norm(c.romanization).contains(q) || norm(c.reading[lang] ?: "").contains(q) ||
+                norm(c.meaning.get(lang) ?: "").contains(q)
         }.take(30)
     }
 

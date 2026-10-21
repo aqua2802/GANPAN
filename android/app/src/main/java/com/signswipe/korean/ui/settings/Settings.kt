@@ -192,7 +192,12 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onDeleted: () -> U
         Group(stringResource(R.string.your_data)) {
             SettingRow(stringResource(R.string.on_device), stringResource(R.string.on_device_hint)) {}
             SettingRow(stringResource(R.string.meaning_language), null) {
-                Text(SUPPORTED_LANGUAGES.first { it.code == st.contentLanguage || it.code == "en" }.label, color = Palette.ink3)
+                // tap to switch between the ready languages (D-39)
+                val ready = SUPPORTED_LANGUAGES.filter { it.ready }
+                val current = ready.firstOrNull { it.code == st.contentLanguage } ?: ready.first()
+                TextButton(onClick = { vm.update { it.copy(contentLanguage = ready[(ready.indexOf(current) + 1) % ready.size].code) } }) {
+                    Text(current.label, color = Palette.accent, fontWeight = FontWeight.SemiBold)
+                }
             }
             SettingRow(stringResource(R.string.delete_data), if (sure) stringResource(R.string.delete_sure) else stringResource(R.string.delete_hint)) {
                 TextButton(onClick = { if (!sure) sure = true else vm.deleteAll(onDeleted) }) {

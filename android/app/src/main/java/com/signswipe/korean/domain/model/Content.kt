@@ -4,6 +4,8 @@ package com.signswipe.korean.domain.model
 data class LocalizedText(private val values: Map<String, String>) {
     fun get(language: String): String? = values[language] ?: values[FALLBACK]
     val english: String? get() = values[FALLBACK]
+    /** whether this language is written, not just covered by the fallback */
+    fun has(language: String) = values.containsKey(language)
 
     companion object {
         const val FALLBACK = "en"
@@ -25,7 +27,13 @@ data class SignImage(val path: String, val width: Int, val height: Int, val quad
 
 data class Credit(val author: String?, val license: String?, val url: String?, val isPrivate: Boolean)
 
-data class WholeSign(val ko: String, val romanization: String, val meaning: LocalizedText)
+/** romanization, plus the reading in the learner's script when there is one (D-39: katakana for Japanese). No English fallback. */
+fun pronunciation(romanization: String, reading: Map<String, String>, language: String): String =
+    reading[language]?.let { "$romanization · $it" } ?: romanization
+
+data class WholeSign(val ko: String, val romanization: String, val meaning: LocalizedText, val reading: Map<String, String> = emptyMap()) {
+    fun pronunciation(language: String) = pronunciation(romanization, reading, language)
+}
 
 enum class Priority { ESSENTIAL, CORE, GENERAL }
 
@@ -54,7 +62,11 @@ data class Card(
     val assetRoot: String,
     /** position inside its essential group (D-30), null for non-essential cards */
     val essentialOrder: Int? = null,
-)
+    /** Korean read in another script, by language (D-39) */
+    val reading: Map<String, String> = emptyMap(),
+) {
+    fun pronunciation(language: String) = pronunciation(romanization, reading, language)
+}
 
 data class Deck(val id: String, val order: Int, val ko: String, val title: LocalizedText)
 

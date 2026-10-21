@@ -1,7 +1,9 @@
 package com.signswipe.korean.data
 
 import com.signswipe.korean.data.content.ContentParser
+import com.signswipe.korean.domain.model.LocalizedText
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -48,7 +50,27 @@ class BundledContentTest {
     }
 
     @Test fun languageFallsBackToEnglish() {
-        val c = content.cards.first()
-        assertEquals(c.meaning.english, c.meaning.get("ja"))
+        val t = LocalizedText.en("exit")
+        assertEquals("exit", t.get("ja"))
+        assertFalse(t.has("ja"))
+    }
+
+    /** D-39: the shared (public) build is complete in Japanese; coursework mock cards may fall back to English */
+    @Test fun sharedCardsAndDecksAreWrittenInJapanese() {
+        val shared = content.cards.filter { !it.credit.isPrivate }
+        for (c in shared) {
+            assertTrue("meaning ${c.id}", c.meaning.has("ja"))
+            assertTrue("example ${c.id}", c.example.has("ja"))
+            assertTrue("tip ${c.id}", c.tip == null || c.tip!!.has("ja"))
+            assertTrue("kana ${c.id}", !c.reading["ja"].isNullOrBlank())
+            c.sign?.let { assertTrue("sign ${c.id}", it.meaning.has("ja") && !it.reading["ja"].isNullOrBlank()) }
+        }
+        content.visibleDecks.forEach { assertTrue("deck ${it.id}", it.title.has("ja")) }
+    }
+
+    @Test fun pronunciationAddsKanaOnlyForJapanese() {
+        val c = content.cardsById.getValue("c08")
+        assertEquals("yakguk · ヤックク", c.pronunciation("ja"))
+        assertEquals("yakguk", c.pronunciation("en"))
     }
 }

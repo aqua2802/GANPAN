@@ -22,7 +22,7 @@ internal data class ContentFile(val contentVersion: Int, val decks: List<DeckDto
 internal data class DeckDto(val id: String, val order: Int, val ko: String, val title: Map<String, String?>)
 
 @Serializable
-internal data class SignDto(val ko: String, val romanization: String, val meaning: Map<String, String?>)
+internal data class SignDto(val ko: String, val romanization: String, val meaning: Map<String, String?>, val reading: Map<String, String> = emptyMap())
 
 @Serializable
 internal data class ImageDto(val path: String, val w: Int, val h: Int, val quads: List<List<List<Double>>>)
@@ -44,6 +44,7 @@ internal data class CardDto(
     val essentialOrder: Int? = null,
     val ko: String,
     val romanization: String,
+    val reading: Map<String, String> = emptyMap(),
     val meaning: Map<String, String?>,
     val tags: List<String> = emptyList(),
     val exampleKo: String,
@@ -103,7 +104,7 @@ object ContentParser {
             exampleKo = exampleKo,
             example = example.toText(),
             tip = tip?.toText(),
-            sign = sign?.let { WholeSign(it.ko, it.romanization, it.meaning.toText()) },
+            sign = sign?.let { WholeSign(it.ko, it.romanization, it.meaning.toText(), it.reading) },
             image = SignImage(
                 path = image.path,
                 width = image.w,
@@ -115,6 +116,7 @@ object ContentParser {
             audioExample = audio.example,
             assetRoot = root,
             essentialOrder = essentialOrder,
+            reading = reading,
         )
     }
 }
