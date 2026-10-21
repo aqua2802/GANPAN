@@ -461,5 +461,14 @@ APK가 없으면 다시 만들기: `cd C:\signswipe-merge\android` 후 `gradlew 
 - 미실행: 원어민 검수, 일본어로 끝까지 학습·요약·설정·저장 화면 확인(시작~카드 뒷면까지만 봄), HTML 프로토타입 반영(안 하기로 함, SRS 14.5).
 - 남은 것·알아둘 것
   - 가타카나는 한국어 발음을 정확히 옮기지 못하는 근사치임.
-  - 영어 팁 c35("주의 comes before the thing to watch out for")는 실제 어순("보행 중 스마트폰 주의": 주의가 뒤)과 맞지 않아 보임. 일본어는 실제 어순으로 씀. 영어 문구 확인 필요(확인 못 함).
+  - 영어 팁 c35("주의 comes before the thing to watch out for")는 실제 어순("보행 중 스마트폰 주의": 주의가 뒤)과 맞지 않아 보임. 일본어는 실제 어순으로 씀. → PRG-035에서 고침.
   - 폰의 공개용 앱 언어를 ja-JP로 바꿔 둠. 폰 설정 → 앱 → SignSwipe Korean → 언어에서 되돌릴 수 있음.
+
+### PRG-035 (2026-10-21) c35 "주의" 영어 팁 어순 수정 (되돌릴 수 있게 기록)
+- 요청: "일단 고쳐 보고, 나중에 별로면 수정할 수 있게 기록"(사용자).
+- 이유: 팁은 "주의가 대상 앞에 온다"고 했으나 이 카드의 간판("보행 중 스마트폰 주의")과 흔한 표지("미끄럼 주의")는 주의가 뒤에 옴. 원래 문장이 간판이 위험 지점 "앞에" 놓인다는 뜻이었을 수도 있음(확인 못 함).
+- 바꾼 곳: `design/prototype/index.html`의 c35 `tip`(원본), `node tools/export_content.mjs`로 다시 내보낸 `android/app/src/main/assets/content/cards.json`. 일본어 팁은 원래 실제 어순이라 그대로.
+- 전: `Seen on floor and stair signs. 주의 comes before the thing to watch out for.`
+- 후: `Seen on floor and stair signs. 주의 comes after the thing to watch out for, as in 미끄럼 주의 (slippery, caution).`
+- 되돌리기: index.html의 c35 `tip`을 "전" 문장으로 바꾸고 `node tools/export_content.mjs` 실행 후 다시 빌드. 또는 이 커밋을 `git revert`.
+- 검증함: 다시 내보낸 diff가 이 한 줄뿐, 단위 테스트 통과(두 플레이버). 폰 설치·화면 확인은 안 함.
