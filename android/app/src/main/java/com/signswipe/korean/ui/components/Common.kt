@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.signswipe.korean.data.media.ImageLoader
@@ -79,7 +80,8 @@ fun CardRow(card: Card, lang: String, images: ImageLoader, onClick: (() -> Unit)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(card.ko, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Palette.ink)
-            Text("${card.romanization} · ${card.meaning.get(lang) ?: ""}", fontSize = 13.sp, color = Palette.ink3, maxLines = 1)
+            // a long meaning ends with "…" instead of being cut after a comma (QA U1)
+            Text("${card.romanization} · ${card.meaning.get(lang) ?: ""}", fontSize = 13.sp, color = Palette.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         trailing()
     }

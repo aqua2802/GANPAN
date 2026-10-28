@@ -539,3 +539,12 @@ APK가 없으면 다시 만들기: `cd C:\signswipe-merge\android` 후 `gradlew 
 - 화면: U1 저장 목록·검색 결과 줄의 긴 뜻이 말줄임표 없이 잘림("boarding area,"). Common.kt CardRow.
 - 데이터 삭제: 두 번 눌러 온보딩으로 돌아감(검증함). 수업용 앱: 현재 코드로 빌드·설치, 홈(덱 7개)·10장 뒷면·모의 사진 문구·묶음 끝 화면 정상(검증함).
 - 미실행: 큰 글자(사용자가 기기 글자 크기를 바꿔야 함), TalkBack, 강제 종료 후 복원. 코드·콘텐츠는 바꾸지 않음.
+
+### PRG-041 (2026-10-28) 확장 QA 7건 수정(C1~C6, U1)
+- 요청: "7건 고쳐"(사용자).
+- 수정
+  - 공개용 원본 `design/prototype/index.html`: C1 c34 간판 juchagugyeok → juchaguyeok, C4 c33 팁 "You can often bargain a little.", C5 c29 팁 "Taxi apps like Kakao T". `node tools/export_content.mjs`로 다시 내보냄(바뀐 줄은 이 3개).
+  - 수업용 원본(git-ignore, 커밋 안 됨) `private-deck-2.js`: C2 c72 tapri → tamni(영문 표기 Tamni 포함), C6 c61 "You cannot enter here."; `private-deck-3.js`: C3 c93 noneun → nonneun.
+  - U1 `Common.kt` CardRow 뜻 줄에 말줄임표(TextOverflow.Ellipsis).
+- 검증함: 단위 테스트 통과(두 플레이버), 두 빌드 성공, 로마자 재대조에서 남은 차이는 괄호·쉼표뿐. 실기기(S25+)에서 C1(주차 뜻 시트 "juchaguyeok")·U1(저장 목록 "boarding area, platfor…", "no stopping o…") 확인.
+- 미실행: C2~C6을 앱 화면에서 직접 보기(데이터로만 확인).

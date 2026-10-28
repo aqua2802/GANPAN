@@ -813,7 +813,7 @@
     "ja": "タクシー乗り場はどこですか？"
    },
    "tip": {
-    "en": "Call apps like Kakao T are common. Taxis show 빈차 (vacant) in the windshield.",
+    "en": "Taxi apps like Kakao T are common. Taxis show 빈차 (vacant) in the windshield.",
     "ja": "カカオTなどの配車アプリがよく使われます。空車はフロントガラスに「빈차」（空車）と表示されています。"
    },
    "sign": null,
@@ -1101,7 +1101,7 @@
     "ja": "市場で果物を買いました。"
    },
    "tip": {
-    "en": "Traditional markets are called 전통시장. Prices are often friendly to bargain over.",
+    "en": "Traditional markets are called 전통시장. You can often bargain a little.",
     "ja": "昔ながらの市場は「전통시장」（伝統市場）と呼ばれます。値段の交渉に応じてくれることもあります。"
    },
    "sign": {
@@ -1183,7 +1183,7 @@
    },
    "sign": {
     "ko": "장애인 전용 주차구역",
-    "romanization": "jangaein jeonyong juchagugyeok",
+    "romanization": "jangaein jeonyong juchaguyeok",
     "reading": {
      "ja": "チャンエイン チョニョン チュチャグヨク"
     },
