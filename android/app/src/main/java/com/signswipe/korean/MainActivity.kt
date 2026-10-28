@@ -1,5 +1,7 @@
 package com.signswipe.korean
 
+import android.content.Context
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -17,8 +19,24 @@ import com.signswipe.korean.ui.navigation.AppNav
 import com.signswipe.korean.ui.theme.Palette
 import com.signswipe.korean.ui.theme.SignSwipeTheme
 import kotlinx.coroutines.flow.first
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
+    /**
+     * The screens exist in English and Japanese. When the phone's language is another one (Korean, say), Android
+     * falls back to the English strings but keeps that language's plural rules and calendar, which gave
+     * "1 cards" and a Korean date picker on an English screen (QA Q05). Use the first supported language
+     * from the phone's list, or English, for the whole activity.
+     */
+    override fun attachBaseContext(newBase: Context) {
+        val locales = newBase.resources.configuration.locales
+        val first = locales[0]
+        val supported = (0 until locales.size()).map { locales[it] }.firstOrNull { it.language in UI_LANGUAGES } ?: Locale.ENGLISH
+        if (first.language == supported.language) return super.attachBaseContext(newBase)
+        val config = Configuration(newBase.resources.configuration).apply { setLocale(supported) }
+        super.attachBaseContext(newBase.createConfigurationContext(config))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -34,3 +52,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+/** languages with their own values-* strings; keep in step with res/xml/locales_config.xml */
+private val UI_LANGUAGES = setOf("en", "ja")

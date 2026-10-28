@@ -1,5 +1,6 @@
 package com.signswipe.korean.ui.onboarding
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,17 +19,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,18 +48,19 @@ import com.signswipe.korean.domain.model.StudyMode
 import com.signswipe.korean.domain.model.TripRange
 import com.signswipe.korean.domain.repository.LearningRepository
 import com.signswipe.korean.domain.repository.SettingsRepository
+import com.signswipe.korean.domain.session.ModePlanner
 import com.signswipe.korean.domain.session.TripGoal
 import com.signswipe.korean.ui.components.PhotoFrame
 import com.signswipe.korean.ui.components.PrimaryButton
 import com.signswipe.korean.ui.components.SignPhoto
+import com.signswipe.korean.ui.components.TripDatePickerDialog
+import com.signswipe.korean.ui.components.formatDate
 import com.signswipe.korean.ui.components.rememberSignBitmap
 import com.signswipe.korean.ui.theme.Palette
 import com.signswipe.korean.ui.theme.Radius
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneOffset
 import java.util.Locale
 
 /** Languages offered for meanings; only "ready" ones can be picked (D-39: English and Japanese). */
@@ -88,12 +86,24 @@ class OnboardingViewModel(
 
     fun suggestion(trip: LocalDate): Int? = TripGoal.suggest(trip, today, content.cards.size)
 
+    /**
+     * The daily number this step shows. Trip plan: the same pace the home screen shows, for the chosen range
+     * (QA Q03). Other modes: the daily goal the trip date suggests (HTML onboarding).
+     */
+    fun goal(trip: LocalDate, mode: StudyMode, range: TripRange): Int? =
+        if (mode == StudyMode.TRIP) {
+            ModePlanner().tripPlan(content, emptyMap(), Settings(studyMode = mode, tripDate = trip, tripRange = range), today)
+                ?.takeIf { it.daysLeft > 0 }?.pace
+        } else suggestion(trip)
+
     fun finish(language: String, trip: LocalDate?, done: () -> Unit, mode: StudyMode = StudyMode.FREE, range: TripRange = TripRange.ALL) {
         viewModelScope.launch {
             val goal = trip?.let { suggestion(it) }
             settings.update {
                 it.copy(
-                    onboarded = true, contentLanguage = language, tripDate = if (goal != null) trip else null, dailyNew = goal ?: it.dailyNew,
+                    // the trip plan paces itself; the daily goal stays the free-study goal (QA Q03)
+                    onboarded = true, contentLanguage = language, tripDate = if (goal != null) trip else null,
+                    dailyNew = if (mode == StudyMode.TRIP) it.dailyNew else goal ?: it.dailyNew,
                     studyMode = if (mode == StudyMode.TRIP && goal == null) StudyMode.FREE else mode, tripRange = range,
                 )
             }
@@ -103,17 +113,19 @@ class OnboardingViewModel(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () -> Unit) {
-    var step by remember { mutableIntStateOf(0) }
-    var lang by remember { mutableStateOf(defaultContentLanguage()) }
-    var trip by remember { mutableStateOf<LocalDate?>(null) }
-    var notYet by remember { mutableStateOf(false) }
-    var picking by remember { mutableStateOf(false) }
-    var mode by remember { mutableStateOf(StudyMode.FREE) }
-    var range by remember { mutableStateOf(TripRange.ALL) }
+    var step by rememberSaveable { mutableIntStateOf(0) }
+    var lang by rememberSaveable { mutableStateOf(defaultContentLanguage()) }
+    var tripDay by rememberSaveable { mutableStateOf<Long?>(null) }
+    val trip = tripDay?.let { LocalDate.ofEpochDay(it) }
+    var notYet by rememberSaveable { mutableStateOf(false) }
+    var picking by rememberSaveable { mutableStateOf(false) }
+    var mode by rememberSaveable { mutableStateOf(StudyMode.FREE) }
+    var range by rememberSaveable { mutableStateOf(TripRange.ALL) }
     val finish = { vm.finish(lang, trip, onDone, mode, range) }
+    // system back goes to the previous step instead of leaving the app (QA Q08)
+    BackHandler(enabled = step > 0) { step-- }
 
     Column(Modifier.fillMaxSize().background(Palette.bg).statusBarsPadding().navigationBarsPadding().padding(22.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -193,7 +205,7 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
                     Spacer(Modifier.height(18.dp))
                     Box(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.medium)).background(Palette.surface).clickable { picking = true }.padding(18.dp),
-                    ) { Text(trip?.toString() ?: stringResource(R.string.pick_date), color = if (trip == null) Palette.ink3 else Palette.ink, fontWeight = FontWeight.SemiBold) }
+                    ) { Text(trip?.let { formatDate(it) } ?: stringResource(R.string.pick_date), color = if (trip == null) Palette.ink3 else Palette.ink, fontWeight = FontWeight.SemiBold) }
                     Spacer(Modifier.height(14.dp))
                     if (mode == StudyMode.TRIP) {
                         Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -205,7 +217,7 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
                             }
                         }
                     }
-                    val goal = trip?.let { vm.suggestion(it) } ?: Settings.DEFAULT_DAILY_NEW
+                    val goal = trip?.let { vm.goal(it, mode, range) } ?: Settings.DEFAULT_DAILY_NEW
                     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.medium)).background(Palette.accentSoft).padding(16.dp)) {
                         Text(stringResource(R.string.daily_goal), fontSize = 12.sp, color = Palette.ink3, fontWeight = FontWeight.SemiBold)
                         Text(pluralStringResource(R.plurals.new_signs_a_day, goal, goal), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
@@ -216,14 +228,15 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
         }
         when (step) {
             2 -> {
-                PrimaryButton(stringResource(R.string.ob_read_yes)) { step = 3 }
+                // after "Not yet" the main button just continues, so it never claims they can read (QA Q26)
+                PrimaryButton(stringResource(if (notYet) R.string.continue_ else R.string.ob_read_yes)) { step = 3 }
                 if (!notYet) TextButton(onClick = { notYet = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ob_read_no), color = Palette.ink3) }
                 else TextButton(onClick = { step = 3 }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.continue_anyway), color = Palette.ink3) }
             }
             3 -> PrimaryButton(stringResource(R.string.continue_)) { if (mode == StudyMode.ESSENTIAL) finish() else step = 4 }
             4 -> {
                 PrimaryButton(stringResource(R.string.start_learning), onClick = finish)
-                TextButton(onClick = { trip = null; vm.finish(lang, null, onDone, if (mode == StudyMode.TRIP) StudyMode.FREE else mode) }, modifier = Modifier.fillMaxWidth()) {
+                TextButton(onClick = { tripDay = null; vm.finish(lang, null, onDone, if (mode == StudyMode.TRIP) StudyMode.FREE else mode) }, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.ob_no_date), color = Palette.ink3)
                 }
             }
@@ -231,18 +244,5 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
         }
     }
 
-    if (picking) {
-        val tomorrowMs = vm.today.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
-        val state = rememberDatePickerState(initialSelectedDateMillis = trip?.atStartOfDay()?.toInstant(ZoneOffset.UTC)?.toEpochMilli())
-        DatePickerDialog(
-            onDismissRequest = { picking = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    state.selectedDateMillis?.let { ms -> if (ms >= tomorrowMs) trip = Instant.ofEpochMilli(ms).atZone(ZoneOffset.UTC).toLocalDate() }
-                    picking = false
-                }) { Text(stringResource(R.string.ok)) }
-            },
-            dismissButton = { TextButton(onClick = { picking = false }) { Text(stringResource(R.string.cancel)) } },
-        ) { DatePicker(state) }
-    }
+    if (picking) TripDatePickerDialog(vm.today, trip, onPick = { tripDay = it.toEpochDay() }, onDismiss = { picking = false })
 }

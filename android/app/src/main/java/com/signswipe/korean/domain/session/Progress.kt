@@ -24,8 +24,9 @@ object Summaries {
         val learned = firsts.count { it.cardId in s.newIds && it.rating != Rating.AGAIN }
         val last = LinkedHashMap<String, Rating>()
         s.results.forEach { last[it.cardId] = it.rating }
-        val missed = last.filterValues { it == Rating.AGAIN }.keys.toList()
-        val recovered = firsts.count { it.rating == Rating.AGAIN && last[it.cardId] != Rating.AGAIN }
+        // "look again" = the cards offered for redo that are still not a clean know (peeked knows included, QA Q17)
+        val missed = last.filterValues { it != Rating.GOOD }.keys.toList()
+        val recovered = firsts.count { it.rating != Rating.GOOD && last[it.cardId] == Rating.GOOD }
         return SessionSummary(s.results.size, pct, learned, missed, recovered)
     }
 }

@@ -68,7 +68,8 @@ object Questions {
 
 /** What to offer at the end of a batch (D-34). */
 sealed interface LevelOffer {
-    data class Up(val to: Int) : LevelOffer
+    /** [right] of [total] first answers were right; shown in the offer instead of a fixed "9 of 10" (QA Q07) */
+    data class Up(val to: Int, val right: Int = 0, val total: Int = 0) : LevelOffer
     data class Down(val to: Int) : LevelOffer
 }
 
@@ -87,7 +88,7 @@ object LevelOffers {
         val ok = firsts.count { it.rating == com.signswipe.korean.domain.model.Rating.GOOD }
         val ratio = ok.toDouble() / firsts.size
         return when {
-            level < 3 && firsts.size >= BATCH && ok >= Math.ceil(BATCH * UP_RATIO) && (level + 1) !in declined -> LevelOffer.Up(level + 1)
+            level < 3 && firsts.size >= BATCH && ok >= Math.ceil(BATCH * UP_RATIO) && (level + 1) !in declined -> LevelOffer.Up(level + 1, ok, firsts.size)
             level > 1 && firsts.size >= 5 && ratio < DOWN_RATIO -> LevelOffer.Down(level - 1)
             else -> null
         }

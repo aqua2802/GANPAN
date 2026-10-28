@@ -28,7 +28,8 @@ class SessionPlanner(private val random: Random = Random.Default) {
     fun newLeftToday(settings: Settings, states: Map<String, CardState>, today: LocalDate) =
         (settings.dailyNew - introducedToday(states, today)).coerceAtLeast(0)
 
-    private fun selectedDecks(content: Content, settings: Settings): List<String> {
+    /** the decks picked on the home screen, in content order (FR-DK-02) */
+    fun selectedDecks(content: Content, settings: Settings): List<String> {
         val all = content.visibleDecks.map { it.id }
         return settings.selectedDecks?.let { sel -> all.filter { it in sel } } ?: all
     }

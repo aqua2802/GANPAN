@@ -43,9 +43,13 @@ fun AppNav(c: AppContainer, startOnboarding: Boolean) {
     val content = c.contentRepository.load()
     val lang by c.languageFlow.collectAsState(initial = "en")
     val scope = rememberCoroutineScope()
-    fun startStudy(req: SessionRequest) {
+    /** [fromSummary]: drop the finished summary so Back can never show it again (QA Q01) */
+    fun startStudy(req: SessionRequest, fromSummary: Boolean = false) {
         c.sessionHub.request = req
-        nav.navigate(Routes.STUDY) { launchSingleTop = true }
+        nav.navigate(Routes.STUDY) {
+            launchSingleTop = true
+            if (fromSummary) popUpTo(Routes.HOME)
+        }
     }
     ReportSheetHost(c) { openReport ->
         NavHost(nav, startDestination = if (startOnboarding) Routes.ONBOARDING else Routes.HOME) {
@@ -63,6 +67,7 @@ fun AppNav(c: AppContainer, startOnboarding: Boolean) {
                     onStartCards = { req -> startStudy(req) },
                     onSaved = { nav.navigate(Routes.SAVED) },
                     onSettings = { nav.navigate(Routes.SETTINGS) },
+                    onPlay = { card, kind -> c.audioPlayer.play(card, kind) },
                 )
             }
             composable(Routes.STUDY) {
@@ -84,15 +89,15 @@ fun AppNav(c: AppContainer, startOnboarding: Boolean) {
                     outcome = c.sessionHub.outcome, content = content, lang = lang,
                     hasMore = { c.hasMoreToStudy() },
                     onDone = { nav.popBackStack(Routes.HOME, inclusive = false) },
-                    onMore = { startStudy(SessionRequest(extra = true)) },
+                    onMore = { startStudy(SessionRequest(extra = true), fromSummary = true) },
                     images = c.imageLoader,
                     onLevel = { to -> scope.launch { c.settingsRepository.update { it.copy(level = to) } } },
                     onDeclineLevel = { to -> scope.launch { c.settingsRepository.update { it.copy(declinedLevels = it.declinedLevels + to) } } },
                 )
             }
             composable(Routes.SAVED) {
-                val vm: SavedViewModel = viewModel(factory = viewModelFactory { initializer { SavedViewModel(content, c.learningRepository) } })
-                SavedScreen(vm, c.imageLoader, lang, onBack = { nav.popBackStack() }, onPractice = { req -> startStudy(req) })
+                val vm: SavedViewModel = viewModel(factory = viewModelFactory { initializer { SavedViewModel(content, c.learningRepository, c.clock) } })
+                SavedScreen(vm, c.imageLoader, lang, onBack = { nav.popBackStack() }, onPractice = { req -> startStudy(req) }, onPlay = { card, kind -> c.audioPlayer.play(card, kind) })
             }
             composable(Routes.SETTINGS) {
                 val vm: SettingsViewModel = viewModel(factory = viewModelFactory {

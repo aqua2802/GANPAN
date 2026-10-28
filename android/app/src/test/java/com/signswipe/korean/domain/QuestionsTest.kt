@@ -73,14 +73,14 @@ class QuestionsTest {
     ) { s, i -> if (i < right) SessionEngine.know(s, "r$i").state else SessionEngine.next(SessionEngine.dontKnow(s, "r$i").state).state }
 
     @Test fun nineOfTenOffersTheNextLevel() { // D-34
-        assertEquals(LevelOffer.Up(2), LevelOffers.after(session(9, 1), level = 1, declined = emptySet()))
+        assertEquals(LevelOffer.Up(2, right = 9, total = 10), LevelOffers.after(session(9, 1), level = 1, declined = emptySet()))
         assertNull(LevelOffers.after(session(8, 2), level = 1, declined = emptySet()))
         assertNull(LevelOffers.after(session(9, 0), level = 1, declined = emptySet())) // fewer than 10 cards
     }
 
     @Test fun laterMeansNeverAskAgain() {
         assertNull(LevelOffers.after(session(10, 0), level = 1, declined = setOf(2)))
-        assertEquals(LevelOffer.Up(3), LevelOffers.after(session(10, 0), level = 2, declined = setOf(2)))
+        assertEquals(LevelOffer.Up(3, right = 10, total = 10), LevelOffers.after(session(10, 0), level = 2, declined = setOf(2)))
     }
 
     @Test fun underSixtyPercentOffersToGoBack() {

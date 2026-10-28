@@ -22,15 +22,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -41,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -59,6 +57,8 @@ import com.signswipe.korean.domain.repository.LearningRepository
 import com.signswipe.korean.domain.repository.SettingsRepository
 import com.signswipe.korean.domain.session.TripGoal
 import com.signswipe.korean.ui.components.IconChip
+import com.signswipe.korean.ui.components.TripDatePickerDialog
+import com.signswipe.korean.ui.components.formatDate
 import com.signswipe.korean.ui.onboarding.SUPPORTED_LANGUAGES
 import com.signswipe.korean.ui.theme.Palette
 import com.signswipe.korean.ui.theme.Radius
@@ -67,9 +67,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneOffset
 import kotlin.math.roundToInt
 
 class SettingsViewModel(
@@ -89,13 +87,21 @@ class SettingsViewModel(
         if (on) reminders.schedule() else reminders.cancel()
     }
 
-    /** changing the trip date suggests a new daily goal (HTML settings) */
+    /**
+     * Changing the trip date suggests a new daily goal (HTML settings). The trip plan paces itself, so there the
+     * free-study goal is left alone and the screens no longer show two different numbers (QA Q03).
+     */
     fun setTrip(date: LocalDate?) = viewModelScope.launch {
         val states = learning.observeStates().first()
         val remaining = content.cards.count { it.id !in states }
         repo.update { s ->
             val goal = date?.let { TripGoal.suggest(it, today, remaining) }
-            if (date == null) s.copy(tripDate = null) else if (goal != null) s.copy(tripDate = date, dailyNew = goal) else s
+            when {
+                date == null -> s.copy(tripDate = null)
+                goal == null -> s
+                s.studyMode == StudyMode.TRIP -> s.copy(tripDate = date)
+                else -> s.copy(tripDate = date, dailyNew = goal)
+            }
         }
     }
 
@@ -120,7 +126,13 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onDeleted: () -> U
     val s by vm.settings.collectAsState()
     var pickTrip by remember { mutableStateOf(false) }
     var sure by remember { mutableStateOf(false) }
-    val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> vm.setReminder(granted) }
+    // after a denial the switch explains why it stays off and opens the app's notification settings (QA Q14)
+    var notifDenied by remember { mutableStateOf(false) }
+    val ctx = LocalContext.current
+    val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        notifDenied = !granted
+        vm.setReminder(granted)
+    }
     Column(Modifier.fillMaxSize().background(Palette.bg).statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
         Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             IconChip("←", stringResource(R.string.back), onBack)
@@ -150,14 +162,14 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onDeleted: () -> U
                     }
                 }
             }
-            SettingRow(stringResource(R.string.daily_new), stringResource(R.string.daily_new_range)) {
+            SettingRow(stringResource(R.string.daily_new), stringResource(if (st.studyMode == StudyMode.TRIP) R.string.daily_new_free_hint else R.string.daily_new_range)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     StepButton("−") { vm.update { it.copy(dailyNew = (it.dailyNew - 1).coerceAtLeast(Settings.MIN_DAILY_NEW)) } }
                     Text("${st.dailyNew}", fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp))
                     StepButton("+") { vm.update { it.copy(dailyNew = (it.dailyNew + 1).coerceAtMost(Settings.MAX_DAILY_NEW)) } }
                 }
             }
-            SettingRow(stringResource(R.string.trip_date), st.tripDate?.toString() ?: stringResource(R.string.not_set)) {
+            SettingRow(stringResource(R.string.trip_date), st.tripDate?.let { formatDate(it) } ?: stringResource(R.string.not_set)) {
                 Row {
                     TextButton(onClick = { pickTrip = true }) { Text(stringResource(R.string.change)) }
                     if (st.tripDate != null) TextButton(onClick = { vm.setTrip(null) }) { Text(stringResource(R.string.clear)) }
@@ -174,6 +186,17 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onDeleted: () -> U
             ToggleRow(stringResource(R.string.haptics), null, st.haptics) { on -> vm.update { it.copy(haptics = on) } }
             ToggleRow(stringResource(R.string.reminder), stringResource(R.string.reminder_hint), st.reminder) { on ->
                 if (on && Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS) else vm.setReminder(on)
+            }
+            if (notifDenied && !st.reminder) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.reminder_denied), fontSize = 12.sp, color = Palette.dont, modifier = Modifier.weight(1f))
+                    TextButton(onClick = {
+                        ctx.startActivity(
+                            android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName),
+                        )
+                    }) { Text(stringResource(R.string.open_settings)) }
+                }
             }
             SettingRow(stringResource(R.string.levels), stringResource(R.string.levels_hint)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -208,20 +231,7 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onDeleted: () -> U
         Text(stringResource(R.string.voice_credit), fontSize = 12.sp, color = Palette.ink3, modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp))
     }
 
-    if (pickTrip) {
-        val tomorrowMs = vm.today.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
-        val state = rememberDatePickerState(initialSelectedDateMillis = s?.tripDate?.atStartOfDay()?.toInstant(ZoneOffset.UTC)?.toEpochMilli())
-        DatePickerDialog(
-            onDismissRequest = { pickTrip = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    state.selectedDateMillis?.let { ms -> if (ms >= tomorrowMs) vm.setTrip(Instant.ofEpochMilli(ms).atZone(ZoneOffset.UTC).toLocalDate()) }
-                    pickTrip = false
-                }) { Text(stringResource(R.string.ok)) }
-            },
-            dismissButton = { TextButton(onClick = { pickTrip = false }) { Text(stringResource(R.string.cancel)) } },
-        ) { DatePicker(state) }
-    }
+    if (pickTrip) TripDatePickerDialog(vm.today, s?.tripDate, onPick = { vm.setTrip(it) }, onDismiss = { pickTrip = false })
 }
 
 @Composable

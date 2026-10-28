@@ -102,11 +102,11 @@ class SessionEngineTest {
         assertTrue(undo.weakBefore)
     }
 
-    @Test fun bookmarkIsNotAJudgmentAndNotFromTheBack() { // FR-SW-08
+    @Test fun bookmarkIsNotAJudgmentAndWorksAfterPeeking() { // FR-SW-08, QA Q09: only the swipe-up is front-only
         val t = E.toggleBookmark(start("a"))
         assertEquals(Effect.Bookmark("a", true), t.effects.single())
         assertEquals("a", t.state.current)
-        assertTrue(E.toggleBookmark(E.peek(t.state).state).effects.isEmpty())
+        assertEquals(Effect.Bookmark("a", false), E.toggleBookmark(E.peek(t.state).state).effects.single())
     }
 
     @Test fun weakListPracticeRemovesOnlyCleanKnows() { // FR-BM-03
@@ -132,6 +132,15 @@ class SessionEngineTest {
         assertEquals(2, sum.newlyLearned)
         assertEquals(listOf("c"), sum.missedCards)
         assertEquals(1, sum.recovered)
+    }
+
+    @Test fun peekedKnowsStayInLookAgainLikeTheRedoPrompt() { // QA Q17
+        var s: SessionState = start("a", "b")
+        s = E.know(E.peek(s).state, id()).state // a peeked, then know (unsure)
+        s = E.next(E.dontKnow(s, id()).state).state // b missed
+        assertEquals(listOf("a", "b"), s.missed)
+        s = E.skipRedo(s).state
+        assertEquals(listOf("a", "b"), Summaries.of(s).missedCards)
     }
 
     @Test fun emptySessionIsDone() {

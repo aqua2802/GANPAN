@@ -22,7 +22,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 data class DeckRow(val deck: Deck, val progress: DeckProgress, val selected: Boolean)
 
@@ -86,6 +88,19 @@ class HomeViewModel(
         }
     }
 
+    val today: LocalDate get() = StudyDay.today(clock)
+
+    /** the trip date from the home screen; like Settings, it only changes the daily goal outside the trip plan */
+    fun setTrip(date: LocalDate) {
+        viewModelScope.launch {
+            val remaining = content.cards.count { it.id !in learning.observeStates().first() }
+            settings.update { s ->
+                val goal = TripGoal.suggest(date, today, remaining) ?: return@update s
+                s.copy(tripDate = date, dailyNew = if (s.studyMode == StudyMode.TRIP) s.dailyNew else goal)
+            }
+        }
+    }
+
     fun setMode(mode: StudyMode) {
         viewModelScope.launch { settings.update { it.copy(studyMode = mode) } }
     }
@@ -110,5 +125,13 @@ class HomeViewModel(
         }.take(30)
     }
 
-    private fun norm(s: String) = s.lowercase().replace(" ", "").replace("-", "")
+    private fun norm(s: String) = searchKey(s)
+}
+
+/** case, spaces and hyphens ignored; hiragana typed by a Japanese user matches the katakana readings (QA Q32) */
+internal fun searchKey(s: String): String = buildString {
+    for (ch in s.lowercase()) {
+        if (ch == ' ' || ch == '-') continue
+        append(if (ch in 'ぁ'..'ゖ') ch + 0x60 else ch)
+    }
 }

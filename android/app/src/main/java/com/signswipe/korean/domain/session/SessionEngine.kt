@@ -131,10 +131,9 @@ object SessionEngine {
         return Transition(restored, listOf(Effect.Void(last.reviewId, last.cardId, last.weakBefore)))
     }
 
-    /** Bookmark from the front of the card only; not a judgment (FR-SW-08). */
+    /** Bookmark from either side with the button; only the swipe-up is limited to the front (FR-SW-08, QA Q09). Not a judgment. */
     fun toggleBookmark(s: SessionState): Transition {
         val id = s.current ?: return Transition(s)
-        if (s.flipped) return Transition(s)
         val on = id !in s.bookmarks
         return Transition(s.copy(bookmarks = if (on) s.bookmarks + id else s.bookmarks - id), listOf(Effect.Bookmark(id, on)))
     }

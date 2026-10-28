@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -54,6 +55,7 @@ fun SummaryScreen(
 ) {
     var offerHandled by remember { mutableStateOf(false) }
     var laterNote by remember { mutableStateOf(false) }
+    var tryNote by remember { mutableStateOf(false) }
     var more by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { more = hasMore() }
     Column(
@@ -88,10 +90,12 @@ fun SummaryScreen(
         if (offer != null && !offerHandled && images != null) {
             Spacer(Modifier.height(16.dp))
             LevelOfferCard(offer, outcome.sampleCardId, content, images, lang,
-                onYes = { to -> offerHandled = true; onLevel(to) },
+                onYes = { to -> offerHandled = true; tryNote = offer is com.signswipe.korean.domain.session.LevelOffer.Up; onLevel(to) },
                 onNo = { to -> offerHandled = true; if (offer is com.signswipe.korean.domain.session.LevelOffer.Up) { laterNote = true; onDeclineLevel(to) } })
         }
         if (laterNote) Text(stringResource(R.string.level_later_note), color = Palette.ink3, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp))
+        // "Try it" used to make the card vanish without a word (QA Q28)
+        if (tryNote) Text(stringResource(R.string.level_try_note), color = Palette.ink3, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp))
         Spacer(Modifier.height(18.dp))
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.medium)).background(Palette.surface).padding(16.dp)) {
             Text("🔥 " + pluralStringResource(R.plurals.streak_days, outcome.streak, outcome.streak), fontWeight = FontWeight.SemiBold, color = Palette.ink)
@@ -135,14 +139,16 @@ private fun LevelOfferCard(
         when (offer) {
             is com.signswipe.korean.domain.session.LevelOffer.Up -> {
                 Text(stringResource(R.string.level_offer_title), fontWeight = FontWeight.Bold, color = Palette.ink, fontSize = 17.sp)
-                Text(stringResource(if (offer.to == 2) R.string.level_offer_body2 else R.string.level_offer_body3), color = Palette.ink2, fontSize = 14.sp)
+                // the real score of this session, not a fixed "9 of 10" (QA Q07)
+                Text(stringResource(if (offer.to == 2) R.string.level_offer_body2 else R.string.level_offer_body3, offer.right, offer.total), color = Palette.ink2, fontSize = 14.sp)
                 val sample = sampleId?.let { content.cardsById[it] } ?: content.cards.first()
                 val q = remember(sample.id, offer.to) {
                     com.signswipe.korean.domain.session.Questions.forCard(sample, content, offer.to, firstTime = false, index = 0, lang = lang, random = kotlin.random.Random(7))
                 }
                 if (q != null) {
                     Spacer(Modifier.height(10.dp))
-                    Box(Modifier.fillMaxWidth().height(380.dp).clip(RoundedCornerShape(16.dp))) {
+                    // tall enough for the photo, the prompt and all four choices or the tiles (QA Q28)
+                    Box(Modifier.fillMaxWidth().aspectRatio(0.6f).clip(RoundedCornerShape(16.dp))) {
                         com.signswipe.korean.ui.study.QuestionFace(q, content, images, lang, enabled = false) {}
                     }
                 }

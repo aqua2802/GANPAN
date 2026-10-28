@@ -13,10 +13,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,8 +50,9 @@ fun ReportSheetHost(c: AppContainer, content: @Composable (openReport: (String) 
     var reason by remember(id) { mutableStateOf<Int?>(null) }
     var copied by remember(id) { mutableStateOf(false) }
     val ctx = LocalContext.current
-    ModalBottomSheet(onDismissRequest = { cardId = null }, containerColor = Palette.bg) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
+    // opens fully so "Send report" is never hidden behind the navigation bar (QA Q12)
+    ModalBottomSheet(onDismissRequest = { cardId = null }, containerColor = Palette.bg, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(Modifier.navigationBarsPadding().padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
             Text(stringResource(R.string.report_title), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
             Spacer(Modifier.height(12.dp))
             REASONS.forEach { r ->

@@ -8,8 +8,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -43,9 +42,10 @@ sealed interface PhotoFrame {
 
 @Composable
 fun rememberSignBitmap(loader: ImageLoader, card: Card): ImageBitmap? {
-    val initial = remember(card.id) { loader.cached(card)?.asImageBitmap() }
-    val state by produceState(initial, card.id) { if (value == null) value = loader.load(card)?.asImageBitmap() }
-    return state
+    // keyed by card: a slot that is reused for another card (the card behind the top one) must not keep the old photo (QA Q33)
+    val state = remember(card.id) { mutableStateOf(loader.cached(card)?.asImageBitmap()) }
+    LaunchedEffect(card.id) { if (state.value == null) state.value = loader.load(card)?.asImageBitmap() }
+    return state.value
 }
 
 @Composable

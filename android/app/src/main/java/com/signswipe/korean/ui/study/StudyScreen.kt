@@ -1,5 +1,6 @@
 package com.signswipe.korean.ui.study
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animateFloatAsState
@@ -33,6 +34,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -65,6 +67,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.signswipe.korean.BuildConfig
 import com.signswipe.korean.R
 import com.signswipe.korean.data.media.AudioKind
 import com.signswipe.korean.data.media.ImageLoader
@@ -87,7 +90,10 @@ private data class FlyRequest(val dir: Fly, val cardId: String, val nonce: Long 
 @Composable
 fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, content: com.signswipe.korean.domain.model.Content, onReport: (String) -> Unit) {
     val ui by vm.ui.collectAsState()
+    val notice by vm.notice.collectAsState()
     val u = ui
+    // system back ends the session like ✕, so its summary is shown instead of an older screen (QA Q01)
+    BackHandler { vm.close() }
     Column(
         Modifier.fillMaxSize().background(Palette.bg).statusBarsPadding().navigationBarsPadding(),
     ) {
@@ -100,7 +106,10 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, content: 
         val haptic = LocalHapticFeedback.current
         fun buzz() { if (u.settings.haptics) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
 
-        // top bar: close, progress, count
+        var sheetCard by remember { mutableStateOf<Card?>(null) }
+        // top bar: close, progress, count. The "meaning" chip and short notices float over the progress bar,
+        // so they never cover the card's own buttons or a question (QA Q23, Q22)
+        Box(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             RoundButton("✕", stringResource(R.string.close)) { vm.close() }
             Spacer(Modifier.width(14.dp))
@@ -117,8 +126,20 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, content: 
                 color = Palette.ink3, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
             )
         }
+            val chipCard = vm.card(s.knownChip)
+            val n = notice
+            if (n != null) {
+                Surface(shape = RoundedCornerShape(99.dp), color = Palette.ink, contentColor = Color.White, modifier = Modifier.align(Alignment.Center)) {
+                    Text(stringResource(n), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), fontSize = 14.sp)
+                }
+            } else if (chipCard != null) {
+                Surface(
+                    shape = RoundedCornerShape(99.dp), color = Palette.ink, contentColor = Color.White,
+                    modifier = Modifier.align(Alignment.Center).clickable { sheetCard = chipCard; vm.dismissChip() },
+                ) { Text(stringResource(R.string.chip_show_meaning, chipCard.ko), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), fontSize = 14.sp) }
+            }
+        }
 
-        var sheetCard by remember { mutableStateOf<Card?>(null) }
         Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 18.dp, vertical = 6.dp)) {
             when (s.phase) {
                 Phase.REDO_PROMPT -> RedoPrompt(s.missed.size, onStart = vm::startRedo, onLater = vm::skipRedo)
@@ -128,11 +149,14 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, content: 
                     Preload(images, next)
                     vm.card(s.queue.getOrNull(2))?.let { Preload(images, it) }
                     if (next != null) {
-                        val bmp = rememberSignBitmap(images, next)
-                        Box(
-                            Modifier.fillMaxSize().graphicsLayer { scaleX = 0.94f; scaleY = 0.94f; translationY = 26.dp.toPx() }
-                                .clip(RoundedCornerShape(Radius.large)),
-                        ) { SignPhoto(next, bmp, PhotoFrame.Front, Modifier.fillMaxSize()) }
+                        // keyed like the top card so the card behind never shows a previous card's photo (QA Q33)
+                        androidx.compose.runtime.key(next.id) {
+                            val bmp = rememberSignBitmap(images, next)
+                            Box(
+                                Modifier.fillMaxSize().graphicsLayer { scaleX = 0.94f; scaleY = 0.94f; translationY = 26.dp.toPx() }
+                                    .clip(RoundedCornerShape(Radius.large)),
+                            ) { SignPhoto(next, bmp, PhotoFrame.Front, Modifier.fillMaxSize()) }
+                        }
                     }
                     val top = vm.card(s.current)
                     if (top != null) {
@@ -153,15 +177,6 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, content: 
                     }
                 }
             }
-            val chipCard = vm.card(s.knownChip)
-            if (chipCard != null) {
-                Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 84.dp), contentAlignment = Alignment.Center) {
-                    Surface(
-                        shape = RoundedCornerShape(99.dp), color = Palette.ink, contentColor = Color.White,
-                        modifier = Modifier.clickable { sheetCard = chipCard; vm.dismissChip() },
-                    ) { Text(stringResource(R.string.chip_show_meaning, chipCard.ko), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), fontSize = 14.sp) }
-                }
-            }
         }
 
         // bottom buttons: undo / don't know / know / save (FR-SW-10)
@@ -180,7 +195,8 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, content: 
                 if (s.awaiting) vm.next() else fly = FlyRequest(Fly.RIGHT, s.current ?: "")
             }
             val saved = s.current != null && s.current in s.bookmarks
-            RoundButton(if (saved) "★" else "☆", stringResource(R.string.save), enabled = active && !s.flipped, size = 48) { vm.bookmark() }
+            // the button works on either side; only the swipe-up is front-only (FR-SW-08, QA Q09)
+            RoundButton(if (saved) "★" else "☆", stringResource(R.string.save), enabled = active, size = 48) { vm.bookmark() }
         }
 
         sheetCard?.let { c -> MeaningSheet(c, lang, onPlay = { k -> vm.play(c.id, k) }, onDismiss = { sheetCard = null }) }
@@ -336,7 +352,10 @@ private fun CardBack(
                 val credit = if (card.credit.isPrivate) stringResource(R.string.photo_private)
                 else stringResource(R.string.photo_credit, card.credit.author ?: "", card.credit.license ?: "")
                 Text(credit, color = Palette.ink3, fontSize = 11.sp, modifier = Modifier.weight(1f))
-                TextButton(onClick = onReport) { Text("⚑ " + stringResource(R.string.report), fontSize = 12.sp, color = Palette.ink3) }
+                // hidden until a report address is decided (FR-RP-01, QA Q04)
+                if (BuildConfig.REPORT_EMAIL.isNotBlank()) {
+                    TextButton(onClick = onReport) { Text("⚑ " + stringResource(R.string.report), fontSize = 12.sp, color = Palette.ink3) }
+                }
             }
         }
         if (awaiting) {
@@ -387,8 +406,8 @@ fun MeaningBlock(card: Card, lang: String, onPlay: (AudioKind) -> Unit) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MeaningSheet(card: Card, lang: String, onPlay: (AudioKind) -> Unit, onDismiss: () -> Unit) {
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Palette.surface) {
-        Column(Modifier.padding(horizontal = 22.dp).padding(bottom = 28.dp)) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Palette.surface, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(Modifier.navigationBarsPadding().padding(horizontal = 22.dp).padding(bottom = 28.dp)) {
             MeaningBlock(card, lang, onPlay)
             Spacer(Modifier.height(14.dp))
             Text(stringResource(R.string.sheet_note), fontSize = 12.sp, color = Palette.ink3)

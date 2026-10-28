@@ -172,7 +172,7 @@
     <string name="trip_needs_date">旅行の日付を設定すると、毎日の計画が作られます。</string>
     <string name="set_trip_date">旅行の日付を設定</string>
     <string name="in_korea_try_essentials">もう韓国にいるなら、必須の看板から始めましょう。</string>
-    <string name="trip_pace">残り%1$d日 · 1日%2$d枚 · あと%3$d枚</string>
+    <string name="trip_pace">%1$s · 1日%2$d枚 · あと%3$d枚</string>
     <string name="trip_too_many">1日の量が多めです。必須の看板に絞るほうが役立つかもしれません。</string>
     <string name="ten_more">あと10枚</string>
     <string name="goal_hint">今日の目標は達成？いつでもあと10枚できます。</string>
@@ -188,8 +188,8 @@
     <string name="q_build_word">隠れた言葉の意味は「%1$s」。ブロックを順番にタップしてください。</string>
     <string name="q_check">答え合わせ</string>
     <string name="level_offer_title">もう少し難しくしてみますか？</string>
-    <string name="level_offer_body2">10枚中9枚わかりました。次からは、覚えた看板がこのような4択問題で出ます。</string>
-    <string name="level_offer_body3">10問中9問正解です。次は言葉が隠れていて、このようにブロックを組み立てて答えます。</string>
+    <string name="level_offer_body2">%2$d枚中%1$d枚わかりました。次からは、覚えた看板がこのような4択問題で出ます。</string>
+    <string name="level_offer_body3">%2$d問中%1$d問正解です。次は言葉が隠れていて、このようにブロックを組み立てて答えます。</string>
     <string name="try_it">やってみる</string>
     <string name="later">あとで</string>
     <string name="level_later_note">わかりました。設定からいつでも変えられます。もう聞きません。</string>
@@ -207,4 +207,17 @@
     <string name="reminder_channel">毎日のリマインダー</string>
     <string name="reminder_title">看板を少しだけ覚えましょう</string>
     <string name="reminder_text">さっとスワイプするだけで、連続記録が続きます。</string>
+
+    <!-- QA fixes 2026-10-28 -->
+    <plurals name="days_left">
+        <item quantity="other">残り%d日</item>
+    </plurals>
+    <string name="decks_hint_essential">必須の看板はすべてのテーマから出ます</string>
+    <string name="decks_hint_min">テーマは最低1つ残ります</string>
+    <string name="daily_new_free_hint">自由に学ぶとき · 1日5〜30枚</string>
+    <string name="reminder_denied">このアプリの通知がオフになっています。</string>
+    <string name="open_settings">設定を開く</string>
+    <string name="level_try_note">設定しました。次のセットから、覚えた看板は新しい形式で出ます。設定でいつでも変えられます。</string>
+    <string name="remove_bookmark">ブックマークから外す</string>
+    <string name="practice_ten_note">練習は1回10枚で、ランダムに選びます。</string>
 </resources>

@@ -93,7 +93,7 @@
     <!-- onboarding -->
     <string name="skip">Skip</string>
     <string name="ob_title">Read the street before you land.</string>
-    <string name="ob_body">You can already sound out Hangul. Now learn what the signs around you actually mean, one swipe at a time.</string>
+    <string name="ob_body">If you can sound out Hangul, you\'re ready. Now learn what the signs around you actually mean, one swipe at a time.</string>
     <string name="get_started">Get started</string>
     <string name="continue_">Continue</string>
     <string name="ob_lang_title">Learn in which language?</string>
@@ -186,7 +186,7 @@
     <string name="trip_needs_date">Set your trip date to get a daily plan.</string>
     <string name="set_trip_date">Set trip date</string>
     <string name="in_korea_try_essentials">Already in Korea? Try the must-know signs.</string>
-    <string name="trip_pace">%1$d days left · %2$d a day · %3$d to go</string>
+    <string name="trip_pace">%1$s · %2$d a day · %3$d to go</string>
     <string name="trip_too_many">That is a lot for each day. The must-know signs may help more.</string>
     <string name="ten_more">10 more signs</string>
     <string name="goal_hint">Done with today\'s goal? You can always do 10 more.</string>
@@ -202,8 +202,8 @@
     <string name="q_build_word">The hidden word means “%1$s”. Tap the blocks in order.</string>
     <string name="q_check">Check</string>
     <string name="level_offer_title">Ready for a harder way?</string>
-    <string name="level_offer_body2">You knew 9 out of 10. Next time, signs you already know come as 4-choice questions, like this one.</string>
-    <string name="level_offer_body3">You got 9 out of 10 right. Next, the word is hidden and you build it from blocks, like this one.</string>
+    <string name="level_offer_body2">You knew %1$d out of %2$d. Next time, signs you already know come as 4-choice questions, like this one.</string>
+    <string name="level_offer_body3">You got %1$d out of %2$d right. Next, the word is hidden and you build it from blocks, like this one.</string>
     <string name="try_it">Try it</string>
     <string name="later">Later</string>
     <string name="level_later_note">OK. You can change this anytime in Settings. We won\'t ask again.</string>
@@ -221,4 +221,18 @@
     <string name="reminder_channel">Daily reminder</string>
     <string name="reminder_title">Time for a few signs</string>
     <string name="reminder_text">A quick swipe session keeps your streak going.</string>
+
+    <!-- QA fixes 2026-10-28 -->
+    <plurals name="days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <string name="decks_hint_essential">Must-know signs use every deck</string>
+    <string name="decks_hint_min">At least one deck stays on</string>
+    <string name="daily_new_free_hint">For free study · 5–30 a day</string>
+    <string name="reminder_denied">Notifications are off for this app.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="level_try_note">Done. From your next session, signs you know come in the new format. You can change this in Settings.</string>
+    <string name="remove_bookmark">Remove bookmark</string>
+    <string name="practice_ten_note">Practice takes 10 at a time, picked at random.</string>
 </resources>

@@ -60,6 +60,10 @@ class StudyViewModel(
 ) : ViewModel() {
     private val _ui = MutableStateFlow<StudyUi?>(null)
     val ui: StateFlow<StudyUi?> = _ui.asStateFlow()
+    /** a short message after save / unsave / undo (string resource), cleared after [NOTICE_MS] (QA Q22) */
+    private val _notice = MutableStateFlow<Int?>(null)
+    val notice: StateFlow<Int?> = _notice.asStateFlow()
+    private var noticeJob: Job? = null
     private val _exit = MutableStateFlow(StudyExit.NONE)
     val exit: StateFlow<StudyExit> = _exit.asStateFlow()
 
@@ -119,13 +123,15 @@ class StudyViewModel(
             val c = card(id) ?: return@getOrPut null
             com.signswipe.korean.domain.session.Questions.forCard(
                 c, content, u.settings.level, firstTime = id in s.newIds, index = s.roundDone,
-                lang = u.settings.contentLanguage, random = kotlin.random.Random(key.hashCode()),
+                // the session id keeps one layout while this card is on screen but shuffles it again next session (QA Q11)
+                lang = u.settings.contentLanguage, random = kotlin.random.Random("$sessionId#$key".hashCode()),
             )
         }
     }
 
     /** answer a level 2/3 question: right counts as "know", wrong as "don't know" and shows the back (FR-SR-11) */
     fun answer(picked: String) {
+        if (_ui.value?.session?.awaiting != false) return // ✕ was pressed while the answer feedback was showing
         val q = question() ?: return
         val id = UUID.randomUUID().toString()
         reviewLevel[id] = _ui.value?.settings?.level ?: 1
@@ -202,8 +208,23 @@ class StudyViewModel(
         }
     }
     fun next() = withSession { SessionEngine.next(it) }
-    fun undo() = withSession { SessionEngine.undo(it) }
-    fun bookmark() = withSession { SessionEngine.toggleBookmark(it) }
+    fun undo() {
+        val before = _ui.value?.session ?: return
+        withSession { SessionEngine.undo(it) }
+        if (_ui.value?.session !== before) showNotice(com.signswipe.korean.R.string.undone_toast)
+    }
+    fun bookmark() {
+        withSession { SessionEngine.toggleBookmark(it) }
+        val s = _ui.value?.session ?: return
+        val on = s.current != null && s.current in s.bookmarks
+        showNotice(if (on) com.signswipe.korean.R.string.saved_toast else com.signswipe.korean.R.string.removed_toast)
+    }
+
+    private fun showNotice(res: Int) {
+        noticeJob?.cancel()
+        _notice.value = res
+        noticeJob = viewModelScope.launch { delay(NOTICE_MS); _notice.value = null }
+    }
     fun startRedo() = withSession { SessionEngine.startRedo(it) }
     fun skipRedo() = withSession { SessionEngine.skipRedo(it) }
     fun dismissChip() = _ui.update { it?.copy(session = SessionEngine.dismissChip(it.session)) }
@@ -252,5 +273,6 @@ class StudyViewModel(
 
     companion object {
         const val CHIP_MS = 4500L
+        const val NOTICE_MS = 1600L
     }
 }

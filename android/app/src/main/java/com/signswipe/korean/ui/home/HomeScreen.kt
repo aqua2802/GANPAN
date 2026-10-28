@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.signswipe.korean.R
+import com.signswipe.korean.data.media.AudioKind
 import com.signswipe.korean.data.media.ImageLoader
 import com.signswipe.korean.domain.model.Card
 import com.signswipe.korean.domain.model.StudyMode
@@ -49,6 +51,7 @@ import com.signswipe.korean.ui.components.IconChip
 import com.signswipe.korean.ui.components.PrimaryButton
 import com.signswipe.korean.ui.components.ProgressBar
 import com.signswipe.korean.ui.components.SectionTitle
+import com.signswipe.korean.ui.components.TripDatePickerDialog
 import com.signswipe.korean.ui.study.MeaningBlock
 import com.signswipe.korean.ui.theme.Palette
 import com.signswipe.korean.ui.theme.Radius
@@ -58,9 +61,11 @@ import com.signswipe.korean.ui.theme.Radius
 fun HomeScreen(
     vm: HomeViewModel, images: ImageLoader, lang: String,
     onStart: () -> Unit, onStartCards: (SessionRequest) -> Unit, onSaved: () -> Unit, onSettings: () -> Unit,
+    onPlay: (Card, AudioKind) -> Unit = { _, _ -> },
 ) {
     val ui by vm.ui.collectAsState()
     var searching by remember { mutableStateOf(false) }
+    var pickTrip by remember { mutableStateOf(false) }
     Column(
         Modifier.fillMaxSize().background(Palette.bg).statusBarsPadding().navigationBarsPadding()
             .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
@@ -124,12 +129,15 @@ fun HomeScreen(
                         Spacer(Modifier.height(6.dp))
                         if (t == null) {
                             Text(stringResource(R.string.trip_needs_date), color = Palette.ink2, fontSize = 14.sp)
-                            TextButton(onClick = onSettings) { Text(stringResource(R.string.set_trip_date)) }
+                            // opens the date picker right here instead of the top of Settings (QA Q25)
+                            TextButton(onClick = { pickTrip = true }) { Text(stringResource(R.string.set_trip_date)) }
                         } else if (t.daysLeft <= 0) {
                             Text(stringResource(R.string.in_korea_try_essentials), color = Palette.accent2, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                             TextButton(onClick = { vm.setMode(StudyMode.ESSENTIAL) }) { Text(stringResource(R.string.mode_essential)) }
                         } else {
-                            Text(stringResource(R.string.trip_pace, t.daysLeft.toInt(), t.perDay, t.remaining), color = Palette.accent2, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                            // "1 day left" as a plural, and the pace that is still needed so it never exceeds what is left (QA Q06, Q03)
+                            val days = pluralStringResource(R.plurals.days_left, t.daysLeft.toInt(), t.daysLeft.toInt())
+                            Text(stringResource(R.string.trip_pace, days, t.pace, t.remaining), color = Palette.accent2, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                             if (t.tooMany) {
                                 Text(stringResource(R.string.trip_too_many), color = Palette.ink2, fontSize = 13.sp)
                                 TextButton(onClick = { vm.setMode(StudyMode.ESSENTIAL) }) { Text(stringResource(R.string.mode_essential)) }
@@ -147,7 +155,8 @@ fun HomeScreen(
                         u.moreAvailable -> PrimaryButton(stringResource(R.string.ten_more)) { onStartCards(SessionRequest(extra = true)) }
                         else -> PrimaryButton(stringResource(R.string.free_practice), onClick = onStart)
                     }
-                    if (u.todayCount > 0 && u.moreAvailable) {
+                    // only once today's goal is done, next to the "10 more" button it talks about (QA Q18)
+                    if (u.todayCount == 0 && u.moreAvailable) {
                         Text(stringResource(R.string.goal_hint), color = Palette.ink3, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
                     }
                 }
@@ -169,10 +178,18 @@ fun HomeScreen(
             }
         }
 
-        SectionTitle(stringResource(R.string.decks), stringResource(R.string.decks_hint))
+        // the must-know signs come from every deck, so decks cannot be picked there (QA Q02);
+        // the last picked deck stays on, and the hint says so (QA Q30)
+        val pickable = u.mode != StudyMode.ESSENTIAL
+        val hint = when {
+            !pickable -> R.string.decks_hint_essential
+            u.decks.count { it.selected } == 1 -> R.string.decks_hint_min
+            else -> R.string.decks_hint
+        }
+        SectionTitle(stringResource(R.string.decks), stringResource(hint))
         u.decks.chunked(2).forEach { pair ->
             Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                pair.forEach { row -> DeckTile(row, lang, Modifier.weight(1f)) { vm.toggleDeck(row.deck.id) } }
+                pair.forEach { row -> DeckTile(row.copy(selected = row.selected && pickable), lang, Modifier.weight(1f), onClick = if (pickable) ({ vm.toggleDeck(row.deck.id) }) else null) }
                 if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
         }
@@ -182,12 +199,12 @@ fun HomeScreen(
     if (searching) {
         var q by remember { mutableStateOf("") }
         var open by remember { mutableStateOf<Card?>(null) }
-        ModalBottomSheet(onDismissRequest = { searching = false }, containerColor = Palette.bg) {
-            Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp).height(520.dp)) {
+        ModalBottomSheet(onDismissRequest = { searching = false }, containerColor = Palette.bg, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+            Column(Modifier.navigationBarsPadding().padding(horizontal = 20.dp).padding(bottom = 24.dp).height(520.dp)) {
                 val o = open
                 if (o != null) {
                     Column(Modifier.verticalScroll(rememberScrollState())) {
-                        MeaningBlock(o, lang) { }
+                        MeaningBlock(o, lang) { k -> onPlay(o, k) } // was empty: the play buttons did nothing (QA Q13)
                         Spacer(Modifier.height(12.dp))
                         Text("← " + stringResource(R.string.back), color = Palette.accent, modifier = Modifier.clickable { open = null }.padding(8.dp))
                     }
@@ -202,16 +219,17 @@ fun HomeScreen(
             }
         }
     }
+    if (pickTrip) TripDatePickerDialog(vm.today, null, onPick = { vm.setTrip(it) }, onDismiss = { pickTrip = false })
 }
 
 @Composable
-private fun DeckTile(row: DeckRow, lang: String, modifier: Modifier, onClick: () -> Unit) {
+private fun DeckTile(row: DeckRow, lang: String, modifier: Modifier, onClick: (() -> Unit)?) {
     val p = row.progress
     val total = p.total.coerceAtLeast(1).toFloat()
     Column(
         modifier.clip(RoundedCornerShape(20.dp)).background(Palette.surface)
             .border(if (row.selected) 2.dp else 0.dp, if (row.selected) Palette.accent else Color.Transparent, RoundedCornerShape(20.dp))
-            .clickable(onClick = onClick).padding(14.dp),
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(row.deck.title.get(lang) ?: row.deck.id, fontWeight = FontWeight.SemiBold, color = Palette.ink, fontSize = 15.sp, modifier = Modifier.weight(1f))
