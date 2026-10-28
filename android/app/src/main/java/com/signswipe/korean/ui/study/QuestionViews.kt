@@ -146,8 +146,9 @@ private fun TilesView(card: Card, q: Question.Tiles, images: ImageLoader, lang: 
     Column(Modifier.fillMaxSize().background(Palette.surface)) {
         SignPhoto(card, rememberSignBitmap(images, card), PhotoFrame.Crop(4.0 / 3), Modifier.fillMaxWidth().aspectRatio(4f / 3), maskWord = true)
         Prompt(stringResource(R.string.q_build_word, card.meaning.get(lang) ?: ""))
-        // answer slots: tap a filled slot to take the tile back
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // answer slots: tap a filled slot to take the tile back. The result sits on the same line, so it never
+        // takes height from the Check button below (QA R1)
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             repeat(q.answer.size) { i ->
                 val t = picked.getOrNull(i)
                 val edge = when { result?.right == true -> Palette.know; result != null -> Palette.dont; t != null -> Palette.accent; else -> Palette.line2 }
@@ -157,13 +158,13 @@ private fun TilesView(card: Card, q: Question.Tiles, images: ImageLoader, lang: 
                     contentAlignment = Alignment.Center,
                 ) { Text(t?.let { q.tiles[it] } ?: "", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Palette.ink) }
             }
-        }
-        if (result != null) {
-            Text(
-                if (result.right) "✓" else "✕  " + q.answer.joinToString(""),
-                color = if (result.right) Palette.know else Palette.dont, fontSize = 17.sp, fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
-            )
+            if (result != null) {
+                Text(
+                    if (result.right) "✓" else "✕  " + q.answer.joinToString(""),
+                    color = if (result.right) Palette.know else Palette.dont, fontSize = 17.sp, fontWeight = FontWeight.Bold,
+                    maxLines = 1, modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false),
+                )
+            }
         }
         Spacer(Modifier.height(14.dp))
         FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

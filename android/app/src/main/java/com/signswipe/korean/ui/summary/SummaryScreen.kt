@@ -147,8 +147,8 @@ private fun LevelOfferCard(
                 }
                 if (q != null) {
                     Spacer(Modifier.height(10.dp))
-                    // tall enough for the photo, the prompt and all four choices or the tiles (QA Q28)
-                    Box(Modifier.fillMaxWidth().aspectRatio(0.6f).clip(RoundedCornerShape(16.dp))) {
+                    // tall enough for the photo, a two-line prompt and all four choices or the tiles; 0.6 still cut the 4th choice (QA Q28)
+                    Box(Modifier.fillMaxWidth().aspectRatio(0.5f).clip(RoundedCornerShape(16.dp))) {
                         com.signswipe.korean.ui.study.QuestionFace(q, content, images, lang, enabled = false) {}
                     }
                 }

@@ -514,3 +514,12 @@ APK가 없으면 다시 만들기: `cd C:\signswipe-merge\android` 후 `gradlew 
   - 새로 생긴 문제 R1: 조각 맞추기에서 답 확인 직후 결과 줄 때문에 Check 버튼이 납작해짐(QuestionViews.kt TilesView, 원인 추정).
 - 미실행: 기기 테스트(StudyFlowTest) 실행, 수업용(coursework) 앱 재검증, 오후 8시 알림 도착.
 - 남은 것: R1과 Q28 수정(사용자 확인 후), 신고 메일 주소(D-41).
+
+### PRG-038 (2026-10-28) R1·Q28 재수정
+- 요청: "R1·Q28 고쳐"(사용자).
+- 재현: PRG-037 재검증(같은 dcf7de7 빌드, 이후 코드 변경 없음)의 실기기 재현을 근거로 씀(`qa/screens/rv_q10_build_wrong.png`, `rv_q28_offer_scrolled.png`).
+- 수정
+  - R1: 조각 맞추기 결과(✓ / ✕ 정답)를 새 줄이 아니라 답 칸과 같은 줄에 표시해 Check 버튼 높이를 빼앗지 않게 함(`QuestionViews.kt`).
+  - Q28: 단계 제안 미리보기 비율 0.6 → 0.5(4지선다 4개와 두 줄 질문이 들어가는 높이, `SummaryScreen.kt`).
+- 검증함: 단위 테스트 통과(shared), 빌드 성공, 실기기(S25+)에서 같은 방법으로 재현 안 됨(미리보기 보기 4개 모두 보임, Check 버튼 그대로). 근거 `qa/screens/rv2_*.png`.
+- 미실행: 큰 글자 설정에서 미리보기가 들어가는지, 5음절 이상 단어에서 결과 문구가 잘리는 모습.
