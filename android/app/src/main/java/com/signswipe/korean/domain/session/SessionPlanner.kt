@@ -34,10 +34,10 @@ class SessionPlanner(private val random: Random = Random.Default) {
         return settings.selectedDecks?.let { sel -> all.filter { it in sel } } ?: all
     }
 
-    /** new cards only: deck and difficulty filters apply here, never to due reviews (FR-DK-02a) */
+    /** new cards only: the deck choice applies here, never to due reviews (FR-DK-02a) */
     fun newPool(content: Content, states: Map<String, CardState>, settings: Settings): List<String> {
         val decks = selectedDecks(content, settings).toSet()
-        return content.cards.filter { it.deckId in decks && it.difficulty in settings.difficulties && it.id !in states }.map { it.id }
+        return content.cards.filter { it.deckId in decks && it.id !in states }.map { it.id }
     }
 
     /** difficulty ascending; inside one difficulty, take one card from each selected deck in turn */

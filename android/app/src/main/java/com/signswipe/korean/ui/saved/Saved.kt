@@ -99,7 +99,7 @@ fun SavedScreen(
                 CardRow(c, lang, images, onClick = { open = c }) {
                     if (!weakTab) {
                         Text(
-                            "★", fontSize = 20.sp, color = Palette.accent,
+                            "★", fontSize = 20.sp, color = Palette.accentText,
                             modifier = Modifier.clip(RoundedCornerShape(99.dp)).clickable { vm.unbookmark(c.id) }.padding(10.dp)
                                 .semantics { contentDescription = removeLabel },
                         )

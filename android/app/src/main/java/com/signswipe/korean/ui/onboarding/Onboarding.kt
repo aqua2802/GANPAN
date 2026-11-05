@@ -1,6 +1,7 @@
 package com.signswipe.korean.ui.onboarding
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -131,7 +133,7 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             if (step > 0) {
                 Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    repeat(4) { i -> Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(9.dp)).background(if (i < step) Palette.accent else Palette.line2)) }
+                    repeat(4) { i -> Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(9.dp)).background(if (i < step) Palette.accentText else Palette.line2)) }
                 }
             } else Spacer(Modifier.weight(1f))
             TextButton(onClick = { vm.finish(defaultContentLanguage(), null, onDone) }) { Text(stringResource(R.string.skip), color = Palette.ink3) }
@@ -141,9 +143,7 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
             when (step) {
                 0 -> {
                     Spacer(Modifier.height(40.dp))
-                    Box(Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(Palette.accent), contentAlignment = Alignment.Center) {
-                        Text("간", color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-                    }
+                    Image(painterResource(R.drawable.logo_mark), contentDescription = null, Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)))
                     Spacer(Modifier.height(24.dp))
                     Text(stringResource(R.string.ob_title), fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Palette.ink, lineHeight = 36.sp)
                     Spacer(Modifier.height(12.dp))
@@ -156,7 +156,7 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
                     SUPPORTED_LANGUAGES.forEach { l ->
                         Row(
                             Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(Radius.medium)).background(Palette.surface)
-                                .border(if (lang == l.code) 2.dp else 0.dp, if (lang == l.code) Palette.accent else Color.Transparent, RoundedCornerShape(Radius.medium))
+                                .border(if (lang == l.code) 2.dp else 0.dp, if (lang == l.code) Palette.accentText else Color.Transparent, RoundedCornerShape(Radius.medium))
                                 .clickable(enabled = l.ready) { lang = l.code }.padding(18.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -191,7 +191,7 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
                     ).forEach { (m, t, d) ->
                         Column(
                             Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(Radius.medium)).background(Palette.surface)
-                                .border(if (mode == m) 2.dp else 0.dp, if (mode == m) Palette.accent else Color.Transparent, RoundedCornerShape(Radius.medium))
+                                .border(if (mode == m) 2.dp else 0.dp, if (mode == m) Palette.accentText else Color.Transparent, RoundedCornerShape(Radius.medium))
                                 .clickable { mode = m }.padding(16.dp),
                         ) {
                             Text(stringResource(t), fontWeight = FontWeight.SemiBold, color = Palette.ink)

@@ -65,9 +65,9 @@ class PlannerAndProgressTest {
         assertEquals(3, plan.newCount)
     }
 
-    @Test fun difficultyFilterAppliesToNewCards() {
-        val picked = planner.pickNew(content, emptyMap(), settings.copy(difficulties = setOf(2, 3)), 10)
-        assertEquals(listOf("e3", "h2"), picked)
+    @Test fun newCardsComeEasiestFirstFromEveryLevel() { // D-44: no level filter, the easy-first order stays
+        val picked = planner.pickNew(content, emptyMap(), settings, 10)
+        assertEquals(listOf("e1", "h1", "e2", "h3", "e4", "e3", "h2"), picked)
     }
 
     @Test fun nothingToDoGivesPracticeThatCountsForTheStreak() {

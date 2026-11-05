@@ -51,6 +51,7 @@
     <string name="weak_signs">苦手な看板</string>
     <string name="practice">練習</string>
     <string name="decks">テーマ</string>
+    <string name="choose_categories">テーマを選ぶ(%2$d個中 %1$d個)</string>
     <string name="decks_hint">タップで選択</string>
     <string name="deck_counts">%2$d枚中 %1$d枚 覚えた</string>
 
@@ -129,14 +130,12 @@
     <string name="haptics">振動</string>
     <string name="reminder">毎日のリマインダー</string>
     <string name="reminder_hint">毎日20時にお知らせ（端末内の通知）</string>
-    <string name="levels">レベル</string>
-    <string name="levels_hint">追加する看板</string>
-    <string name="level_basic">基本</string>
-    <string name="level_common">よく見る</string>
-    <string name="level_extra">応用</string>
     <string name="your_data">データ</string>
     <string name="on_device">この端末にだけ保存</string>
     <string name="on_device_hint">アカウントもサーバーもありません。アプリを削除したり機種変更したりすると、記録が消えることがあります。</string>
+    <string name="theme_mode">画面テーマ</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="theme_light">ライト</string>
     <string name="meaning_language">意味の言語</string>
     <string name="delete_data">すべてのデータを削除</string>
     <string name="delete_hint">学習記録・復習の予定・ブックマーク・連続記録・設定</string>
@@ -180,28 +179,25 @@
     <string name="range_essential">必須</string>
     <string name="range_core">＋よく見る</string>
     <string name="range_all">すべて</string>
-    <string name="learning_mode">学習モード</string>
 
-    <!-- question levels (D-33, D-34) -->
+    <!-- difficulty: Beginner, Expert (D-45) -->
     <string name="q_what_means">囲まれた言葉の意味は？</string>
     <string name="q_which_one">「%1$s」と書いてあるのはどれ？</string>
     <string name="q_build_word">隠れた言葉の意味は「%1$s」。ブロックを順番にタップしてください。</string>
     <string name="q_check">答え合わせ</string>
-    <string name="level_offer_title">もう少し難しくしてみますか？</string>
-    <string name="level_offer_body2">%2$d枚中%1$d枚わかりました。次からは、覚えた看板がこのような4択問題で出ます。</string>
-    <string name="level_offer_body3">%2$d問中%1$d問正解です。次は言葉が隠れていて、このようにブロックを組み立てて答えます。</string>
+    <string name="level_offer_title">上級者に挑戦しますか？</string>
+    <string name="level_offer_body">%2$d枚中%1$d枚わかりました。上級者では、覚えた看板がスワイプ・4択・文字の組み立てで混ざって出ます。たとえば、こんな問題です。</string>
     <string name="try_it">やってみる</string>
     <string name="later">あとで</string>
     <string name="level_later_note">わかりました。設定からいつでも変えられます。もう聞きません。</string>
-    <string name="level_down_title">レベルを1つ下げますか？</string>
-    <string name="level_down_body">今回は難しかったようです。やさしい形式のほうが覚えやすいかもしれません。</string>
-    <string name="go_back_level">1つ下げる</string>
-    <string name="keep_level">このままにする</string>
-    <string name="question_level">問題のレベル</string>
-    <string name="question_level_hint">新しい看板は、いつもスワイプから始まります</string>
-    <string name="level_1">スワイプ</string>
-    <string name="level_2">選ぶ</string>
-    <string name="level_3">組み立てる</string>
+    <string name="level_down_title">初心者に戻しますか？</string>
+    <string name="level_down_body">今回は難しかったようです。スワイプだけのほうが覚えやすいかもしれません。</string>
+    <string name="go_back_level">初心者に戻す</string>
+    <string name="keep_level">上級者のままにする</string>
+    <string name="question_level">難易度</string>
+    <string name="question_level_hint">初心者はスワイプのみ、上級者は形式が混ざります。新しい看板は、いつもスワイプから始まります。</string>
+    <string name="level_1">初心者</string>
+    <string name="level_2">上級者</string>
 
     <!-- reminder -->
     <string name="reminder_channel">毎日のリマインダー</string>
@@ -212,12 +208,11 @@
     <plurals name="days_left">
         <item quantity="other">残り%d日</item>
     </plurals>
-    <string name="decks_hint_essential">必須の看板はすべてのテーマから出ます</string>
     <string name="decks_hint_min">テーマは最低1つ残ります</string>
     <string name="daily_new_free_hint">自由に学ぶとき · 1日5〜30枚</string>
     <string name="reminder_denied">このアプリの通知がオフになっています。</string>
     <string name="open_settings">設定を開く</string>
-    <string name="level_try_note">設定しました。次のセットから、覚えた看板は新しい形式で出ます。設定でいつでも変えられます。</string>
+    <string name="level_try_note">設定しました。次のセットから、覚えた看板はいろいろな形式で出ます。設定から変更できます。</string>
     <string name="remove_bookmark">ブックマークから外す</string>
     <string name="practice_ten_note">練習は1回10枚で、ランダムに選びます。</string>
 </resources>

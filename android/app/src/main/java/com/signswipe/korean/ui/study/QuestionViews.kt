@@ -102,7 +102,7 @@ private fun MeaningChoice(card: Card, q: Question.MeaningChoice, content: Conten
                     (when (m) { true -> "✓  "; false -> "✕  "; null -> "" }) + (c.meaning.get(lang) ?: ""),
                     fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = if (m == null) Palette.ink else Color.White,
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
-                        .background(when (m) { true -> Palette.know; false -> Palette.dont; null -> Palette.accentSoft })
+                        .background(when (m) { true -> Palette.know; false -> Palette.dontFill; null -> Palette.accentSoft })
                         .clickable(enabled = enabled) { onPick(id) }.padding(horizontal = 16.dp, vertical = 14.dp),
                 )
             }
@@ -121,7 +121,7 @@ private fun SignChoice(card: Card, q: Question.SignChoice, content: Content, ima
                     val m = mark(id, q.cardId, picked)
                     Box(
                         Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(14.dp))
-                            .border(if (m == null) 0.dp else 4.dp, when (m) { true -> Palette.know; false -> Palette.dont; null -> Color.Transparent }, RoundedCornerShape(14.dp))
+                            .border(if (m == null) 0.dp else 4.dp, when (m) { true -> Palette.accentText; false -> Palette.dont; null -> Color.Transparent }, RoundedCornerShape(14.dp))
                             .clickable(enabled = enabled) { onPick(id) },
                     ) {
                         SignPhoto(c, rememberSignBitmap(images, c), PhotoFrame.Crop(1.0), Modifier.fillMaxSize())
@@ -129,7 +129,7 @@ private fun SignChoice(card: Card, q: Question.SignChoice, content: Content, ima
                             Text(
                                 if (m) "✓" else "✕", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold,
                                 modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(99.dp))
-                                    .background(if (m) Palette.know else Palette.dont).padding(horizontal = 10.dp, vertical = 2.dp),
+                                    .background(if (m) Palette.know else Palette.dontFill).padding(horizontal = 10.dp, vertical = 2.dp),
                             )
                         }
                     }
@@ -151,7 +151,7 @@ private fun TilesView(card: Card, q: Question.Tiles, images: ImageLoader, lang: 
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             repeat(q.answer.size) { i ->
                 val t = picked.getOrNull(i)
-                val edge = when { result?.right == true -> Palette.know; result != null -> Palette.dont; t != null -> Palette.accent; else -> Palette.line2 }
+                val edge = when { result?.right == true -> Palette.accentText; result != null -> Palette.dont; t != null -> Palette.accentText; else -> Palette.line2 }
                 Box(
                     Modifier.size(46.dp).clip(RoundedCornerShape(10.dp)).border(2.dp, edge, RoundedCornerShape(10.dp))
                         .clickable(enabled = enabled && t != null) { picked.removeAt(i) },
@@ -161,7 +161,7 @@ private fun TilesView(card: Card, q: Question.Tiles, images: ImageLoader, lang: 
             if (result != null) {
                 Text(
                     if (result.right) "✓" else "✕  " + q.answer.joinToString(""),
-                    color = if (result.right) Palette.know else Palette.dont, fontSize = 17.sp, fontWeight = FontWeight.Bold,
+                    color = if (result.right) Palette.accentText else Palette.dont, fontSize = 17.sp, fontWeight = FontWeight.Bold,
                     maxLines = 1, modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false),
                 )
             }

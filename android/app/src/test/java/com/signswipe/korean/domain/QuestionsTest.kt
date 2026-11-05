@@ -4,6 +4,7 @@ import com.signswipe.korean.domain.model.Content
 import com.signswipe.korean.domain.model.Deck
 import com.signswipe.korean.domain.model.LocalizedText
 import com.signswipe.korean.domain.model.ReviewMode
+import com.signswipe.korean.domain.model.Settings
 import com.signswipe.korean.domain.session.LevelOffer
 import com.signswipe.korean.domain.session.LevelOffers
 import com.signswipe.korean.domain.session.Question
@@ -11,6 +12,7 @@ import com.signswipe.korean.domain.session.Questions
 import com.signswipe.korean.domain.session.SessionEngine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -32,13 +34,41 @@ class QuestionsTest {
     private val pharmacy = content.cardsById.getValue("1")
 
     @Test fun firstTimeCardsAreAlwaysSwiped() { // FR-LV-01
-        assertNull(Questions.forCard(pharmacy, content, 3, firstTime = true, index = 0, lang = "en", random = Random(1)))
-        assertNull(Questions.forCard(pharmacy, content, 1, firstTime = false, index = 0, lang = "en", random = Random(1)))
+        (0..8).forEach { i ->
+            assertNull(Questions.forCard(pharmacy, content, Settings.LEVEL_EXPERT, firstTime = true, index = i, lang = "en", seed = 5, random = Random(1)))
+        }
     }
 
-    @Test fun levelTwoAlternatesTheTwoFormats() {
-        assertTrue(Questions.forCard(pharmacy, content, 2, false, 0, "en", Random(1)) is Question.MeaningChoice)
-        assertTrue(Questions.forCard(pharmacy, content, 2, false, 1, "en", Random(1)) is Question.SignChoice)
+    @Test fun beginnerIsOnlySwipes() { // D-45
+        (0..8).forEach { i ->
+            assertNull(Questions.forCard(pharmacy, content, Settings.LEVEL_BEGINNER, firstTime = false, index = i, lang = "en", seed = 5, random = Random(1)))
+        }
+    }
+
+    @Test fun expertMixesTheFormatsAboutEvenly() { // D-45
+        val qs = (0 until 30).map { i -> Questions.forCard(pharmacy, content, Settings.LEVEL_EXPERT, false, i, "en", seed = 5, random = Random(i)) }
+        assertEquals(10, qs.count { it == null })
+        assertEquals(10, qs.count { it is Question.Tiles })
+        assertEquals(10, qs.count { it is Question.MeaningChoice || it is Question.SignChoice })
+        assertTrue(qs.any { it is Question.MeaningChoice } && qs.any { it is Question.SignChoice })
+    }
+
+    @Test fun theMixChangesBetweenSessions() {
+        val mix = { seed: Int -> (0 until 30).map { Questions.expertFormat(it, seed) } }
+        assertEquals(mix(5), mix(5))
+        assertNotEquals(mix(5), mix(6))
+    }
+
+    @Test fun savedLevelsMoveToTheTwoDifficulties() { // D-45
+        assertEquals(Settings.LEVEL_BEGINNER, Settings.levelFromSaved(1))
+        assertEquals(Settings.LEVEL_EXPERT, Settings.levelFromSaved(2))
+        assertEquals(Settings.LEVEL_EXPERT, Settings.levelFromSaved(3))
+    }
+
+    @Test fun reviewsKeepTheFormatAnswered() {
+        assertEquals(1, Questions.reviewLevel(null))
+        assertEquals(2, Questions.reviewLevel(Questions.signChoice(pharmacy, content, "en", Random(1))))
+        assertEquals(3, Questions.reviewLevel(Questions.tiles(pharmacy, content, Random(1))))
     }
 
     @Test fun choicesHaveFourDistinctMeaningsIncludingTheAnswerAndPreferTheSameDeck() { // FR-LV-02
@@ -72,15 +102,25 @@ class QuestionsTest {
         SessionEngine.start(ReviewMode.SCHEDULED, (0 until right + wrong).map { "c$it" }, emptySet(), emptySet(), emptySet()),
     ) { s, i -> if (i < right) SessionEngine.know(s, "r$i").state else SessionEngine.next(SessionEngine.dontKnow(s, "r$i").state).state }
 
-    @Test fun nineOfTenOffersTheNextLevel() { // D-34
+    @Test fun nineOfTenOffersExpert() { // D-45
         assertEquals(LevelOffer.Up(2, right = 9, total = 10), LevelOffers.after(session(9, 1), level = 1, declined = emptySet()))
         assertNull(LevelOffers.after(session(8, 2), level = 1, declined = emptySet()))
         assertNull(LevelOffers.after(session(9, 0), level = 1, declined = emptySet())) // fewer than 10 cards
     }
 
+    @Test fun aLongSessionNeedsTheSameShareRightNotJustNineRight() { // QA-09: 9 of 30 (a 30% must-know session) offered a harder way
+        assertNull(LevelOffers.after(session(9, 21), level = 1, declined = emptySet()))
+        assertEquals(LevelOffer.Up(2, right = 27, total = 30), LevelOffers.after(session(27, 3), level = 1, declined = emptySet()))
+        assertNull(LevelOffers.after(session(26, 4), level = 1, declined = emptySet()))
+    }
+
     @Test fun laterMeansNeverAskAgain() {
         assertNull(LevelOffers.after(session(10, 0), level = 1, declined = setOf(2)))
-        assertEquals(LevelOffer.Up(3, right = 10, total = 10), LevelOffers.after(session(10, 0), level = 2, declined = setOf(2)))
+        assertNull(LevelOffers.after(session(10, 0), level = Settings.LEVEL_EXPERT, declined = emptySet())) // nothing above Expert
+    }
+
+    @Test fun goingBackIsAskedOnlyOnce() { // D-45
+        assertNull(LevelOffers.after(session(2, 8), level = Settings.LEVEL_EXPERT, declined = setOf(Settings.LEVEL_BEGINNER)))
     }
 
     @Test fun underSixtyPercentOffersToGoBack() {

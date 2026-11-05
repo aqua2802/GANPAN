@@ -61,7 +61,7 @@ fun ReportSheetHost(c: AppContainer, content: @Composable (openReport: (String) 
                     stringResource(r), fontWeight = FontWeight.SemiBold, color = Palette.ink,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
                         .background(Palette.surface, RoundedCornerShape(14.dp))
-                        .border(if (sel) 2.dp else 0.dp, if (sel) Palette.accent else Color.Transparent, RoundedCornerShape(14.dp))
+                        .border(if (sel) 2.dp else 0.dp, if (sel) Palette.accentText else Color.Transparent, RoundedCornerShape(14.dp))
                         .clickable { reason = r }.padding(16.dp),
                 )
             }

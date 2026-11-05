@@ -59,7 +59,8 @@
     <string name="free_practice">Free practice</string>
     <string name="weak_signs">Weak signs</string>
     <string name="practice">Practice</string>
-    <string name="decks">Decks</string>
+    <string name="decks">Categories</string>
+    <string name="choose_categories">Choose categories (%1$d of %2$d)</string>
     <string name="decks_hint">Tap to include</string>
     <string name="deck_counts">%1$d of %2$d learned</string>
 
@@ -142,14 +143,12 @@
     <string name="haptics">Haptics</string>
     <string name="reminder">Daily reminder</string>
     <string name="reminder_hint">8:00 PM, local notification</string>
-    <string name="levels">Levels</string>
-    <string name="levels_hint">Which signs to add</string>
-    <string name="level_basic">Basic</string>
-    <string name="level_common">Common</string>
-    <string name="level_extra">Extra</string>
     <string name="your_data">Your data</string>
     <string name="on_device">Stored on this device only</string>
     <string name="on_device_hint">No account, no server. If you delete the app or change phones, your progress may be lost.</string>
+    <string name="theme_mode">Screen theme</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
     <string name="meaning_language">Meaning language</string>
     <string name="delete_data">Delete all my data</string>
     <string name="delete_hint">Reviews, schedule, bookmarks, streak and settings</string>
@@ -194,28 +193,25 @@
     <string name="range_essential">Must-know</string>
     <string name="range_core">+ Common</string>
     <string name="range_all">All</string>
-    <string name="learning_mode">Learning mode</string>
 
-    <!-- question levels (D-33, D-34) -->
+    <!-- difficulty: Beginner, Expert (D-45) -->
     <string name="q_what_means">What does the outlined word mean?</string>
     <string name="q_which_one">Which one says “%1$s”?</string>
     <string name="q_build_word">The hidden word means “%1$s”. Tap the blocks in order.</string>
     <string name="q_check">Check</string>
-    <string name="level_offer_title">Ready for a harder way?</string>
-    <string name="level_offer_body2">You knew %1$d out of %2$d. Next time, signs you already know come as 4-choice questions, like this one.</string>
-    <string name="level_offer_body3">You got %1$d out of %2$d right. Next, the word is hidden and you build it from blocks, like this one.</string>
+    <string name="level_offer_title">Ready for Expert?</string>
+    <string name="level_offer_body">You knew %1$d out of %2$d. In Expert, signs you already know come as swipes, 4-choice questions and word building, all mixed. Here is one.</string>
     <string name="try_it">Try it</string>
     <string name="later">Later</string>
     <string name="level_later_note">OK. You can change this anytime in Settings. We won\'t ask again.</string>
-    <string name="level_down_title">Go back a level?</string>
-    <string name="level_down_body">This round was tough. An easier format may help the signs stick.</string>
-    <string name="go_back_level">Go back a level</string>
-    <string name="keep_level">Keep this level</string>
-    <string name="question_level">Question level</string>
-    <string name="question_level_hint">New signs are always swiped first</string>
-    <string name="level_1">Swipe</string>
-    <string name="level_2">Choose</string>
-    <string name="level_3">Build</string>
+    <string name="level_down_title">Back to Beginner?</string>
+    <string name="level_down_body">This round was tough. Swipe-only practice may help the signs stick.</string>
+    <string name="go_back_level">Go back to Beginner</string>
+    <string name="keep_level">Stay on Expert</string>
+    <string name="question_level">Difficulty</string>
+    <string name="question_level_hint">Beginner: swipe only. Expert: mixed formats. New signs are always swiped first.</string>
+    <string name="level_1">Beginner</string>
+    <string name="level_2">Expert</string>
 
     <!-- reminder -->
     <string name="reminder_channel">Daily reminder</string>
@@ -227,12 +223,11 @@
         <item quantity="one">%d day left</item>
         <item quantity="other">%d days left</item>
     </plurals>
-    <string name="decks_hint_essential">Must-know signs use every deck</string>
-    <string name="decks_hint_min">At least one deck stays on</string>
+    <string name="decks_hint_min">At least one category stays on</string>
     <string name="daily_new_free_hint">For free study · 5–30 a day</string>
     <string name="reminder_denied">Notifications are off for this app.</string>
     <string name="open_settings">Open settings</string>
-    <string name="level_try_note">Done. From your next session, signs you know come in the new format. You can change this in Settings.</string>
+    <string name="level_try_note">Done. From your next session, signs you know come in mixed formats. You can change this in Settings.</string>
     <string name="remove_bookmark">Remove bookmark</string>
     <string name="practice_ten_note">Practice takes 10 at a time, picked at random.</string>
 </resources>

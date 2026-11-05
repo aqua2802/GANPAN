@@ -28,12 +28,14 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         val haptics = booleanPreferencesKey("haptics")
         val reminder = booleanPreferencesKey("reminder")
         val decks = stringSetPreferencesKey("selectedDecks")
-        val difficulties = stringSetPreferencesKey("difficulties")
+        /** the removed level filter (D-44): a value saved by an older version is dropped on the next write */
+        val oldDifficulties = stringSetPreferencesKey("difficulties")
         val mode = stringPreferencesKey("studyMode")
         val range = stringPreferencesKey("tripRange")
         val essentialPos = intPreferencesKey("essentialPosition")
         val level = intPreferencesKey("level")
         val declined = stringSetPreferencesKey("declinedLevels")
+        val darkTheme = booleanPreferencesKey("darkTheme")
     }
 
     override fun observe(): Flow<Settings> = store.data.map { it.toSettings() }
@@ -52,12 +54,13 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
             prefs[K.reminder] = s.reminder
             val decks = s.selectedDecks
             if (decks != null) prefs[K.decks] = decks else prefs.remove(K.decks)
-            prefs[K.difficulties] = s.difficulties.map { it.toString() }.toSet()
+            prefs.remove(K.oldDifficulties)
             prefs[K.mode] = s.studyMode.name
             prefs[K.range] = s.tripRange.name
             prefs[K.essentialPos] = s.essentialPosition.coerceAtLeast(0)
-            prefs[K.level] = s.level.coerceIn(1, 3)
+            prefs[K.level] = Settings.levelFromSaved(s.level)
             prefs[K.declined] = s.declinedLevels.map { it.toString() }.toSet()
+            prefs[K.darkTheme] = s.darkTheme
         }
     }
 
@@ -77,12 +80,12 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
             haptics = this[K.haptics] ?: d.haptics,
             reminder = this[K.reminder] ?: d.reminder,
             selectedDecks = this[K.decks],
-            difficulties = this[K.difficulties]?.mapNotNull { it.toIntOrNull() }?.toSet()?.ifEmpty { null } ?: d.difficulties,
             studyMode = this[K.mode]?.let { runCatching { StudyMode.valueOf(it) }.getOrNull() } ?: d.studyMode,
             tripRange = this[K.range]?.let { runCatching { TripRange.valueOf(it) }.getOrNull() } ?: d.tripRange,
             essentialPosition = this[K.essentialPos] ?: d.essentialPosition,
-            level = this[K.level] ?: d.level,
+            level = this[K.level]?.let(Settings::levelFromSaved) ?: d.level,
             declinedLevels = this[K.declined]?.mapNotNull { it.toIntOrNull() }?.toSet() ?: d.declinedLevels,
+            darkTheme = this[K.darkTheme] ?: d.darkTheme,
         )
     }
 }

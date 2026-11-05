@@ -113,7 +113,7 @@ class StudyViewModel(
 
     fun card(id: String?): Card? = id?.let { content.cardsById[it] }
 
-    /** the level 2/3 question for the current card, or null for a swipe card (FR-LV-01) */
+    /** the Expert question for the current card, or null for a swipe card (FR-LV-01) */
     fun question(): com.signswipe.korean.domain.session.Question? {
         val u = _ui.value ?: return null
         val s = u.session
@@ -122,19 +122,19 @@ class StudyViewModel(
         return questionCache.getOrPut(key) {
             val c = card(id) ?: return@getOrPut null
             com.signswipe.korean.domain.session.Questions.forCard(
-                c, content, u.settings.level, firstTime = id in s.newIds, index = s.roundDone,
+                c, content, u.settings.level, firstTime = id in s.newIds, index = s.roundDone, seed = sessionId.hashCode(),
                 // the session id keeps one layout while this card is on screen but shuffles it again next session (QA Q11)
                 lang = u.settings.contentLanguage, random = kotlin.random.Random("$sessionId#$key".hashCode()),
             )
         }
     }
 
-    /** answer a level 2/3 question: right counts as "know", wrong as "don't know" and shows the back (FR-SR-11) */
+    /** answer an Expert question: right counts as "know", wrong as "don't know" and shows the back (FR-SR-11) */
     fun answer(picked: String) {
         if (_ui.value?.session?.awaiting != false) return // ✕ was pressed while the answer feedback was showing
         val q = question() ?: return
         val id = UUID.randomUUID().toString()
-        reviewLevel[id] = _ui.value?.settings?.level ?: 1
+        reviewLevel[id] = com.signswipe.korean.domain.session.Questions.reviewLevel(q)
         if (com.signswipe.korean.domain.session.Questions.isCorrect(q, picked)) {
             withSession { SessionEngine.know(it, id) }
         } else {
@@ -198,8 +198,8 @@ class StudyViewModel(
     fun know() = withSession { SessionEngine.know(it, UUID.randomUUID().toString()) }
     fun dontKnow() {
         val id = UUID.randomUUID().toString()
-        // ✕ on a level 2/3 question is a wrong answer at that level (FR-SR-11), not a level-1 swipe
-        if (question() != null) reviewLevel[id] = _ui.value?.settings?.level ?: 1
+        // ✕ on a question is a wrong answer in that format (FR-SR-11), not a swipe
+        question()?.let { reviewLevel[id] = com.signswipe.korean.domain.session.Questions.reviewLevel(it) }
         withSession { SessionEngine.dontKnow(it, id) }
         val u = _ui.value ?: return
         if (u.session.awaiting) {

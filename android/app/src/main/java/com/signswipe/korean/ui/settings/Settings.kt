@@ -105,12 +105,6 @@ class SettingsViewModel(
         }
     }
 
-    /** levels: at least one stays on (FR-DK-02) */
-    fun toggleDifficulty(d: Int) = update { s ->
-        val next = if (d in s.difficulties) s.difficulties - d else s.difficulties + d
-        if (next.isEmpty()) s else s.copy(difficulties = next)
-    }
-
     /** deletes every record on this device and returns to the first-run state (FR-AC-03) */
     fun deleteAll(done: () -> Unit) = viewModelScope.launch {
         learning.deleteAll()
@@ -141,16 +135,9 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onDeleted: () -> U
         }
         val st = s ?: return@Column
         Group(stringResource(R.string.learning)) {
-            SettingRow(stringResource(R.string.learning_mode), null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    listOf(StudyMode.FREE to R.string.mode_free, StudyMode.ESSENTIAL to R.string.mode_essential, StudyMode.TRIP to R.string.mode_trip).forEach { (m, label) ->
-                        Chip(stringResource(label), st.studyMode == m) { vm.update { it.copy(studyMode = m) } }
-                    }
-                }
-            }
             SettingRow(stringResource(R.string.question_level), stringResource(R.string.question_level_hint)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    listOf(1 to R.string.level_1, 2 to R.string.level_2, 3 to R.string.level_3).forEach { (l, label) ->
+                    listOf(Settings.LEVEL_BEGINNER to R.string.level_1, Settings.LEVEL_EXPERT to R.string.level_2).forEach { (l, label) ->
                         Chip(stringResource(label), st.level == l) { vm.update { it.copy(level = l) } }
                     }
                 }
@@ -198,28 +185,22 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onDeleted: () -> U
                     }) { Text(stringResource(R.string.open_settings)) }
                 }
             }
-            SettingRow(stringResource(R.string.levels), stringResource(R.string.levels_hint)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    listOf(1 to R.string.level_basic, 2 to R.string.level_common, 3 to R.string.level_extra).forEach { (d, label) ->
-                        val on = d in st.difficulties
-                        Text(
-                            stringResource(label), fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                            color = if (on) Color.White else Palette.ink2,
-                            modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(if (on) Palette.accent else Palette.sunken)
-                                .clickable { vm.toggleDifficulty(d) }.padding(horizontal = 10.dp, vertical = 6.dp),
-                        )
-                    }
-                }
-            }
         }
         Group(stringResource(R.string.your_data)) {
             SettingRow(stringResource(R.string.on_device), stringResource(R.string.on_device_hint)) {}
+            SettingRow(stringResource(R.string.theme_mode), null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    listOf(true to R.string.theme_dark, false to R.string.theme_light).forEach { (dark, label) ->
+                        Chip(stringResource(label), st.darkTheme == dark) { vm.update { it.copy(darkTheme = dark) } }
+                    }
+                }
+            }
             SettingRow(stringResource(R.string.meaning_language), null) {
                 // tap to switch between the ready languages (D-39)
                 val ready = SUPPORTED_LANGUAGES.filter { it.ready }
                 val current = ready.firstOrNull { it.code == st.contentLanguage } ?: ready.first()
                 TextButton(onClick = { vm.update { it.copy(contentLanguage = ready[(ready.indexOf(current) + 1) % ready.size].code) } }) {
-                    Text(current.label, color = Palette.accent, fontWeight = FontWeight.SemiBold)
+                    Text(current.label, color = Palette.accentText, fontWeight = FontWeight.SemiBold)
                 }
             }
             SettingRow(stringResource(R.string.delete_data), if (sure) stringResource(R.string.delete_sure) else stringResource(R.string.delete_hint)) {
@@ -254,7 +235,7 @@ private fun SettingRow(title: String, sub: String?, trailing: @Composable () -> 
 @Composable
 private fun ToggleRow(title: String, sub: String?, on: Boolean, onChange: (Boolean) -> Unit) {
     SettingRow(title, sub) {
-        Switch(checked = on, onCheckedChange = onChange, colors = SwitchDefaults.colors(checkedTrackColor = Palette.accent))
+        Switch(checked = on, onCheckedChange = onChange, colors = SwitchDefaults.colors(checkedTrackColor = Palette.accent, checkedThumbColor = Color.White))
     }
 }
 

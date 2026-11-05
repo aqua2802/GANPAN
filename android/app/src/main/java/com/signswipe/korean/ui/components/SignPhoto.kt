@@ -78,7 +78,7 @@ fun SignPhoto(card: Card, bitmap: ImageBitmap?, frame: PhotoFrame, modifier: Mod
         val scale = (wPx / view.w).toFloat()
         if (bitmap != null && placement.backdrop != null) {
             Canvas(Modifier.fillMaxSize().blur(14.dp)) { drawPhoto(bitmap, placement.backdrop, view, scale) }
-            Box(Modifier.fillMaxSize().background(Color(0x7308142F)))
+            Box(Modifier.fillMaxSize().background(Color(0x73061410)))
         }
         Canvas(Modifier.fillMaxSize()) {
             if (bitmap != null) drawPhoto(bitmap, placement.image, view, scale)
@@ -125,7 +125,7 @@ private fun DrawScope.drawOutlines(p: Placement, view: GBox, scale: Float, strok
         }
         val k = (scale * strokeScale).toFloat()
         drawPath(path, Color.White, style = Stroke(width = (PhotoLayout.MARK_WHITE * k).toFloat(), join = StrokeJoin.Round))
-        drawPath(path, Palette.highlightBlue, style = Stroke(width = (PhotoLayout.MARK_BLUE * k).toFloat(), join = StrokeJoin.Round))
+        drawPath(path, Palette.highlight, style = Stroke(width = (PhotoLayout.MARK_INNER * k).toFloat(), join = StrokeJoin.Round))
     }
 }
 

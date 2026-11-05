@@ -65,14 +65,14 @@ fun SummaryScreen(
     ) {
         if (outcome == null) { PrimaryButton(stringResource(R.string.done), onClick = onDone); return@Column }
         val s = outcome.summary
-        Text(stringResource(if (outcome.completed) R.string.session_complete else R.string.session_ended), color = Palette.accent, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+        Text(stringResource(if (outcome.completed) R.string.session_complete else R.string.session_ended), color = Palette.accentText, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
         Spacer(Modifier.height(16.dp))
         val target = s.accuracyPercent / 100f
         val anim by animateFloatAsState(target, tween(900), label = "ring")
         Box(Modifier.size(150.dp), contentAlignment = Alignment.Center) {
             Canvas(Modifier.fillMaxSize()) {
                 drawArc(Palette.sunken, -90f, 360f, false, style = Stroke(14.dp.toPx(), cap = StrokeCap.Round))
-                drawArc(Palette.accent, -90f, 360f * anim, false, style = Stroke(14.dp.toPx(), cap = StrokeCap.Round))
+                drawArc(Palette.accentText, -90f, 360f * anim, false, style = Stroke(14.dp.toPx(), cap = StrokeCap.Round))
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("${s.accuracyPercent}%", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
@@ -87,6 +87,8 @@ fun SummaryScreen(
             Stat("%d:%02d".format(sec / 60, sec % 60), stringResource(R.string.time))
         }
         val offer = outcome.levelOffer
+        // going back is asked once ever, even if the user leaves this screen without answering (D-45)
+        LaunchedEffect(offer) { if (offer is com.signswipe.korean.domain.session.LevelOffer.Down) onDeclineLevel(offer.to) }
         if (offer != null && !offerHandled && images != null) {
             Spacer(Modifier.height(16.dp))
             LevelOfferCard(offer, outcome.sampleCardId, content, images, lang,
@@ -140,17 +142,14 @@ private fun LevelOfferCard(
             is com.signswipe.korean.domain.session.LevelOffer.Up -> {
                 Text(stringResource(R.string.level_offer_title), fontWeight = FontWeight.Bold, color = Palette.ink, fontSize = 17.sp)
                 // the real score of this session, not a fixed "9 of 10" (QA Q07)
-                Text(stringResource(if (offer.to == 2) R.string.level_offer_body2 else R.string.level_offer_body3, offer.right, offer.total), color = Palette.ink2, fontSize = 14.sp)
+                Text(stringResource(R.string.level_offer_body, offer.right, offer.total), color = Palette.ink2, fontSize = 14.sp)
                 val sample = sampleId?.let { content.cardsById[it] } ?: content.cards.first()
-                val q = remember(sample.id, offer.to) {
-                    com.signswipe.korean.domain.session.Questions.forCard(sample, content, offer.to, firstTime = false, index = 0, lang = lang, random = kotlin.random.Random(7))
-                }
-                if (q != null) {
-                    Spacer(Modifier.height(10.dp))
-                    // tall enough for the photo, a two-line prompt and all four choices or the tiles; 0.6 still cut the 4th choice (QA Q28)
-                    Box(Modifier.fillMaxWidth().aspectRatio(0.5f).clip(RoundedCornerShape(16.dp))) {
-                        com.signswipe.korean.ui.study.QuestionFace(q, content, images, lang, enabled = false) {}
-                    }
+                // one 4-choice question as the example of what Expert adds
+                val q = remember(sample.id) { com.signswipe.korean.domain.session.Questions.meaningChoice(sample, content, lang, kotlin.random.Random(7)) }
+                Spacer(Modifier.height(10.dp))
+                // tall enough for the photo, a two-line prompt and all four choices; 0.6 still cut the 4th choice (QA Q28)
+                Box(Modifier.fillMaxWidth().aspectRatio(0.5f).clip(RoundedCornerShape(16.dp))) {
+                    com.signswipe.korean.ui.study.QuestionFace(q, content, images, lang, enabled = false) {}
                 }
                 Spacer(Modifier.height(12.dp))
                 PrimaryButton(stringResource(R.string.try_it)) { onYes(offer.to) }

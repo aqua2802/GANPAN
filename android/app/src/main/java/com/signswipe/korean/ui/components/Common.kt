@@ -37,7 +37,7 @@ import com.signswipe.korean.ui.theme.Radius
 fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
     Button(
         onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().height(56.dp),
-        shape = RoundedCornerShape(Radius.medium), colors = ButtonDefaults.buttonColors(containerColor = Palette.accent),
+        shape = RoundedCornerShape(Radius.medium), colors = ButtonDefaults.buttonColors(containerColor = Palette.accent, contentColor = Color.White),
     ) { Text(text, fontWeight = FontWeight.SemiBold, fontSize = 16.sp) }
 }
 
@@ -57,14 +57,6 @@ fun IconChip(symbol: String, label: String, onClick: () -> Unit) {
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) { Text(symbol, fontSize = 18.sp, color = Palette.ink) }
-}
-
-@Composable
-fun SectionTitle(text: String, trailing: String? = null) {
-    Row(Modifier.fillMaxWidth().padding(top = 22.dp, bottom = 10.dp), verticalAlignment = Alignment.Bottom) {
-        Text(text, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Palette.ink, modifier = Modifier.weight(1f))
-        if (trailing != null) Text(trailing, fontSize = 13.sp, color = Palette.ink3)
-    }
 }
 
 /** A card row with a cropped photo thumbnail (search results, saved lists). */

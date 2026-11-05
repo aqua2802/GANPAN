@@ -2,13 +2,16 @@ package com.signswipe.korean
 
 import android.content.Context
 import android.content.res.Configuration
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -19,6 +22,7 @@ import com.signswipe.korean.ui.navigation.AppNav
 import com.signswipe.korean.ui.theme.Palette
 import com.signswipe.korean.ui.theme.SignSwipeTheme
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
@@ -42,7 +46,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val container = (application as SignSwipeApp).container
         setContent {
-            SignSwipeTheme {
+            val dark by remember { container.settingsRepository.observe().map { it.darkTheme } }.collectAsState(initial = true)
+            // status and navigation bar icons follow the app's mode, not the phone's
+            LaunchedEffect(dark) {
+                val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+            }
+            SignSwipeTheme(dark) {
                 var onboarded by remember { mutableStateOf<Boolean?>(null) }
                 LaunchedEffect(Unit) { onboarded = container.settingsRepository.observe().first().onboarded }
                 val ob = onboarded

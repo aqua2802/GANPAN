@@ -1,5 +1,6 @@
 package com.signswipe.korean.ui.home
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -34,9 +35,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.signswipe.korean.R
@@ -50,7 +54,6 @@ import com.signswipe.korean.ui.components.CardRow
 import com.signswipe.korean.ui.components.IconChip
 import com.signswipe.korean.ui.components.PrimaryButton
 import com.signswipe.korean.ui.components.ProgressBar
-import com.signswipe.korean.ui.components.SectionTitle
 import com.signswipe.korean.ui.components.TripDatePickerDialog
 import com.signswipe.korean.ui.study.MeaningBlock
 import com.signswipe.korean.ui.theme.Palette
@@ -66,23 +69,31 @@ fun HomeScreen(
     val ui by vm.ui.collectAsState()
     var searching by remember { mutableStateOf(false) }
     var pickTrip by remember { mutableStateOf(false) }
+    var picking by remember { mutableStateOf(false) }
     Column(
         Modifier.fillMaxSize().background(Palette.bg).statusBarsPadding().navigationBarsPadding()
             .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
     ) {
-        Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(Palette.accent), contentAlignment = Alignment.Center) {
-                Text("간", color = Color.White, fontWeight = FontWeight.Bold)
+        // the logo stays dead centre however long the streak gets: each side only has its half of the bar
+        Box(Modifier.fillMaxWidth().padding(top = 12.dp), contentAlignment = Alignment.Center) {
+            Row(Modifier.align(Alignment.CenterStart).fillMaxWidth(0.5f).padding(end = 28.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "🔥 ${ui?.streak ?: 0}", fontSize = 14.sp, color = Palette.ink2, fontWeight = FontWeight.SemiBold,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
+                )
+                Spacer(Modifier.width(8.dp))
+                IconChip("☆", stringResource(R.string.saved_title), onSaved)
             }
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.app_short), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Palette.ink, modifier = Modifier.weight(1f))
-            Text("🔥 ${ui?.streak ?: 0}", fontSize = 14.sp, color = Palette.ink2, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.width(10.dp))
-            IconChip("⌕", stringResource(R.string.search)) { searching = true }
-            Spacer(Modifier.width(6.dp))
-            IconChip("☆", stringResource(R.string.saved_title), onSaved)
-            Spacer(Modifier.width(6.dp))
-            IconChip("⚙", stringResource(R.string.settings_title), onSettings)
+            // zoomed past the drawing's black margin, or the words get too small at this size
+            Image(
+                painterResource(R.drawable.logo_mark), contentDescription = null,
+                Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).graphicsLayer { scaleX = 1.25f; scaleY = 1.25f },
+            )
+            Row(Modifier.align(Alignment.CenterEnd).fillMaxWidth(0.5f).padding(start = 28.dp), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                IconChip("⌕", stringResource(R.string.search)) { searching = true }
+                Spacer(Modifier.width(6.dp))
+                IconChip("⚙", stringResource(R.string.settings_title), onSettings)
+            }
         }
         val u = ui ?: return@Column
 
@@ -106,7 +117,7 @@ fun HomeScreen(
                     Text(stringResource(R.string.essential_progress, u.essentialDone, u.essentialTotal), fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
                     Text(stringResource(R.string.essential_groups), color = Palette.ink2, fontSize = 14.sp)
                     Spacer(Modifier.height(10.dp))
-                    ProgressBar(listOf((u.essentialDone.toFloat() / u.essentialTotal.coerceAtLeast(1)) to Palette.accent))
+                    ProgressBar(listOf((u.essentialDone.toFloat() / u.essentialTotal.coerceAtLeast(1)) to Palette.accentText))
                     Spacer(Modifier.height(16.dp))
                     if (u.essentialDone >= u.essentialTotal) {
                         Text(stringResource(R.string.essential_done), color = Palette.accent2, fontWeight = FontWeight.SemiBold)
@@ -174,26 +185,41 @@ fun HomeScreen(
                     Text(stringResource(R.string.weak_signs), fontWeight = FontWeight.SemiBold, color = Palette.ink)
                     Text(pluralStringResource(R.plurals.cards_count, u.weakIds.size, u.weakIds.size), fontSize = 13.sp, color = Palette.ink3)
                 }
-                Text(stringResource(R.string.practice), color = Palette.accent, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.practice), color = Palette.accentText, fontWeight = FontWeight.SemiBold)
             }
         }
 
-        // the must-know signs come from every deck, so decks cannot be picked there (QA Q02);
-        // the last picked deck stays on, and the hint says so (QA Q30)
-        val pickable = u.mode != StudyMode.ESSENTIAL
-        val hint = when {
-            !pickable -> R.string.decks_hint_essential
-            u.decks.count { it.selected } == 1 -> R.string.decks_hint_min
-            else -> R.string.decks_hint
-        }
-        SectionTitle(stringResource(R.string.decks), stringResource(hint))
-        u.decks.chunked(2).forEach { pair ->
-            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                pair.forEach { row -> DeckTile(row.copy(selected = row.selected && pickable), lang, Modifier.weight(1f), onClick = if (pickable) ({ vm.toggleDeck(row.deck.id) }) else null) }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
+        // the must-know signs come from every deck, so there is nothing to pick there (QA Q02)
+        if (u.mode != StudyMode.ESSENTIAL) {
+            Box(
+                Modifier.fillMaxWidth().padding(top = 12.dp).height(52.dp).clip(RoundedCornerShape(Radius.medium)).background(Palette.surface)
+                    .clickable { picking = true },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(stringResource(R.string.choose_categories, u.decks.count { it.selected }, u.decks.size), color = Palette.ink, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
             }
         }
         Spacer(Modifier.height(24.dp))
+    }
+
+    val sheet = ui
+    if (picking && sheet != null) {
+        ModalBottomSheet(onDismissRequest = { picking = false }, containerColor = Palette.bg, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+            Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
+                // the last picked deck stays on, and the hint says so (QA Q30)
+                val hint = if (sheet.decks.count { it.selected } == 1) R.string.decks_hint_min else R.string.decks_hint
+                Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.Bottom) {
+                    Text(stringResource(R.string.decks), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Palette.ink, modifier = Modifier.weight(1f))
+                    Text(stringResource(hint), fontSize = 13.sp, color = Palette.ink3)
+                }
+                sheet.decks.chunked(2).forEach { pair ->
+                    Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        pair.forEach { row -> DeckTile(row, lang, Modifier.weight(1f)) { vm.toggleDeck(row.deck.id) } }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
+        }
     }
 
     if (searching) {
@@ -206,7 +232,7 @@ fun HomeScreen(
                     Column(Modifier.verticalScroll(rememberScrollState())) {
                         MeaningBlock(o, lang) { k -> onPlay(o, k) } // was empty: the play buttons did nothing (QA Q13)
                         Spacer(Modifier.height(12.dp))
-                        Text("← " + stringResource(R.string.back), color = Palette.accent, modifier = Modifier.clickable { open = null }.padding(8.dp))
+                        Text("← " + stringResource(R.string.back), color = Palette.accentText, modifier = Modifier.clickable { open = null }.padding(8.dp))
                     }
                 } else {
                     OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), placeholder = { Text(stringResource(R.string.search_hint)) }, singleLine = true)
@@ -223,21 +249,21 @@ fun HomeScreen(
 }
 
 @Composable
-private fun DeckTile(row: DeckRow, lang: String, modifier: Modifier, onClick: (() -> Unit)?) {
+private fun DeckTile(row: DeckRow, lang: String, modifier: Modifier, onClick: () -> Unit) {
     val p = row.progress
     val total = p.total.coerceAtLeast(1).toFloat()
     Column(
         modifier.clip(RoundedCornerShape(20.dp)).background(Palette.surface)
-            .border(if (row.selected) 2.dp else 0.dp, if (row.selected) Palette.accent else Color.Transparent, RoundedCornerShape(20.dp))
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(14.dp),
+            .border(if (row.selected) 2.dp else 0.dp, if (row.selected) Palette.accentText else Color.Transparent, RoundedCornerShape(20.dp))
+            .clickable(onClick = onClick).padding(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(row.deck.title.get(lang) ?: row.deck.id, fontWeight = FontWeight.SemiBold, color = Palette.ink, fontSize = 15.sp, modifier = Modifier.weight(1f))
-            Text(if (row.selected) "✓" else "", color = Palette.accent, fontWeight = FontWeight.Bold)
+            Text(if (row.selected) "✓" else "", color = Palette.accentText, fontWeight = FontWeight.Bold)
         }
         Text(row.deck.ko, fontSize = 12.sp, color = Palette.ink3)
         Spacer(Modifier.height(10.dp))
-        ProgressBar(listOf(p.mastered / total to Palette.know, p.learned / total to Palette.learned, p.learning / total to Palette.learning))
+        ProgressBar(listOf(p.mastered / total to Palette.mastered, p.learned / total to Palette.learned, p.learning / total to Palette.learning))
         Spacer(Modifier.height(6.dp))
         Text(stringResource(R.string.deck_counts, p.mastered + p.learned, p.total), fontSize = 12.sp, color = Palette.ink3)
     }

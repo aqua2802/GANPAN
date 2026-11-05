@@ -41,9 +41,9 @@ class ModePlanner(private val random: Random = Random.Default) {
         TripRange.ALL -> true
     }
 
-    /** a new card the trip plan may use: in the range, in a picked deck and at a picked level (QA Q02) */
+    /** a new card the trip plan may use: in the range and in a picked deck (QA Q02) */
     private fun tripCard(card: Card, settings: Settings, decks: Set<String>) =
-        inRange(card, settings.tripRange) && card.deckId in decks && card.difficulty in settings.difficulties
+        inRange(card, settings.tripRange) && card.deckId in decks
 
     fun tripPlan(content: Content, states: Map<String, CardState>, settings: Settings, today: LocalDate): TripPlan? {
         val trip = settings.tripDate ?: return null
@@ -66,7 +66,7 @@ class ModePlanner(private val random: Random = Random.Default) {
             if (tier == Priority.CORE && settings.tripRange == TripRange.ESSENTIAL) break
             if (tier == Priority.GENERAL && settings.tripRange != TripRange.ALL) break
             val byDeck = decks.map { d ->
-                ArrayDeque(content.cardsIn(d).filter { it.priority == tier && it.id !in states && it.difficulty in settings.difficulties }.sortedWith(compareBy({ it.difficulty }, { it.order })).map { it.id })
+                ArrayDeque(content.cardsIn(d).filter { it.priority == tier && it.id !in states }.sortedWith(compareBy({ it.difficulty }, { it.order })).map { it.id })
             }
             while (out.size < n && byDeck.any { it.isNotEmpty() }) for (q in byDeck) if (q.isNotEmpty() && out.size < n) out += q.removeFirst()
         }

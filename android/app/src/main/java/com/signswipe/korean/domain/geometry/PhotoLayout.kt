@@ -41,7 +41,7 @@ object PhotoLayout {
     const val FRAME_W = 810.0
     const val FRAME_H_3_4 = 1080.0
     const val MARK_PAD = 10.0
-    const val MARK_BLUE = 4.0
+    const val MARK_INNER = 4.0
     const val MARK_WHITE = 8.0
     private const val EDGE = 24.0
 

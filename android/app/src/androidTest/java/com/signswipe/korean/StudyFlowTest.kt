@@ -85,7 +85,7 @@ class StudyFlowTest {
      * in real time: Compose's virtual-clock swipe() under-counted a 750 px upward drag as 460 px on the S25+,
      * while a real adb swipe of the same length read 717 px (2026-10-21).
      */
-    private fun drag(dx: Float, dyDp: Float = 0f) {
+    private fun drag(dx: Float, dyDp: Float = 0f, whileHeld: () -> Unit = {}) {
         val b = topCard().fetchSemanticsNode().boundsInWindow
         val inst = InstrumentationRegistry.getInstrumentation()
         val density = inst.targetContext.resources.displayMetrics.density
@@ -105,6 +105,7 @@ class StudyFlowTest {
             SystemClock.sleep(20)
             send(MotionEvent.ACTION_MOVE, sx + (ex - sx) * i / steps, sy + (ey - sy) * i / steps)
         }
+        whileHeld()
         send(MotionEvent.ACTION_UP, ex, ey)
     }
 
@@ -127,6 +128,19 @@ class StudyFlowTest {
         compose.onAllNodes(hasText("0/10")).assertCountEquals(1)
         // on the waiting back, dragging right is "next"
         drag(0.45f)
+        waitForCount("1/10")
+    }
+
+    @Test fun dragRightOnPeekedBackKnowsNotDontKnow() {
+        startStudy()
+        compose.onNodeWithText("뜻 보기").performClick()
+        compose.waitForIdle()
+        // the flip must not mirror the gesture: right stays "know" on the back
+        drag(0.45f, whileHeld = {
+            compose.waitForIdle()
+            compose.onNodeWithText("✓ KNOW").assertExists()
+            compose.onNodeWithText("✕ DON'T KNOW").assertDoesNotExistSafe()
+        })
         waitForCount("1/10")
     }
 

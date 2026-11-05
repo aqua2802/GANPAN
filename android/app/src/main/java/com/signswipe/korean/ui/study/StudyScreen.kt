@@ -116,7 +116,7 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, content: 
             LinearProgressIndicator(
                 progress = { u.progress },
                 modifier = Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(99.dp)),
-                color = Palette.accent,
+                color = Palette.accentText,
                 trackColor = Palette.sunken,
             )
             Spacer(Modifier.width(14.dp))
@@ -129,12 +129,12 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, content: 
             val chipCard = vm.card(s.knownChip)
             val n = notice
             if (n != null) {
-                Surface(shape = RoundedCornerShape(99.dp), color = Palette.ink, contentColor = Color.White, modifier = Modifier.align(Alignment.Center)) {
+                Surface(shape = RoundedCornerShape(99.dp), color = Palette.ink, contentColor = Palette.bg, modifier = Modifier.align(Alignment.Center)) {
                     Text(stringResource(n), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), fontSize = 14.sp)
                 }
             } else if (chipCard != null) {
                 Surface(
-                    shape = RoundedCornerShape(99.dp), color = Palette.ink, contentColor = Color.White,
+                    shape = RoundedCornerShape(99.dp), color = Palette.ink, contentColor = Palette.bg,
                     modifier = Modifier.align(Alignment.Center).clickable { sheetCard = chipCard; vm.dismissChip() },
                 ) { Text(stringResource(R.string.chip_show_meaning, chipCard.ko), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), fontSize = 14.sp) }
             }
@@ -191,7 +191,7 @@ fun StudyScreen(vm: StudyViewModel, images: ImageLoader, lang: String, content: 
                 if (s.awaiting || s.flipped) fly = FlyRequest(Fly.LEFT, s.current ?: "") else { buzz(); vm.dontKnow() }
             }
             val asking = vm.question() != null && !s.awaiting
-            RoundButton("✓", stringResource(R.string.know), enabled = active && !asking, size = 64, color = Palette.know) {
+            RoundButton("✓", stringResource(R.string.know), enabled = active && !asking, size = 64, color = Palette.accentText) {
                 if (s.awaiting) vm.next() else fly = FlyRequest(Fly.RIGHT, s.current ?: "")
             }
             val saved = s.current != null && s.current in s.bookmarks
@@ -244,24 +244,7 @@ private fun TopCard(
         val dy = offset.value.y
         Box(
             Modifier.fillMaxSize()
-                .offset { IntOffset(dx.roundToInt(), dy.roundToInt()) }
-                .graphicsLayer {
-                    rotationZ = (dx / w) * 12f
-                    rotationY = rotation
-                    cameraDistance = 14f * density.density
-                }
-                .shadow(10.dp, RoundedCornerShape(Radius.large))
-                .clip(RoundedCornerShape(Radius.large))
-                .background(Palette.surface)
-                .semantics {
-                    contentDescription = card.ko
-                    customActions = listOf(
-                        CustomAccessibilityAction(knowLabel) { judge(Fly.RIGHT); true },
-                        CustomAccessibilityAction(dontLabel) { judge(Fly.LEFT); true },
-                        CustomAccessibilityAction(peekLabel) { onPeek(); true },
-                        CustomAccessibilityAction(saveLabel) { onBookmark(); true },
-                    )
-                }
+                // outside the flip layer: inside it, rotationY = 180 mirrors x and the back swipes backwards
                 .pointerInput(card.id, s.awaiting, s.flipped, question) {
                     if (question != null && !s.awaiting) return@pointerInput // questions are answered by tapping, not swiping
                     val tracker = VelocityTracker()
@@ -271,7 +254,7 @@ private fun TopCard(
                         onDrag = { change, drag ->
                             change.consume()
                             acc += drag
-                            tracker.addPosition(change.uptimeMillis, change.position + acc)
+                            tracker.addPosition(change.uptimeMillis, change.position)
                             val target = acc
                             scope.launch { offset.snapTo(target) }
                         },
@@ -290,6 +273,24 @@ private fun TopCard(
                         },
                         onDragCancel = { scope.launch { springBack() } },
                     )
+                }
+                .offset { IntOffset(dx.roundToInt(), dy.roundToInt()) }
+                .graphicsLayer {
+                    rotationZ = (dx / w) * 12f
+                    rotationY = rotation
+                    cameraDistance = 14f * density.density
+                }
+                .shadow(10.dp, RoundedCornerShape(Radius.large))
+                .clip(RoundedCornerShape(Radius.large))
+                .background(Palette.surface)
+                .semantics {
+                    contentDescription = card.ko
+                    customActions = listOf(
+                        CustomAccessibilityAction(knowLabel) { judge(Fly.RIGHT); true },
+                        CustomAccessibilityAction(dontLabel) { judge(Fly.LEFT); true },
+                        CustomAccessibilityAction(peekLabel) { onPeek(); true },
+                        CustomAccessibilityAction(saveLabel) { onBookmark(); true },
+                    )
                 },
         ) {
             if (rotation <= 90f) {
@@ -302,9 +303,12 @@ private fun TopCard(
             }
             // drag stamps (text and symbol, never colour alone)
             val p = (abs(dx) / (w * 0.3f)).coerceIn(0f, 1f)
-            if (dx > 8) Stamp("✓ ${knowLabel.uppercase()}", Palette.know, p, Alignment.TopStart)
-            if (dx < -8) Stamp("✕ ${dontLabel.uppercase()}", Palette.dont, p, Alignment.TopEnd)
-            if (dy < -8 && abs(dy) > abs(dx)) Stamp("☆ ${saveLabel.uppercase()}", Palette.accent, (-dy / with(density) { 140.dp.toPx() }).coerceIn(0f, 1f), Alignment.BottomCenter)
+            // on the back the stamps counter-rotate like the back itself, or they read mirrored
+            Box(Modifier.fillMaxSize().graphicsLayer { rotationY = if (rotation > 90f) 180f else 0f }) {
+                if (dx > 8) Stamp("✓ ${knowLabel.uppercase()}", Palette.know, p, Alignment.TopStart)
+                if (dx < -8) Stamp("✕ ${dontLabel.uppercase()}", Palette.dontFill, p, Alignment.TopEnd)
+                if (dy < -8 && abs(dy) > abs(dx)) Stamp("☆ ${saveLabel.uppercase()}", Palette.accent, (-dy / with(density) { 140.dp.toPx() }).coerceIn(0f, 1f), Alignment.BottomCenter)
+            }
         }
     }
 }
@@ -324,7 +328,7 @@ private fun CardFront(card: Card, bmp: androidx.compose.ui.graphics.ImageBitmap?
         SignPhoto(card, bmp, PhotoFrame.Front, Modifier.fillMaxSize())
         if (ui.session.isRedo) {
             Text(
-                stringResource(R.string.review_tag), color = Palette.ink2, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                stringResource(R.string.review_tag), color = Palette.onPhotoTag, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.align(Alignment.TopStart).padding(14.dp).background(Color.White.copy(alpha = .9f), RoundedCornerShape(99.dp)).padding(horizontal = 10.dp, vertical = 4.dp),
             )
         }
@@ -361,7 +365,7 @@ private fun CardBack(
         if (awaiting) {
             Button(
                 onClick = onNext, modifier = Modifier.fillMaxWidth().padding(16.dp).height(52.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Palette.accent), shape = RoundedCornerShape(Radius.medium),
+                colors = ButtonDefaults.buttonColors(containerColor = Palette.accent, contentColor = Color.White), shape = RoundedCornerShape(Radius.medium),
             ) { Text(stringResource(R.string.next), fontWeight = FontWeight.SemiBold) }
         }
     }
@@ -375,7 +379,7 @@ fun MeaningBlock(card: Card, lang: String, onPlay: (AudioKind) -> Unit) {
             Text(card.ko, fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
             Text(card.pronunciation(lang), fontSize = 15.sp, color = Palette.ink3)
         }
-        RoundButton("🔊", stringResource(R.string.play_word), size = 44, color = Palette.accent) { onPlay(AudioKind.WORD) }
+        RoundButton("🔊", stringResource(R.string.play_word), size = 44, color = Palette.accentText) { onPlay(AudioKind.WORD) }
     }
     Spacer(Modifier.height(8.dp))
     Text(card.meaning.get(lang) ?: "", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = Palette.ink)
@@ -418,14 +422,14 @@ private fun MeaningSheet(card: Card, lang: String, onPlay: (AudioKind) -> Unit, 
 @Composable
 private fun RedoPrompt(count: Int, onStart: () -> Unit, onLater: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(stringResource(R.string.redo_badge), color = Palette.accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text(stringResource(R.string.redo_badge), color = Palette.accentText, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         Spacer(Modifier.height(8.dp))
         Text(stringResource(R.string.redo_title, count), fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
         Spacer(Modifier.height(10.dp))
         Text(stringResource(R.string.redo_body), color = Palette.ink2, fontSize = 15.sp)
         Spacer(Modifier.height(24.dp))
         Button(onClick = onStart, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(Radius.medium),
-            colors = ButtonDefaults.buttonColors(containerColor = Palette.accent)) { Text(stringResource(R.string.redo_start), fontWeight = FontWeight.SemiBold) }
+            colors = ButtonDefaults.buttonColors(containerColor = Palette.accent, contentColor = Color.White)) { Text(stringResource(R.string.redo_start), fontWeight = FontWeight.SemiBold) }
         TextButton(onClick = onLater) { Text(stringResource(R.string.redo_later), color = Palette.ink3) }
     }
 }
@@ -433,7 +437,7 @@ private fun RedoPrompt(count: Int, onStart: () -> Unit, onLater: () -> Unit) {
 @Composable
 fun RoundButton(symbol: String, label: String, enabled: Boolean = true, size: Int = 40, color: Color = Palette.ink, onClick: () -> Unit) {
     Box(
-        Modifier.size(size.dp).shadow(if (size >= 56) 6.dp else 2.dp, CircleShape).clip(CircleShape).background(Color.White)
+        Modifier.size(size.dp).shadow(if (size >= 56) 6.dp else 2.dp, CircleShape).clip(CircleShape).background(Palette.control)
             .clickable(enabled = enabled, onClick = onClick).semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {

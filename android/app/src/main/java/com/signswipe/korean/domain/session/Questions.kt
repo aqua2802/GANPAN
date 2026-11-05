@@ -2,19 +2,20 @@ package com.signswipe.korean.domain.session
 
 import com.signswipe.korean.domain.model.Card
 import com.signswipe.korean.domain.model.Content
+import com.signswipe.korean.domain.model.Settings
 import kotlin.random.Random
 
-/** Question formats for levels 2 and 3 (SRS FR-LV-01~03, D-33). Level 1 is the plain swipe card. */
+/** The question formats of the Expert difficulty, besides the plain swipe card (SRS FR-LV-01~03, D-45). */
 sealed interface Question {
     val cardId: String
 
-    /** sign → pick its meaning out of four (level 2a) */
+    /** sign → pick its meaning out of four */
     data class MeaningChoice(override val cardId: String, val options: List<String>) : Question
 
-    /** meaning → pick the matching sign photo out of four (level 2b) */
+    /** meaning → pick the matching sign photo out of four */
     data class SignChoice(override val cardId: String, val options: List<String>) : Question
 
-    /** word hidden on the sign; tap syllable tiles in order (level 3, no keyboard needed) */
+    /** word hidden on the sign; tap syllable tiles in order (no keyboard needed) */
     data class Tiles(override val cardId: String, val answer: List<String>, val tiles: List<String>) : Question
 }
 
@@ -25,16 +26,32 @@ object Questions {
     /** syllables of a word, spaces dropped ("나가는 곳" → 나 가 는 곳) */
     fun syllables(word: String): List<String> = word.filter { !it.isWhitespace() }.map { it.toString() }
 
+    enum class Format { SWIPE, CHOICE, TILES }
+
     /**
-     * The question for [card]. Cards seen for the first time are always swiped (null), whatever the level (FR-LV-01).
-     * [index] alternates the two level-2 formats; [random] is injected so tests are repeatable.
+     * Every run of three cards holds one of each format in its own random order, so the three stay about even
+     * within a session while no two sessions look the same. [seed] changes per session.
      */
-    fun forCard(card: Card, content: Content, level: Int, firstTime: Boolean, index: Int, lang: String, random: Random): Question? {
-        if (firstTime || level <= 1) return null
-        return when (level) {
-            2 -> if (index % 2 == 0) meaningChoice(card, content, lang, random) else signChoice(card, content, lang, random)
-            else -> tiles(card, content, random)
+    fun expertFormat(index: Int, seed: Int): Format = Format.entries.shuffled(Random(seed + index / 3))[index % 3]
+
+    /**
+     * The question for [card], or null for a swipe. Beginner is always a swipe, and so is a card seen for the first
+     * time, whatever the difficulty (FR-LV-01). [seed] mixes the formats; [random] builds the question.
+     */
+    fun forCard(card: Card, content: Content, level: Int, firstTime: Boolean, index: Int, lang: String, seed: Int, random: Random): Question? {
+        if (firstTime || level < Settings.LEVEL_EXPERT) return null
+        return when (expertFormat(index, seed)) {
+            Format.SWIPE -> null
+            Format.CHOICE -> if ((index / 3) % 2 == 0) meaningChoice(card, content, lang, random) else signChoice(card, content, lang, random)
+            Format.TILES -> tiles(card, content, random)
         }
+    }
+
+    /** the number saved with a review for the format answered (1 swipe, 2 choice, 3 tiles), the same as in older records */
+    fun reviewLevel(q: Question?): Int = when (q) {
+        null -> 1
+        is Question.MeaningChoice, is Question.SignChoice -> 2
+        is Question.Tiles -> 3
     }
 
     /** distractors: same deck first, never a card with the same word or meaning (FR-LV-02) */
@@ -75,12 +92,12 @@ sealed interface LevelOffer {
 
 object LevelOffers {
     const val BATCH = 10
-    const val UP_RATIO = 0.9
+    const val UP_PERCENT = 90
     const val DOWN_RATIO = 0.6
 
     /**
-     * 9 or more of 10 first answers right → offer the next level, unless the user said "later" to it before.
-     * Under 60% → ask once whether to go back a level. Never changes the level by itself.
+     * A batch of 10 or more with 90% of the first answers right, in any study mode → offer Expert, unless the user
+     * said "later" to it before. Under 60% on Expert → ask once ever whether to go back. Never changes the difficulty by itself.
      */
     fun after(s: SessionState, level: Int, declined: Set<Int>): LevelOffer? {
         val firsts = s.results.filter { it.firstInSession && it.round == 1 }
@@ -88,8 +105,8 @@ object LevelOffers {
         val ok = firsts.count { it.rating == com.signswipe.korean.domain.model.Rating.GOOD }
         val ratio = ok.toDouble() / firsts.size
         return when {
-            level < 3 && firsts.size >= BATCH && ok >= Math.ceil(BATCH * UP_RATIO) && (level + 1) !in declined -> LevelOffer.Up(level + 1, ok, firsts.size)
-            level > 1 && firsts.size >= 5 && ratio < DOWN_RATIO -> LevelOffer.Down(level - 1)
+            level < Settings.LEVEL_EXPERT && firsts.size >= BATCH && ok * 100 >= firsts.size * UP_PERCENT && Settings.LEVEL_EXPERT !in declined -> LevelOffer.Up(Settings.LEVEL_EXPERT, ok, firsts.size)
+            level >= Settings.LEVEL_EXPERT && firsts.size >= 5 && ratio < DOWN_RATIO && Settings.LEVEL_BEGINNER !in declined -> LevelOffer.Down(Settings.LEVEL_BEGINNER)
             else -> null
         }
     }

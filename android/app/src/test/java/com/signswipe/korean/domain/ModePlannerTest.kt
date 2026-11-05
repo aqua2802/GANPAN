@@ -94,15 +94,11 @@ class ModePlannerTest {
         assertTrue(tp.tooMany)
     }
 
-    @Test fun tripModeUsesOnlyThePickedDecksAndLevels() { // QA Q02
+    @Test fun tripModeUsesOnlyThePickedDecks() { // QA Q02
         val s = Settings(studyMode = StudyMode.TRIP, tripDate = DAY0.plusDays(1), tripRange = TripRange.ALL, selectedDecks = setOf("a"))
         val plan = p.batch(content, emptyMap(), s, DAY0)
         assertTrue(plan.cardIds.isNotEmpty() && plan.cardIds.all { it.startsWith("a") })
         assertEquals(12, p.tripPlan(content, emptyMap(), s, DAY0)!!.remaining)
-        val hard = Content(decks, listOf(card("e1", "a", 1, difficulty = 1), card("h1", "a", 2, difficulty = 3)))
-        val easyOnly = s.copy(difficulties = setOf(1))
-        assertEquals(listOf("e1"), p.batch(hard, emptyMap(), easyOnly, DAY0).cardIds)
-        assertEquals(1, p.tripPlan(hard, emptyMap(), easyOnly, DAY0)!!.remaining)
     }
 
     @Test fun tripPaceNeverExceedsWhatIsLeft() { // QA Q03: was "22 a day, 17 to go"
