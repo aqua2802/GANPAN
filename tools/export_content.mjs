@@ -85,7 +85,7 @@ for (const c of cards) {
     ko: c.ko, romanization: c.rom, reading: reading(j.kana), meaning: lang(c.en, j.meaning), tags: c.tags || [],
     exampleKo: c.exk, example: lang(c.exe, j.example), tip: c.tip ? lang(c.tip, j.tip) : null,
     sign: g ? { ko: g[0], romanization: g[1], reading: reading(j.sign?.kana), meaning: lang(g[2], j.sign?.meaning) } : null,
-    image: { path: img, w, h, quads: [quadOf(p)] },
+    image: { path: img, w, h, quads: p.quads || [quadOf(p)] },
     credit: isPrivate ? { author: null, license: null, url: p.page || null, private: true }
       : { author: p.author, license: p.license, url: p.page, private: false },
     audio: { word: `audio/${c.id}_word.mp3`, example: `audio/${c.id}_ex.mp3` },
