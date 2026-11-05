@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SignSwipe Korean · Green Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Nanum+Myeongjo:wght@800&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f3faf6; --surface:#ffffff; --sunken:#e2f2e8; --ink:#0b2e1f; --ink-2:#46624f; --ink-3:#8aa596;
+  --line:rgba(11,46,31,.08); --line-2:rgba(11,46,31,.14); --tabbar:rgba(243,250,246,.9);
+  --accent:#15803d; --accent-2:#166534; --accent-soft:#e6f5ec; --know:#166534; --learned:#5bbf86; --learning:#c3e8d1; --dont:#e5484d; --save:#15803d;
+  --r-lg:28px;
+  --shadow-1:0 1px 2px rgba(11,46,31,.07),0 1px 1px rgba(11,46,31,.04);
+  --shadow-2:0 14px 34px -10px rgba(14,92,50,.28),0 2px 6px rgba(11,46,31,.06);
+  --font:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#0a2418;font-family:var(--font);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:56px;overflow:hidden;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;letter-spacing:inherit}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.side{color:#bdbab4;max-width:290px;font-size:14px;line-height:1.6}
+.side h1{font-size:24px;margin:10px 0 6px;color:#fff;font-weight:700;letter-spacing:-.02em}
+.side .tag{display:inline-block;border:1px solid #444;color:#ddd;font-weight:600;font-size:11px;padding:3px 9px;border-radius:99px;letter-spacing:.08em}
+.side kbd{background:#2a2a2a;border:1px solid #3a3a3a;border-radius:6px;padding:1px 6px;font-size:12px;color:#fff;font-family:inherit}
+.side ul{padding-left:0;list-style:none;margin:14px 0}
+.side li{margin:6px 0}
+.side .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.side .jump button{background:#262626;color:#eee;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:600}
+.side .jump button:hover{background:#333}
+.side .note{font-size:12px;color:#7d7a75}
+
+.phone{width:390px;height:844px;background:var(--bg);border-radius:52px;position:relative;overflow:hidden;box-shadow:0 0 0 10px #0b0b0b,0 0 0 11px #2c2c2c,0 50px 100px -20px rgba(0,0,0,.6)}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;background:#000;border-radius:20px;z-index:50}
+.statusbar{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 32px 8px 36px;font-size:15px;font-weight:600;position:relative;z-index:40}
+.statusbar .sys{display:flex;gap:6px;align-items:center}
+@media (max-width:820px){
+  body{background:var(--bg);display:block;overflow:auto}
+  .side{display:none}
+  .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
+  .island,.statusbar{display:none}
+}
+.screen{position:absolute;inset:54px 0 0 0;display:none;flex-direction:column}
+@media (max-width:820px){.screen{inset:0}}
+.screen.active{display:flex;animation:enter .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scroll{flex:1;overflow-y:auto;padding:8px 24px 44px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.title{font-size:30px;font-weight:700;letter-spacing:-.035em;line-height:1.15;margin:6px 0 8px}
+.section{display:flex;justify-content:space-between;align-items:baseline;margin:40px 0 16px}
+.section h2{font-size:17px;font-weight:700;margin:0;letter-spacing:-.02em}
+.section span{font-size:13px;color:var(--ink-3)}
+.body{color:var(--ink-2);font-size:15px;line-height:1.55;margin:0}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border-radius:16px;font-weight:600;font-size:16px;background:var(--ink);color:#fff;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.accent{background:var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.textbtn{color:var(--ink-3);font-size:14px;font-weight:500;padding:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;background:var(--sunken);font-size:12px;font-weight:600;color:var(--ink-2)}
+.toast{position:absolute;left:50%;bottom:116px;transform:translate(-50%,12px);background:rgba(17,17,17,.92);backdrop-filter:blur(8px);color:#fff;padding:11px 16px;border-radius:14px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:90;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.ob-top{display:flex;align-items:center;gap:14px;padding:6px 20px 0}
+.dots{display:flex;gap:6px;flex:1}
+.dots i{height:4px;flex:1;border-radius:9px;background:var(--line-2);transition:background .3s}
+.dots i.on{background:var(--accent)}
+.ob-step{display:none;flex-direction:column;flex:1;padding:10px 20px 24px}
+.ob-step.on{display:flex;animation:enter .3s ease}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.02em}
+.brand .mark{width:32px;height:32px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Black Han Sans";font-size:17px}
+.hero{position:relative;height:330px;margin:18px 0 6px}
+.hero .mini{position:absolute;width:176px;height:240px;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-2);background:#000}
+.hero .mini svg{width:100%;height:100%;display:block}
+.opt{display:flex;align-items:center;gap:12px;padding:0 16px;height:58px;border-radius:16px;margin-bottom:8px;background:var(--surface);width:100%;text-align:left;font-size:16px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.opt .code{width:30px;height:30px;border-radius:9px;background:var(--sunken);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-2)}
+.opt.sel{box-shadow:inset 0 0 0 2px var(--accent)}
+.opt .soon{margin-left:auto;font-size:12px;font-weight:600;color:var(--ink-3)}
+.opt[disabled]{opacity:.5}
+.read-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 14px}
+.read-row .mini{border-radius:16px;overflow:hidden;aspect-ratio:3/4;box-shadow:var(--shadow-1)}
+.read-row svg{width:100%;height:100%;display:block}
+.note-box{background:var(--surface);padding:14px 16px;border-radius:16px;font-size:14px;line-height:1.5;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.date-input{width:100%;height:56px;border:0;border-radius:16px;padding:0 16px;font:inherit;font-size:17px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);margin-top:20px}
+.goal{margin-top:12px;padding:18px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.goal .n{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.goal .n small{font-size:15px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em;margin-left:4px}
+.spacer{flex:1}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 10px}
+.streak{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;height:34px;padding:0 12px;border-radius:99px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.streak svg{color:var(--accent);width:18px;height:18px}
+.today{background:linear-gradient(150deg,#22a05a,#137a3e);color:#fff;border-radius:var(--r-lg);padding:28px 24px 24px;box-shadow:0 18px 36px -14px rgba(19,122,62,.5);position:relative;overflow:hidden}
+.today .stack{position:absolute;right:0;top:0;width:170px;height:170px}
+.today .stack .mini{position:absolute;width:88px;height:118px;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.today .stack svg{width:100%;height:100%;display:block}
+.today .eyebrow{color:rgba(255,255,255,.72)}
+.today .sub{color:rgba(255,255,255,.82);font-size:15px;margin:2px 0 26px}
+.today .btn{background:#fff;color:var(--accent-2)}
+.today .big{font-size:42px;font-weight:700;letter-spacing:-.045em;margin:4px 0 2px;line-height:1.05}
+.today .meta{display:flex;gap:20px;margin:14px 0 20px;font-size:13px;color:#9a9a9a}
+.today .meta b{display:block;color:#fff;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.trip{display:flex;align-items:center;gap:10px;margin-top:10px;padding:14px 16px;background:var(--surface);border-radius:16px;font-size:14px;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.trip b{color:var(--ink)}
+.seg{display:flex;background:var(--sunken);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;height:34px;border-radius:9px;font-weight:600;font-size:13px;color:var(--ink-3);transition:.2s}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+.legend{display:flex;gap:12px;font-size:11.5px;color:var(--ink-3);margin:-2px 0 12px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.deck{background:var(--surface);border-radius:20px;overflow:hidden;text-align:left;position:relative;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,transform .12s}
+.deck:active{transform:scale(.98)}
+.deck.sel{box-shadow:inset 0 0 0 2px var(--accent)}
+.deck .thumb{height:96px;overflow:hidden;background:#000}
+.deck .thumb svg{width:100%;height:100%;display:block}
+.deck .body{padding:14px 16px 16px}
+.deck .name{font-weight:700;font-size:15px;letter-spacing:-.02em}
+.deck .meta{font-size:12px;color:var(--ink-3);margin-top:2px}
+.deck .bar{display:flex;height:4px;border-radius:9px;overflow:hidden;background:var(--sunken);margin-top:10px}
+.bar .m{background:var(--know)} .bar .l{background:var(--learned)} .bar .g{background:var(--learning)}
+.deck .badge{position:absolute;top:10px;right:10px;height:24px;padding:0 9px;display:flex;align-items:center;gap:4px;border-radius:99px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:600}
+.deck .badge svg{width:12px;height:12px}
+.deck .check{position:absolute;top:10px;left:10px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--ink);display:none;place-items:center;box-shadow:var(--shadow-1)}
+.deck .check svg{width:14px;height:14px;stroke-width:2.6}
+.deck.sel .check{display:grid}
+.search{display:flex;align-items:center;gap:10px;height:48px;border-radius:14px;padding:0 14px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-3)}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:15px;background:none;color:var(--ink)}
+
+.tabbar{display:flex;border-top:1px solid var(--line);background:var(--tabbar);backdrop-filter:blur(16px);padding:8px 12px 28px}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--ink-3);transition:color .2s}
+.tabbar button.on{color:var(--ink)}
+.tabbar svg{width:23px;height:23px}
+
+.study-top{display:flex;align-items:center;gap:14px;padding:4px 18px 0}
+.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.progress{flex:1;height:6px;background:var(--sunken);border-radius:9px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;border-radius:9px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.count{font-size:13px;font-weight:600;color:var(--ink-3);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.stage{flex:1;position:relative;margin:14px 18px 0;perspective:1400px}
+.card{position:absolute;inset:0;touch-action:none;user-select:none;will-change:transform}
+.card.behind{transform:scale(.95) translateY(14px);opacity:.9}
+.card.anim{transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--r-lg);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);box-shadow:var(--shadow-2)}
+.front{background:#000}
+.front svg.sign{width:100%;height:100%;display:block}
+/* the outline appears only once the photo is drawn, so it never floats over an empty card */
+svg.sign .hlw,svg.sign .hlr{opacity:0}
+svg.sign.ready .hlw,svg.sign.ready .hlr{opacity:1}
+.front .chips{position:absolute;left:14px;right:14px;top:14px;display:flex;justify-content:space-between}
+.glass{height:28px;padding:0 11px;display:inline-flex;align-items:center;border-radius:99px;background:rgba(17,17,17,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:12px;font-weight:600}
+.glass.new{background:var(--accent)}
+.front .hint{position:absolute;left:0;right:0;bottom:0;padding:56px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:14px;font-weight:500;text-align:center}
+.stamp{position:absolute;top:70px;height:46px;padding:0 16px;display:flex;align-items:center;gap:8px;border-radius:14px;font-weight:700;font-size:20px;opacity:0;pointer-events:none;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.stamp svg{width:22px;height:22px;stroke-width:2.6}
+.stamp.know{left:18px;background:var(--know);transform:rotate(-8deg)}
+.stamp.dont{right:18px;background:var(--dont);transform:rotate(8deg)}
+.stamp.save{left:50%;top:auto;bottom:96px;transform:translateX(-50%);background:var(--save)}
+.hlr,.hlw{display:none}
+.front .hlr,.front .hlw{display:block}
+.back .hlr,.back .hlw{display:block}
+@keyframes pulse{50%{stroke-opacity:.25}}
+.back{transform:rotateY(180deg);display:flex;flex-direction:column}
+.back .photo{position:relative;aspect-ratio:2/1;flex:none;overflow:hidden;background:#000}
+.back .photo svg{width:100%;height:100%;display:block}
+.back .info{flex:1;overflow-y:auto;padding:24px 26px 14px;scrollbar-width:none;touch-action:pan-y}
+.back .info::-webkit-scrollbar{display:none}
+.word-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.word{font-weight:800;font-size:38px;letter-spacing:-.04em;line-height:1.05}
+.roman{color:var(--ink-3);font-weight:500;margin-top:4px;font-size:15px}
+.speak{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none;transition:transform .12s,background .2s}
+.speak:active{transform:scale(.92)}
+.speak.playing{background:var(--accent-2);box-shadow:0 0 0 6px rgba(21,128,61,.18)}
+.speak.sm{width:34px;height:34px;background:var(--accent-soft);color:var(--accent)}
+.speak.sm.playing{background:var(--accent);color:#fff}
+.speak svg{width:18px;height:18px}
+.meaning{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:14px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.ex{margin-top:16px;padding:14px;background:var(--bg);border-radius:16px;display:flex;gap:12px;align-items:flex-start}
+.ex .ko{font-weight:600;font-size:16px;letter-spacing:-.02em}
+.ex .en{color:var(--ink-3);font-size:14px;margin-top:3px}
+.tip{margin:16px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-3)}
+.tip svg{color:var(--accent);margin-top:1px}
+.credit{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.credit a{color:inherit}
+.credit button{font-size:12px;font-weight:600;color:var(--ink-3);display:flex;align-items:center;gap:4px}
+.credit svg{width:14px;height:14px}
+.next-bar{padding:10px 16px 16px;display:none}
+.card.awaiting .next-bar{display:block}
+.actions{display:flex;align-items:center;justify-content:center;gap:16px;padding:18px 0 30px}
+.act{width:66px;height:66px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow-2);transition:transform .14s,background .2s,color .2s}
+.act:active{transform:scale(.9)}
+.act svg{width:28px;height:28px;stroke-width:2.4}
+.act.dont{color:var(--dont)} .act.know{color:var(--know)}
+.act.small{width:48px;height:48px;color:var(--ink-2);box-shadow:var(--shadow-1),inset 0 0 0 1px var(--line)}
+.act.small svg{width:20px;height:20px;stroke-width:2}
+.act.small.saved{color:#fff;background:var(--save)}
+.act.small[disabled]{opacity:.35}
+
+.ring{width:176px;height:176px;margin:18px auto 4px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .val b{font-size:44px;font-weight:700;letter-spacing:-.04em;display:block;line-height:1}
+.ring .val span{font-size:12px;color:var(--ink-3);font-weight:600;letter-spacing:.04em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0}
+.stat{background:var(--surface);border-radius:16px;padding:14px 10px;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+.stat b{font-size:22px;font-weight:700;letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--ink-3);font-weight:500}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chipset .w{background:var(--surface);border-radius:12px;padding:9px 12px;font-weight:700;box-shadow:inset 0 0 0 1px var(--line)}
+.chipset .w small{display:block;font-weight:500;color:var(--ink-3);font-size:12px}
+.streak-row{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:18px;padding:16px;margin-top:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.streak-row .ico{width:44px;height:44px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.streak-row.off .ico{background:var(--sunken);color:var(--ink-3)}
+@keyframes pop{from{transform:scale(0)}}
+
+.item{display:flex;align-items:center;gap:12px;padding:10px;background:var(--surface);border-radius:16px;margin-bottom:8px;box-shadow:inset 0 0 0 1px var(--line);width:100%;text-align:left}
+.item .th{width:54px;height:54px;border-radius:12px;overflow:hidden;flex:none;background:#000}
+.item .th svg{width:100%;height:100%;display:block}
+.item .t{font-weight:700;font-size:17px;letter-spacing:-.02em}
+.item .s{font-size:13px;color:var(--ink-3)}
+.empty{text-align:center;color:var(--ink-3);padding:48px 10px;font-size:14px;line-height:1.6}
+
+.group{background:var(--surface);border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.group .r{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;font-size:15px;font-weight:600;gap:12px}
+.group .r+.r{border-top:1px solid var(--line)}
+.group .r small{display:block;font-weight:500;color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.tg{width:50px;height:30px;border-radius:99px;background:#dddad4;position:relative;flex:none;transition:.25s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s cubic-bezier(.3,.7,.2,1);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg.on{background:var(--accent)} .tg.on::after{left:23px}
+.stepper{display:flex;align-items:center;gap:4px;background:var(--sunken);border-radius:12px;padding:3px}
+.stepper button{width:30px;height:30px;border-radius:9px;font-size:17px;font-weight:600}
+.stepper button:hover{background:var(--surface)}
+.stepper b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.chipbtn{height:32px;padding:0 12px;border-radius:10px;background:var(--sunken);font-size:13px;font-weight:600}
+.mini-date{height:32px;border:0;border-radius:10px;background:var(--sunken);font:inherit;font-size:13px;font-weight:600;padding:0 8px;color:var(--ink)}
+input[type=range]{accent-color:var(--ink);width:110px}
+
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.32);z-index:70;opacity:0;pointer-events:none;transition:.25s}
+.sheet-bg.show{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 20px 32px;z-index:71;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sheet.show{transform:none}
+.sheet .grab{width:36px;height:5px;border-radius:9px;background:var(--line-2);margin:0 auto 16px}
+
+.topr{display:flex;align-items:center;gap:10px}
+.iconbtn.sm{width:34px;height:34px}
+.tripline{margin:14px 4px 0;font-size:14px;color:var(--ink-2)}
+.tripline b{color:var(--accent-2)}
+.trickyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+.trickyrow b{display:block;font-size:15px;color:var(--ink)}.trickyrow small{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
+.trickyrow em{font-style:normal;font-weight:700;font-size:13px;color:var(--accent-2);background:var(--accent-soft);padding:6px 12px;border-radius:99px}
+.trickyrow[disabled] em{display:none}
+.opt.two{height:auto;min-height:64px;padding:12px 16px;align-items:flex-start;flex-direction:column;gap:3px}
+.opt.two small{font-size:13px;font-weight:500;color:var(--ink-2);line-height:1.4}
+.stylerow small{max-width:190px}
+.deck .thumb{height:104px}
+.deck .meta{margin-top:4px}
+.peekbtn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);height:46px;padding:0 22px;border-radius:99px;background:rgba(255,255,255,.95);color:var(--accent-2);font-weight:700;font-size:16px;box-shadow:0 8px 20px rgba(8,48,28,.28);backdrop-filter:blur(6px);white-space:nowrap;transition:transform .12s}
+.rvtag{position:absolute;top:14px;left:14px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink-2);font-weight:700;font-size:13px;letter-spacing:.02em;box-shadow:0 2px 8px rgba(8,48,28,.18);pointer-events:none}
+.roundintro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:28px;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-2)}
+.roundintro .ri-badge{font-size:13px;font-weight:700;color:var(--accent-2);background:var(--accent-soft);padding:5px 12px;border-radius:99px}
+.roundintro .ri-n{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.roundintro p{color:var(--ink-2);font-size:15px;line-height:1.5;margin:0 0 10px}
+.onsign{margin-top:14px;padding:11px 14px;border-radius:14px;background:var(--accent-soft)}
+.onsign .lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-2)}
+.onsign .sko{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin-top:3px}
+.onsign .srom{font-size:13px;color:var(--ink-3);margin-top:1px}
+.onsign .sen{font-size:14px;color:var(--ink-2);margin-top:4px;line-height:1.4}
+.peekbtn:active{transform:translateX(-50%) scale(.96)}
+.knowchip{position:absolute;left:50%;bottom:118px;transform:translate(-50%,10px);opacity:0;pointer-events:none;height:44px;padding:0 18px;border-radius:99px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;box-shadow:0 10px 24px rgba(21,128,61,.4);transition:.28s cubic-bezier(.2,.8,.2,1);z-index:30;white-space:nowrap}
+.knowchip.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.msheet .word{font-size:40px}
+.msheet .rowx{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.msheet .note{font-size:12.5px;color:var(--ink-3);margin-top:14px}
+.seg.inline{margin:0;width:190px}
+.seg.inline button{font-size:12px;padding:0 4px}
+.sheet .search{margin-bottom:12px}
+.sheet .results{max-height:420px;overflow-y:auto;scrollbar-width:none}
+
+/* ---- Dark theme (green variant) ---- */
+:root[data-theme="dark"]{
+  --bg:#0d1511; --surface:#16211b; --sunken:#1f2c25; --ink:#e4f1e9; --ink-2:#a3bbad; --ink-3:#6e8778;
+  --line:rgba(228,241,233,.08); --line-2:rgba(228,241,233,.16); --tabbar:rgba(13,21,17,.88);
+  --accent:#1f9a55; --accent-2:#45c682; --accent-soft:#173323; --know:#2fa865; --learned:#2a7d4e; --learning:#1d4430; --dont:#f0575c; --save:#1f9a55;
+  --shadow-1:0 1px 2px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.3);
+  --shadow-2:0 14px 34px -10px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+[data-theme="dark"] body{background:#050b08}
+[data-theme="dark"] .btn{color:#0d1511}
+[data-theme="dark"] .btn.accent{color:#fff}
+[data-theme="dark"] .btn.ghost{color:var(--ink)}
+[data-theme="dark"] .today{background:linear-gradient(150deg,#1d8a4d,#0f5c33)}
+[data-theme="dark"] .today .btn{background:#fff;color:#0f5c33}
+[data-theme="dark"] .deck .check{background:var(--surface)}
+[data-theme="dark"] .peekbtn{background:rgba(22,33,27,.95);color:var(--accent-2)}
+[data-theme="dark"] .rvtag{background:rgba(22,33,27,.92)}
+[data-theme="dark"] .tg:not(.on){background:#34443b}
+.side .themes button.on{background:#1f9a55;color:#fff}
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <span class="tag">INTERACTIVE PROTOTYPE</span>
+  <h1>SignSwipe Korean</h1>
+  <div class="jump themes" id="themes"><button data-t="light">Light</button><button data-t="dark">Dark</button></div>
+  <p>Learn Korean from the signs you'll actually see. Swipe right if you know the word, left if you don't.</p>
+  <ul>
+    <li><kbd>←</kbd> <kbd>→</kbd> or drag the card</li>
+    <li><kbd>↑</kbd> or swipe up to bookmark</li>
+    <li><kbd>Space</kbd> or tap to peek</li>
+    <li><kbd>Z</kbd> undo · <kbd>M</kbd> meaning · <kbd>Enter</kbd> next</li>
+  </ul>
+  <p class="note">Signs are real CC-licensed photos from Wikimedia Commons. Pronunciation is pre-recorded with the Typecast voice “부끄”. Matches PRD/SRS v0.3. Everything is stored on this device only.</p>
+  <div class="jump" id="jump"></div>
+</aside>
+
+<div class="phone" id="phone">
+  <div class="island"></div>
+  <div class="statusbar"><span>9:41</span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg></span></div>
+
+  <!-- ONBOARDING -->
+  <section class="screen" id="s-onboarding">
+    <div class="ob-top"><div class="dots" id="obDots"><i class="on"></i><i></i><i></i><i></i><i></i></div><button class="textbtn" id="obSkip">Skip</button></div>
+    <div class="ob-step on" data-step="0">
+      <div class="brand"><div class="mark">간</div>SignSwipe</div>
+      <div class="hero" id="hero"></div>
+      <div class="title">Read the street<br>before you land.</div>
+      <p class="body">You can already sound out Hangul. Now learn what the signs around you actually mean, one swipe at a time.</p>
+      <div class="spacer"></div>
+      <button class="btn" data-ob-next>Get started</button>
+    </div>
+    <div class="ob-step" data-step="1">
+      <div class="eyebrow">Step 1 of 3</div>
+      <div class="title">Learn in which language?</div>
+      <p class="body">Meanings and example translations will use this language.</p>
+      <div style="margin-top:20px" id="langList"></div>
+      <div class="spacer"></div>
+      <button class="btn" data-ob-next>Continue</button>
+    </div>
+    <div class="ob-step" data-step="2">
+      <div class="eyebrow">Step 2 of 4</div>
+      <div class="title">Can you read these out loud?</div>
+      <p class="body">No need to know the meaning yet. Just sound them out.</p>
+      <div class="read-row" id="readRow"></div>
+      <div id="readNote" class="note-box" style="display:none">No problem. Hangul takes about a day to learn. You'll find a free guide in Settings, and you can still continue now.</div>
+      <div class="spacer"></div>
+      <button class="btn" data-ob-next id="readYes">Yes, I can read them</button>
+      <button class="btn ghost" style="margin-top:10px" id="notYet">Not yet</button>
+    </div>
+    <div class="ob-step" data-step="3">
+      <div class="eyebrow">Step 3 of 4</div>
+      <div class="title">How should<br>reviews feel?</div>
+      <p class="body">You can change this anytime in Settings.</p>
+      <div id="styleList"></div>
+      <div class="spacer"></div>
+      <button class="btn" data-ob-next>Continue</button>
+    </div>
+    <div class="ob-step" data-step="4">
+      <div class="eyebrow">Step 4 of 4</div>
+      <div class="title">When are you<br>going to Korea?</div>
+      <p class="body" id="tripLead">We'll pace your daily goal so you finish the free decks by then.</p>
+      <input type="date" class="date-input" id="tripDate">
+      <div class="goal">
+        <div class="eyebrow">Daily goal</div>
+        <div class="n" style="margin-top:6px"><span id="goalNum">10</span><small>new signs a day</small></div>
+        <p class="body" style="font-size:13px;margin-top:8px" id="goalWhy">Default pace. Add a trip date to personalize it.</p>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn" id="obFinish">Start learning</button>
+      <button class="textbtn" style="margin-top:4px" id="obNoDate">I'm already in Korea / not sure yet</button>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section class="screen" id="s-home">
+    <div class="topbar">
+      <div class="brand"><div class="mark">간</div>SignSwipe</div>
+      <div class="topr">
+        <button class="iconbtn sm" id="openSearch" aria-label="Search words"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+        <div class="streak"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.5 2 2.5-.6-2.8.2-5.7 1-8z" fill="currentColor" stroke="none"/></svg><span id="streakNum">0</span></div>
+      </div>
+    </div>
+    <div class="scroll">
+      <div class="today">
+        <div class="eyebrow">Today</div>
+        <div class="big" id="todayTotal">10 cards</div>
+        <div class="sub" id="todaySub"></div>
+        <button class="btn" id="startBtn">Start swiping</button>
+      </div>
+      <div class="tripline" id="tripRow" style="display:none"><span id="tripText"></span></div>
+      <button class="trickyrow" id="trickyRow" style="display:none"><span><b>자주 틀린 카드</b><small id="trickySub"></small></span><em id="trickyGo">Practice</em></button>
+      <div class="section"><h2>Decks</h2></div>
+      <div class="decks" id="deckGrid"></div>
+    </div>
+    <nav class="tabbar" data-tab="home"></nav>
+  </section>
+
+  <!-- STUDY -->
+  <section class="screen" id="s-study">
+    <div class="study-top">
+      <button class="iconbtn" id="closeStudy" aria-label="End session"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="progress"><i id="progBar"></i></div>
+      <div class="count" id="progCount">0/10</div>
+    </div>
+    <div class="stage" id="stage"></div>
+    <button class="knowchip" id="knowChip" data-id="">뜻 보기</button>
+    <div class="actions">
+      <button class="act small" id="undoBtn" aria-label="Undo" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg></button>
+      <button class="act dont" id="dontBtn" aria-label="Don't know"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="act know" id="knowBtn" aria-label="Know"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+      <button class="act small" id="saveBtn" aria-label="Bookmark"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="screen" id="s-summary">
+    <div class="scroll" style="padding-top:12px">
+      <div style="text-align:center"><span class="pill" id="sumBadge">Session complete</span></div>
+      <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="var(--sunken)" stroke-width="8"/><circle id="ringArc" cx="50" cy="50" r="43" fill="none" stroke="var(--know)" stroke-width="8" stroke-linecap="round" stroke-dasharray="270.2" stroke-dashoffset="270.2" style="transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1) .15s"/></svg><div class="val"><div><b id="sumPct">0%</b><span>KNEW IT</span></div></div></div>
+      <div class="stats"><div class="stat"><b id="sumCards">0</b><span>swipes</span></div><div class="stat"><b id="sumNew" style="color:var(--accent)">0</b><span>newly learned</span></div><div class="stat"><b id="sumTime">0:00</b><span>time</span></div></div>
+      <div class="streak-row" id="streakRow"><div class="ico"><svg class="i" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.5 2 2.5-.6-2.8.2-5.7 1-8z" fill="currentColor" stroke="none"/></svg></div><div><b id="sumStreak">1-day streak</b><p class="body" style="font-size:13px" id="sumStreakSub">Come back tomorrow to keep it going.</p></div></div>
+      <div class="section"><h2>Look again</h2></div>
+      <div class="chipset" id="sumMissed"></div>
+      <div class="section"><h2>Next review</h2></div>
+      <p class="body" id="sumNext"></p>
+      <div style="height:24px"></div>
+      <button class="btn" id="sumDone">Done</button>
+      <button class="btn ghost" style="margin-top:10px" id="sumMore">One more session</button>
+    </div>
+  </section>
+
+  <!-- SAVED -->
+  <section class="screen" id="s-saved">
+    <div class="scroll">
+      <div class="title">Saved</div>
+      <div class="seg" id="savedSeg"><button class="on" data-k="bm">Bookmarks</button><button data-k="miss">Often missed</button></div>
+      <div id="savedList"></div>
+      <button class="btn" id="practiceSaved" style="margin-top:8px">Practice these</button>
+      <p class="body" style="font-size:12px;text-align:center;color:var(--ink-3);margin-top:10px">Practice doesn't change your review schedule.</p>
+    </div>
+    <nav class="tabbar" data-tab="saved"></nav>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen" id="s-settings">
+    <div class="scroll">
+      <div class="title">Settings</div>
+      <div class="section" style="margin-top:16px"><h2>Learning</h2></div>
+      <div class="group">
+        <div class="r"><div>Daily new signs<small id="goalRange">5–30 a day</small></div><div class="stepper"><button data-goal="-1" aria-label="Fewer">−</button><b id="setGoal">10</b><button data-goal="1" aria-label="More">+</button></div></div>
+        <div class="r"><div>Trip date<small id="tripSmall">Not set</small></div><input type="date" class="mini-date" id="setTrip"></div>
+        <div class="r"><div>Target memory<small>Higher means more reviews</small></div><div style="display:flex;align-items:center;gap:8px"><input type="range" min="80" max="95" value="90" id="retention"><b id="retVal" style="width:38px;font-variant-numeric:tabular-nums">90%</b></div></div>
+        <div class="r"><div>Auto-play pronunciation<small>Off: sound only when you tap play</small></div><button class="tg" data-set="autoAudio" aria-label="Auto-play"></button></div>
+        <div class="r"><div>Haptics</div><button class="tg on" data-set="haptics" aria-label="Haptics"></button></div>
+        <div class="r"><div>Daily reminder<small>8:00 PM, local notification</small></div><button class="tg" data-set="reminder" aria-label="Reminder"></button></div>
+        <div class="r stylerow"><div>Review style<small id="styleSmall"></small></div><div class="seg inline" id="styleSeg"><button data-s="light">가볍게</button><button data-s="thorough">꼼꼼히</button><button data-s="manual">직접</button></div></div>
+        <div class="r"><div>Levels<small>Which signs to add</small></div><div class="seg inline" id="diffRow"><button data-d="1">Basic</button><button data-d="2">Common</button><button data-d="3">Extra</button></div></div>
+      </div>
+      <div class="section"><h2>Your data</h2></div>
+      <div class="group">
+        <div class="r"><div>Stored on this device only<small>No account, no server. Your progress never leaves your phone.</small></div></div>
+        <div class="r"><div>Meaning language</div><span style="color:var(--ink-3)">English</span></div>
+        <div class="r"><div style="color:var(--dont)">Delete all my data</div><button class="chipbtn" id="delAcc">Delete</button></div>
+      </div>
+      <p class="body" style="font-size:12px;text-align:center;color:var(--ink-3);margin-top:12px">Voice: Typecast · 부끄</p>
+    </div>
+    <nav class="tabbar" data-tab="settings"></nav>
+  </section>
+
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" id="sheet">
+    <div class="grab"></div>
+    <div style="font-weight:700;font-size:19px;letter-spacing:-.02em;margin-bottom:14px">Report this card</div>
+    <div id="reasonList"></div>
+    <button class="btn" id="sendReport" disabled style="margin-top:6px">Send report</button>
+  </div>
+  <div class="sheet" id="searchSheet">
+    <div class="grab"></div>
+    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="searchBox" placeholder="Search 한글, romanization or meaning"></label>
+    <div class="results" id="searchList"></div>
+  </div>
+  <div class="sheet msheet" id="meaningSheet">
+    <div class="grab"></div>
+    <div class="rowx"><div><div class="word" id="msWord"></div><div class="roman" id="msRoman"></div></div><button class="speak" id="msSay" aria-label="Play pronunciation"></button></div>
+    <div class="meaning" id="msMeaning"></div>
+    <div id="msSign"></div>
+    <div class="ex"><button class="speak sm" id="msSayEx" aria-label="Play example"></button><div><div class="ko" id="msExKo"></div><div class="en" id="msExEn"></div></div></div>
+    <p class="note">Just checking. This doesn't change your review schedule.</p>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="private-deck.js" onerror="void 0"></script>
+<script src="private-deck-2.js" onerror="void 0"></script>
+<script src="private-deck-3.js" onerror="void 0"></script>
+<script src="private-deck-4.js" onerror="void 0"></script>
+<script>
+/* =========================================================
+   ICONS
+   ========================================================= */
+const I={
+  speaker:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>',
+  check:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  bookmark:'<svg class="i" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>',
+  bulb:'<svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>',
+  flag:'<svg class="i" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+};
+
+/* =========================================================
+   CONTENT (PRD v0.2, 5.4 / D-16): traveler frequency first.
+   "Signs" include public wayfinding, not just shop signs.
+   total = planned MVP card count; the prototype carries a sample.
+   ========================================================= */
+const DECKS=[
+  {id:'eat',      name:'Eat & Drink',     ko:'먹기',total:80},
+  {id:'health',   name:'Health & Help',   ko:'건강·응급',total:30},
+  {id:'signs',    name:'Signs & Notices', ko:'표지·경고',total:40},
+  {id:'transit',  name:'Subway & Bus',    ko:'교통·길찾기',total:50},
+  {id:'shop',     name:'Shopping',        ko:'쇼핑',total:40},
+  {id:'stay',     name:'Stay & Services', ko:'숙소·생활 서비스',total:30},
+  {id:'fun',      name:'Nights Out',      ko:'놀거리',total:30},
+];
+
+
+const CARDS=[
+  // ---------- Eat & Drink
+
+  // ---------- Health & Help
+  {id:'c08',deck:'health',ko:'약국',rom:'yakguk',en:'pharmacy',tags:['place','Sino-Korean'],d:1,exk:'근처에 약국 있어요?',exe:'Is there a pharmacy nearby?',tip:"Look for 약 or a green cross. At night, look for '휴일지킴이 약국' (on-duty pharmacy)."},
+  {id:'c09',deck:'health',ko:'병원',rom:'byeongwon',en:'hospital',tags:['place','Sino-Korean'],d:1,exk:'병원에 가야 돼요.',exe:'I need to go to the hospital.',tip:'Small neighborhood clinics are 의원 (e.g. 내과의원). Big ones are 병원.'},
+  {id:'c11',deck:'health',ko:'치과',rom:'chigwa',en:'dentist',tags:['place','Sino-Korean'],d:2,exk:'이가 아파서 치과에 가요.',exe:"My tooth hurts, so I'm going to the dentist.",tip:'과 (gwa) means a medical department: 안과 eye, 피부과 skin, 소아과 children.'},
+
+  // ---------- Signs & Notices (free)
+  {id:'c12',deck:'signs',ko:'화장실',rom:'hwajangsil',en:'restroom',tags:['notice','Sino-Korean'],d:1,exk:'화장실이 어디예요?',exe:'Where is the restroom?',tip:'Public restrooms are free and common in subway stations and big buildings.'},
+  {id:'c13',deck:'signs',ko:'금연',rom:'geumyeon',en:'no smoking',tags:['notice','Sino-Korean'],d:1,exk:'여기는 금연 구역이에요.',exe:'This is a no-smoking area.',tip:'Fines apply in many public places. Smoking areas are marked 흡연구역.'},
+
+  // ---------- Subway & Bus: wayfinding counts as signs too
+  {id:'c16',deck:'transit',ko:'나가는 곳',rom:'naganeun got',en:'way out, exit',tags:['subway','native'],d:1,exk:'나가는 곳이 어디예요?',exe:'Where is the way out?',tip:'Yellow signs in the subway always point the way out. 곳 means “place”.'},
+  {id:'c17',deck:'transit',ko:'갈아타는 곳',rom:'garataneun got',en:'transfer',tags:['subway','native'],d:1,exk:'2호선 갈아타는 곳은 저쪽이에요.',exe:'The transfer to Line 2 is that way.',tip:'갈아타다 means “to change (vehicles)”. Follow the line color, not just the number.'},
+  {id:'c18',deck:'transit',ko:'타는 곳',rom:'taneun got',en:'boarding area, platform',tags:['subway','native'],d:1,exk:'택시 타는 곳은 1층에 있어요.',exe:'The taxi stand is on the first floor.',tip:'You will see 타는 곳 for trains, buses and taxis. 타다 means “to ride”.'},
+  {id:'c19',deck:'transit',ko:'출구',rom:'chulgu',en:'exit',tags:['subway','Sino-Korean'],d:1,exk:'3번 출구로 나오세요.',exe:'Come out of Exit 3.',tip:'Meeting spots are usually given as a subway exit number: “시청역 3번 출구”.'},
+
+  // ---------- Shopping
+  {id:'c22',deck:'shop',ko:'편의점',rom:'pyeonuijeom',en:'convenience store',tags:['place','Sino-Korean'],d:1,exk:'편의점에서 물 샀어요.',exe:'I bought water at the convenience store.',tip:'Open 24/7 with ATMs, T-money top-ups, and hot water for cup ramyeon.'},
+
+  {id:'c29',deck:'transit',ko:'택시',rom:'taeksi',en:'taxi',tags:['vehicle','Sino-Korean'],d:1,exk:'택시 타는 곳은 어디예요?',exe:'Where is the taxi stand?',tip:"Call apps like Kakao T are common. Taxis show 빈차 (vacant) in the windshield."},
+  {id:'c30',deck:'eat',ko:'커피',rom:'keopi',en:'coffee',tags:['drink','loanword'],d:1,exk:'커피 한 잔 주세요.',exe:'One coffee, please.',tip:"Cafe signs often use Hangul spelling of English words. 아메리카노 is the default order."},
+  {id:'c31',deck:'fun',ko:'노래방',rom:'noraebang',en:'karaoke room',tags:['place','Sino-Korean'],d:2,exk:'친구들이랑 노래방에 갔어요.',exe:'I went to a karaoke room with my friends.',tip:"You rent a private room by the hour. 노래 means “song”, 방 means “room”."},
+  {id:'c32',deck:'transit',ko:'터미널',rom:'teomineol',en:'terminal (bus terminal)',tags:['transport','Sino-Korean'],d:2,exk:'고속터미널에서 부산행 버스를 타요.',exe:'I take the bus to Busan at the express bus terminal.',tip:"터미널 is “terminal” in Hangul. The sign here reads 고속터미널 (express bus terminal); 고속 means “high speed”, as in intercity buses."},
+  {id:'c33',deck:'shop',ko:'시장',rom:'sijang',en:'market',tags:['place','Sino-Korean'],d:1,exk:'시장에서 과일을 샀어요.',exe:'I bought fruit at the market.',tip:"Traditional markets are called 전통시장. Prices are often friendly to bargain over."},
+  {id:'c34',deck:'signs',ko:'주차',rom:'jucha',en:'parking',tags:['notice','Sino-Korean'],d:1,exk:'여기에 주차해도 돼요?',exe:'Can I park here?',tip:"You will see 주차장 (parking lot) and 주차금지 (no parking)."},
+  {id:'c35',deck:'signs',ko:'주의',rom:'juui',en:'caution',tags:['notice','Sino-Korean'],d:1,exk:'미끄러우니 주의하세요.',exe:'It is slippery, so be careful.',tip:"Seen on floor and stair signs. 주의 comes after the thing to watch out for, as in 미끄럼 주의 (slippery, caution)."},
+  {id:'c36',deck:'signs',ko:'주정차금지',rom:'jujeongcha geumji',en:'no stopping or parking',tags:['notice','Sino-Korean'],d:2,exk:'여기는 주정차금지예요.',exe:'You cannot stop or park here.',tip:"주정차 packs 주차 (parking) and 정차 (stopping). 금지 means “prohibited”."},
+  {id:'c37',deck:'eat',ko:'김밥',rom:'gimbap',en:'gimbap, seaweed rice roll',tags:['food','native'],d:1,exk:'김밥 두 줄 주세요.',exe:'Two rolls of gimbap, please.',tip:"Counted in 줄 (rolls). Gimbap shops are cheap, quick and open early."},
+  {id:'c38',deck:'eat',ko:'삼겹살',rom:'samgyeopsal',en:'grilled pork belly',tags:['food','native'],d:2,exk:'오늘 저녁에 삼겹살 먹을까요?',exe:'Shall we have pork belly tonight?',tip:"Usually ordered by portion (1인분) with a minimum of two portions."},
+  {id:'c39',deck:'eat',ko:'통닭',rom:'tongdak',en:'whole fried chicken',tags:['food','native'],d:2,exk:'통닭 한 마리 주세요.',exe:'One whole fried chicken, please.',tip:"통 means “whole”. Chicken is counted in 마리, the counter for animals."},
+  {id:'c40',deck:'eat',ko:'맛집',rom:'matjip',en:'famous or good restaurant',tags:['place','native'],d:2,exk:'이 근처에 맛집 있어요?',exe:'Is there a good restaurant near here?',tip:"맛 is “taste”, 집 is “house”. Search maps for 맛집 to find well-reviewed places."},
+
+  // ---------- Stay & Services
+
+  // ---------- Nights Out
+];
+
+/* =========================================================
+   SIGN IMAGES: drawn on the Claude Design canvas, exported at 810x1080.
+   BOX = the learning word's rectangle in image pixels (highlight_box).
+   ========================================================= */
+const W=810,H=1080,PAD=24;
+/* Real photos (Wikimedia Commons, CC0 / CC BY / CC BY-SA): cropped to 3:4 around the word.
+   box = word rectangle as fractions of the source photo. Credits shown on the card back. */
+const PHOTOS={"c08": {"src": "signs/photos/c08.jpg", "w": 1920, "h": 1440, "ang": 8, "box": [0.2375, 0.3528, 0.066, 0.0611], "author": "Rickinasia", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:COVID19_South_Korea_pharmacy_long_line.jpg", "title": "COVID19 South Korea pharmacy long line.jpg"}, "c09": {"src": "signs/photos/c09.jpg", "w": 1920, "h": 1440, "box": [0.63, 0.515, 0.19, 0.17], "author": "Lesrepubdecoreemilitaribles", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Directional_sign_of_ROK_Armed_Forces_Chuncheon_Hospital.jpg", "title": "Directional sign of ROK Armed Forces Chuncheon Hospital.jpg"}, "c11": {"quad": [[0.5089, 0.3896], [0.5453, 0.3896], [0.5453, 0.4944], [0.5089, 0.4944]], "src": "signs/photos/c11.jpg", "w": 1920, "h": 1440, "box": [0.49, 0.4, 0.065, 0.135], "author": "Choi Kwang-mo", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:2020-07-05_things_places_in_south_korea_IMG_2275.jpg", "title": "2020-07-05 things places in south korea IMG 2275.jpg"}, "c12": {"quad": [[0.3329, 0.1903], [0.5644, 0.2552], [0.5427, 0.2986], [0.3113, 0.2337]], "src": "signs/photos/c12.jpg", "w": 1920, "h": 2560, "box": [0.31, 0.175, 0.255, 0.13], "author": "쉰지식인", "license": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Gusan_Station_Public_toilet.JPG", "title": "Gusan Station Public toilet.JPG"}, "c13": {"src": "signs/photos/c13.jpg", "w": 1920, "h": 1440, "box": [0.335, 0.15, 0.355, 0.17], "author": "Piotrus", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Anyang011.JPG", "title": "Anyang011.JPG"}, "c16": {"quad": [[0.7767, 0.4851], [0.9191, 0.4851], [0.9191, 0.5114], [0.7767, 0.5114]], "src": "signs/photos/c16.jpg", "w": 1920, "h": 2560, "box": [0.775, 0.485, 0.15, 0.04], "author": "Striker9498", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:20260609_%EC%82%BC%EC%84%B1%EC%97%AD_8%EB%B2%88_%EC%B6%9C%EA%B5%AC.jpg", "title": "20260609 삼성역 8번 출구.jpg"}, "c17": {"src": "signs/photos/c17.jpg", "w": 1920, "h": 1440, "box": [0.315, 0.185, 0.25, 0.085], "author": "Pectus Solentis", "license": "CC BY-SA 2.0 kr", "page": "https://commons.wikimedia.org/wiki/File:%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg", "title": "천호역 환승 01.jpg"}, "c18": {"quad": [[0.4416, 0.3477], [0.5204, 0.3477], [0.5204, 0.3784], [0.4416, 0.3784]], "src": "signs/photos/c18.jpg", "w": 1920, "h": 1440, "box": [0.43, 0.335, 0.105, 0.07], "author": "Kimge2020", "license": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:%EB%AC%B8%ED%99%94%EC%A0%84%EB%8B%B9%EC%97%AD_%ED%83%80%EB%8A%94_%EA%B3%B3.jpg", "title": "문화전당역 타는 곳.jpg"}, "c19": {"src": "signs/photos/c19.jpg", "w": 1920, "h": 1440, "ang": 3, "box": [0.3637, 0.1231, 0.0764, 0.075], "author": "Striker9498", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg", "title": "20260609 삼성역 출구 안내판.jpg"}, "c22": {"src": "signs/photos/c22.jpg", "w": 1920, "h": 2560, "box": [0.565, 0.365, 0.305, 0.105], "author": "Choi Kwang-mo", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:20200710_231334_things_places_in_south_korea_IMG_3328.jpg", "title": "20200710 231334 things places in south korea IMG 3328.jpg"}, "c29": {"quad": [[0.4603, 0.1345], [0.5297, 0.1345], [0.5297, 0.1732], [0.4603, 0.1732]], "src": "signs/photos/c29.jpg", "w": 1620, "h": 1080, "box": [0.43, 0.09, 0.14, 0.095], "author": "대한민국역사박물관 현대사아카이브", "license": "KOGL Type 1", "page": "https://commons.wikimedia.org/wiki/File:Taxi_in_Gwangju,_South_Korea_(Taxi_stop).jpg", "title": "Taxi in Gwangju, South Korea (Taxi stop).jpg"}, "c30": {"quad": [[0.5919, 0.3403], [0.9372, 0.2327], [0.9345, 0.4957], [0.5945, 0.5854]], "src": "signs/photos/c30.jpg", "w": 1920, "h": 1280, "box": [0.585, 0.265, 0.375, 0.31], "author": "Mario Sánchez Prada", "license": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:2012-05-11_shop_sign_of_Starbucks_in_Insadong.jpg", "title": "2012-05-11 shop sign of Starbucks in Insadong.jpg"}, "c31": {"quad": [[0.778, 0.4793], [0.8325, 0.4793], [0.8325, 0.5422], [0.778, 0.5422]], "src": "signs/photos/c31.jpg", "w": 1456, "h": 2592, "box": [0.745, 0.47, 0.125, 0.09], "author": "oatsy40", "license": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Neon_Signs_(15593741201).jpg", "title": "Neon Signs (15593741201).jpg"}, "c32": {"src": "signs/photos/c32.jpg", "w": 1920, "h": 1080, "box": [0.457, 0.19, 0.258, 0.19], "author": "배재덕", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:923_Express_Bus_Terminal.jpg", "title": "923 Express Bus Terminal.jpg"}, "c33": {"quad": [[0.6214, 0.5298], [0.7453, 0.5298], [0.7453, 0.6595], [0.6214, 0.6595]], "src": "signs/photos/c33.jpg", "w": 1920, "h": 1310, "ang": -3, "box": [0.644, 0.5324, 0.0998, 0.1204], "author": "Bernard Gagnon", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Sokcho_Central_Market_01.jpg", "title": "Sokcho Central Market 01.jpg"}, "c34": {"quad": [[0.5838, 0.0472], [0.7634, 0.0472], [0.7634, 0.1704], [0.5838, 0.1704]], "src": "signs/photos/c34.jpg", "w": 1884, "h": 1592, "box": [0.58, 0.04, 0.15, 0.13], "author": "Jyoo1011", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%EC%9E%A5%EC%95%A0%EC%9D%B8_%EC%A0%84%EC%9A%A9_%EC%A3%BC%EC%B0%A8%EA%B5%AC%EC%97%AD_%ED%91%9C%EC%A7%80_%EB%AA%A8%EC%8A%B5.jpg", "title": "장애인 전용 주차구역 표지 모습.jpg"}, "c35": {"quad": [[0.6079, 0.5386], [0.6868, 0.5386], [0.6868, 0.5646], [0.6079, 0.5646]], "src": "signs/photos/c35.jpg", "w": 1920, "h": 2560, "box": [0.6, 0.525, 0.1, 0.05], "author": "Robin van der Vliet", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%EB%B3%B4%ED%96%89_%EC%A4%91_%EC%8A%A4%EB%A7%88%ED%8A%B8_%ED%8F%B0%EC%A3%BC%EC%9D%98.jpg", "title": "보행 중 스마트 폰주의.jpg"}, "c36": {"src": "signs/photos/c36.jpg", "w": 1600, "h": 1200, "box": [0.37, 0.5, 0.245, 0.075], "author": "P.Ctnt", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Korean_Sign_-_No_Parking_or_Stopping_1.jpg", "title": "Korean Sign - No Parking or Stopping 1.jpg"}, "c37": {"quad": [[0.1021, 0.4431], [0.251, 0.4278], [0.251, 0.5521], [0.1021, 0.5674]], "src": "signs/photos/c37.jpg", "w": 1920, "h": 1440, "ang": -2, "box": [0.1, 0.42, 0.17, 0.15], "author": "Ryuch", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Kimbap_heaven.jpg", "title": "Kimbap heaven.jpg"}, "c38": {"quad": [[0.2667, 0.4648], [0.3849, 0.4789], [0.3849, 0.5563], [0.2667, 0.5422]], "src": "signs/photos/c38.jpg", "w": 1920, "h": 1280, "box": [0.265, 0.46, 0.13, 0.1], "author": "bryan... (Flickr)", "license": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Busan_(31877216178).jpg", "title": "Busan (31877216178).jpg"}, "c39": {"quad": [[0.413, 0.2065], [0.5277, 0.1626], [0.5418, 0.2283], [0.4271, 0.2722]], "src": "signs/photos/c39.jpg", "w": 1920, "h": 1440, "ang": -16, "box": [0.4156, 0.1556, 0.1187, 0.1111], "author": "Choi Kwang-mo", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:20200806_170238_things_places_in_south_korea_IMG_9650.jpg", "title": "20200806 170238 things places in south korea IMG 9650.jpg"}, "c40": {"quad": [[0.4229, 0.4167], [0.6167, 0.3659], [0.6167, 0.4667], [0.4229, 0.5031]], "src": "signs/photos/c40.jpg", "w": 1920, "h": 2560, "ang": -16, "box": [0.4309, 0.375, 0.1938, 0.1019], "author": "Choi Kwang-mo", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:2020-07-05_things_places_in_south_korea_IMG_2226.jpg", "title": "2020-07-05 things places in south korea IMG 2226.jpg"}};
+/* Highlight = the target word only, as a four-corner quadrilateral (top-left, top-right, bottom-right, bottom-left, in photo fractions)
+   that follows the word's rotation and perspective. PHOTOS[id].quad sets it directly; without it, the quad is derived from
+   PHOTOS[id].box (x,y,w,h) rotated by PHOTOS[id].ang degrees around its center. */
+function quadOf(p){
+  if(p.quad)return p.quad;
+  const [fx,fy,fw,fh]=p.box,a=(p.ang||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),cx=(fx+fw/2)*p.w,cy=(fy+fh/2)*p.h,hw=fw*p.w/2,hh=fh*p.h/2;
+  return [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([x,y])=>[(cx+x*c-y*s)/p.w,(cy+x*s+y*c)/p.h]);
+}
+const MARK_PAD=10,MARK_BLUE=4,MARK_WHITE=8;
+/* Layout of a photo on the 3:4 card. Normally the photo covers the card, centered on the word. When the word's quadrilateral
+   would not fit, the photo is scaled down; edge-hugging words are centered with a blurred copy of the photo behind.
+   Nothing of the word is ever cropped. */
+function photoLayout(p,HH=H){
+  const sw=p.w,sh=p.h,q=quadOf(p).map(([x,y])=>[x*sw,y*sh]);
+  const x0=Math.min(...q.map(t=>t[0])),x1=Math.max(...q.map(t=>t[0])),y0=Math.min(...q.map(t=>t[1])),y1=Math.max(...q.map(t=>t[1]));
+  const cover=Math.max(W/sw,HH/sh),m=24+MARK_PAD;
+  const sc=Math.min(cover,(W-2*m)/(x1-x0),(HH-2*m)/(y1-y0)),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const place=(s,len,c,box)=>len*s>=box?Math.max(box-len*s,Math.min(0,box/2-c*s)):(box-len*s)/2;
+  const iw=sw*sc,ih=sh*sc;let ix=place(sc,sw,cx,W),iy=place(sc,sh,cy,HH),zoomed=sc<cover-1e-6;
+  const bx0=ix+x0*sc-MARK_PAD,bx1=ix+x1*sc+MARK_PAD,by0=iy+y0*sc-MARK_PAD,by1=iy+y1*sc+MARK_PAD;
+  if(bx0<0||bx1>W||by0<0||by1>HH){ix=W/2-cx*sc;iy=HH/2-cy*sc;zoomed=true}
+  const quad=q.map(([x,y])=>[ix+x*sc,iy+y*sc]);
+  return {iw,ih,ix,iy,quad,zoomed,back:{iw:sw*cover,ih:sh*cover,ix:place(cover,sw,cx,W),iy:place(cover,sh,cy,HH)}};
+}
+/* quad grown outward by pad (card units) so the stroke never touches the letters */
+function growQuad(q,pad){
+  const cx=q.reduce((t,v)=>t+v[0],0)/4,cy=q.reduce((t,v)=>t+v[1],0)/4;
+  return q.map(([x,y])=>{const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1;return [x+dx/d*pad,y+dy/d*pad]});
+}
+/* optional private coursework deck: private-deck.js and private-mock-images/ are git-ignored and never published */
+if(window.PRIVATE_DECK){CARDS.push(...PRIVATE_DECK.cards);Object.assign(PHOTOS,PRIVATE_DECK.photos)}
+/* the sign image for a frame of W x HH card units. The card front is built for the frame's real aspect ratio
+   (see frontSvg), so the word is never pushed outside the visible area by "slice" cropping. */
+function signSvg(c,HH=H){
+  const p=PHOTOS[c.id],L=photoLayout(p,HH);
+  const img=(L.zoomed?`<image href="${p.src}" x="${L.back.ix.toFixed(1)}" y="${L.back.iy.toFixed(1)}" width="${L.back.iw.toFixed(1)}" height="${L.back.ih.toFixed(1)}" preserveAspectRatio="none" style="filter:blur(16px)"/><rect width="${W}" height="${HH}" fill="rgba(6,32,20,.45)"/>`:'')+
+    `<image href="${p.src}" x="${L.ix.toFixed(1)}" y="${L.iy.toFixed(1)}" width="${L.iw.toFixed(1)}" height="${L.ih.toFixed(1)}" preserveAspectRatio="none" onload="this.ownerSVGElement.classList.add('ready')"/>`;
+  const gq=growQuad(L.quad,MARK_PAD),pts=gq.map(v=>v[0].toFixed(1)+' '+v[1].toFixed(1)).join(' ');
+  /* thin blue outline with a thin white outer line, transparent inside; widths scale with the displayed size */
+  const svg=`<svg class="sign" viewBox="0 0 ${W} ${HH}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Korean sign"><rect x="-3000" y="-3000" width="7000" height="7000" fill="#0b2a1c"/>${img}`+
+    `<polygon class="hlw" points="${pts}" fill="none" stroke="#fff" stroke-width="@@W@@" stroke-linejoin="round"/>`+
+    `<polygon class="hlr" points="${pts}" fill="none" stroke="#1fae5b" stroke-width="@@B@@" stroke-linejoin="round"/></svg>`;
+  return {L,gq,svg};
+}
+CARDS.forEach(c=>{
+  const {L,gq,svg}=signSvg(c);c.photo=PHOTOS[c.id];c.layout=L;
+  const xs=gq.map(v=>v[0]),ys=gq.map(v=>v[1]),bx0=Math.min(...xs),bx1=Math.max(...xs),by0=Math.min(...ys),by1=Math.max(...ys);
+  c.box={x:bx0/W,y:by0/H,w:(bx1-bx0)/W,h:(by1-by0)/H};
+  c.quadPts=gq;
+  c.svg=svg;
+});
+/* load every photo up front so the next card is ready before it is shown */
+const PRELOAD=[...new Set(CARDS.map(c=>c.photo.src))].map(src=>{const i=new Image();i.decoding='async';i.src=src;return i});
+/* card front at the stage's real aspect ratio (the phone frame is taller than 3:4) */
+const frontCache={};
+function frontSvg(c){
+  const st=document.getElementById('stage'),r=st&&st.getBoundingClientRect();
+  const HH=r&&r.width>0&&r.height>0?Math.round(W*r.height/r.width):H;
+  if(HH===H)return c.svg;
+  const k=c.id+'@'+HH;
+  return frontCache[k]||(frontCache[k]=signSvg(c,HH).svg.replace('@@W@@',MARK_WHITE).replace('@@B@@',MARK_BLUE));
+}
+/* crop around the highlighted word at a given aspect ratio (w/h); always large enough for the whole quadrilateral */
+function cropSvg(c,aspect){
+  const b=c.box,cx=(b.x+b.w/2)*W,cy=(b.y+b.h/2)*H;
+  const ch=Math.max(b.h*H+80,(b.w*W+80)/aspect,Math.min(H,(b.w*W+120)/aspect)),cwid=ch*aspect;
+  let x0=cx-cwid/2,y0=cy-ch/2;
+  if(cwid<=W)x0=Math.max(0,Math.min(W-cwid,x0));if(ch<=H)y0=Math.max(0,Math.min(H-ch,y0));
+  const k=Math.max(.5,cwid/W); // keep the outline proportional to what is displayed
+  return c.svgRaw.replace(`viewBox="0 0 ${W} ${H}"`,`viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${cwid.toFixed(1)} ${ch.toFixed(1)}"`).replace('@@W@@',(MARK_WHITE*k).toFixed(2)).replace('@@B@@',(MARK_BLUE*k).toFixed(2));
+}
+/* the main text of the whole sign, shown after the answer. Cards where the target word is the whole text have no entry. [text, romanization, English meaning] */
+const SIGNS={"c08": ["더건강한 약국", "deogeonganghan yakguk", "“The Healthier Pharmacy” (the shop’s name)"], "c09": ["국군춘천병원", "gukgun chuncheon byeongwon", "Armed Forces Chuncheon Hospital"], "c11": ["행복이 가득한 치과의원", "haengbogi gadeukan chigwauiwon", "“Dental clinic full of happiness” (the clinic’s name)"], "c19": ["삼성역 출구 안내도", "samseongyeok chulgu annaedo", "Samseong Station exit guide map"], "c22": ["마이도시 편의점", "maidosi pyeonuijeom", "“My City” convenience store"], "c30": ["스타벅스 커피", "seutabeokseu keopi", "Starbucks Coffee"], "c32": ["고속터미널", "gosok teomineol", "Express Bus Terminal"], "c33": ["관광수산시장", "gwangwang susan sijang", "Tourist and fish market (Sokcho Central Market)"], "c34": ["장애인 전용 주차구역", "jangaein jeonyong juchagugyeok", "Parking area reserved for people with disabilities"], "c35": ["보행 중 스마트폰 주의", "bohaeng jung seumateupon juui", "Watch out for smartphone use while walking"], "c37": ["김밥천국", "gimbap cheonguk", "“Gimbap Heaven” (a gimbap restaurant chain)"], "c38": ["삼겹살, 목살", "samgyeopsal, moksal", "Pork belly, pork neck"], "c39": ["가마치통닭", "gamachi tongdak", "“Gamachi” whole fried chicken (a chicken restaurant)"], "c40": ["버섯전골맛집", "beoseot jeongol matjip", "Mushroom hotpot restaurant (a well-known place)"]};
+if(window.PRIVATE_DECK)Object.assign(SIGNS,PRIVATE_DECK.signs);
+CARDS.forEach(c=>{const g=SIGNS[c.id];if(g)c.sign={ko:g[0],rom:g[1],en:g[2]};c.svgRaw=c.svg;c.svg=c.svgRaw.replace('@@W@@',MARK_WHITE).replace('@@B@@',MARK_BLUE)});
+/* only decks that have photos are shown; totals are the real card counts */
+DECKS.splice(0,DECKS.length,...DECKS.filter(d=>CARDS.some(c=>c.deck===d.id)));
+DECKS.forEach(d=>{d.total=CARDS.filter(c=>c.deck===d.id).length});
+const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const deckById=Object.fromEntries(DECKS.map(d=>[d.id,d]));
+
+/* =========================================================
+   STATE (per-viewer convenience; prototype only)
+   cs[id] = {ivl, due, reps, lapses, first:'know'|'hard'|'dont', firstDay}
+   ========================================================= */
+const DEFAULT={v:6,reviewStyle:'light',tricky:[],pri:[],onboarded:false,trip:null,dailyNew:10,streak:0,lastStreakDay:null,
+  selected:['eat','health','signs','transit','shop','stay','fun'],diff:[1,2,3],cs:{},bookmarks:[],missDays:{},newDone:{day:0,n:0},
+  settings:{autoAudio:false,haptics:true,reminder:false,retention:90}};
+let S;
+function load(){try{const s=JSON.parse(localStorage.getItem('signswipe')||'{}');S=Object.assign(structuredClone(DEFAULT),s.v===6?s:{})}catch(e){S=structuredClone(DEFAULT)}}
+function save(){try{localStorage.setItem('signswipe',JSON.stringify(S))}catch(e){}}
+load();
+const DAY=864e5;
+function today(){const d=new Date(Date.now()-4*3600e3);d.setHours(0,0,0,0);return d.getTime()} // 4 AM study-day boundary (FR-SR-05)
+const unlocked=()=>true; // everything is free
+const goalMax=()=>30; // FR-PG-05
+const isLearned=st=>st&&(st.first==='know'||st.first==='hard'); // 13.2
+const isMastered=st=>isLearned(st)&&st.ivl>=21; // FR-SR-06
+function newLeftToday(){const n=S.newDone.day===today()?S.newDone.n:0;return Math.max(0,S.dailyNew-n)}
+
+/* Simplified scheduler standing in for FSRS. Only the first judgment of a study day counts (FR-SR-04). */
+function schedule(id,rating){
+  const st=S.cs[id]||{reps:0,lapses:0,ivl:0,due:0};
+  if(st.firstDay===today())return st;
+  S.pri=(S.pri||[]).filter(x=>x!==id);
+  const r=S.settings.retention/100;
+  if(rating===1){st.lapses++;st.ivl=1}
+  else if(rating===2)st.ivl=Math.max(1,Math.round((st.ivl||1)*1.2));
+  else st.ivl=st.ivl?Math.round(st.ivl*2.5*(1+(.9-r)*3)):3;
+  st.reps++;st.due=today()+st.ivl*DAY;st.first=['','dont','hard','know'][rating];st.firstDay=today();
+  S.cs[id]=st;return st;
+}
+
+/* =========================================================
+   NAV / UTIL
+   ========================================================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let prevScreen='home';
+function go(name){
+  const cur=$('.screen.active');if(cur)prevScreen=cur.id.slice(2);
+  $$('.screen').forEach(x=>x.classList.remove('active'));$('#s-'+name).classList.add('active');
+  ({home:renderHome,saved:renderSaved,settings:renderSettings})[name]?.();
+}
+const TABS=[['home','Learn','<rect x="4" y="5" width="11" height="15" rx="2.5"/><path d="M15 7.5l3.6 1a2 2 0 011.4 2.4l-2.4 9"/>'],['saved','Saved','<path d="M6 4h12v17l-6-4-6 4z"/>'],['settings','Settings','<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>']];
+$$('.tabbar').forEach(t=>t.innerHTML=TABS.map(([k,l,p])=>`<button data-go="${k}" class="${t.dataset.tab===k?'on':''}"><svg class="i" viewBox="0 0 24 24">${p}</svg>${l}</button>`).join(''));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+function haptic(p=12){if(S.settings.haptics&&navigator.vibrate)navigator.vibrate(p)}
+
+/* Audio: pre-generated Typecast files (voice 부끄); browser TTS only if a file is missing */
+let player=null;
+function play(id,kind,btn){
+  const c=byId[id],text=kind==='ex'?c.exk:c.ko;
+  if(player){player.pause();player=null}$$('.speak.playing').forEach(b=>b.classList.remove('playing'));
+  const a=new Audio(`audio/${id}_${kind}.mp3`);player=a;
+  if(btn){btn.classList.add('playing');a.onended=()=>btn.classList.remove('playing')}
+  a.play().catch(()=>{btn?.classList.remove('playing');ttsFallback(text,btn)});
+}
+function ttsFallback(text,btn){try{const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.85;if(btn){btn.classList.add('playing');u.onend=()=>btn.classList.remove('playing')}speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Audio unavailable')}}
+
+/* =========================================================
+   ONBOARDING
+   ========================================================= */
+let obStep=0;
+function obShow(n){if(n===3)renderStyleList();obStep=n;$$('.ob-step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));$$('#obDots i').forEach((d,i)=>d.classList.toggle('on',i<=n))}
+$$('[data-ob-next]').forEach(b=>b.onclick=()=>obShow(obStep+1));
+$('#obSkip').onclick=finishOnboarding;
+$('#hero').innerHTML=[['c08',-7,8,34],['c11',6,186,20],['c16',-1,96,70]].map(([id,r,l,t])=>`<div class="mini" style="left:${l}px;top:${t}px;transform:rotate(${r}deg)">${byId[id].svg}</div>`).join('');
+const LANGS=[['EN','English',1],['JA','日本語',0],['ZH','简体中文',0],['VI','Tiếng Việt',0],['ID','Bahasa Indonesia',0]];
+$('#langList').innerHTML=LANGS.map(([c,n,on],i)=>`<button class="opt ${i===0?'sel':''}" ${on?'':'disabled'}><span class="code">${c}</span>${n}${on?'':'<span class="soon">Coming soon</span>'}</button>`).join('');
+$('#readRow').innerHTML=['c22','c09','c12'].map(id=>`<div class="mini">${byId[id].svg}</div>`).join('');
+$('#notYet').onclick=()=>{$('#readNote').style.display='block';$('#notYet').style.display='none';$('#readYes').textContent='Continue anyway'};
+$('#tripDate').min=new Date(Date.now()+DAY).toISOString().slice(0,10);
+/* FR-PG-03: pace = remaining new cards in the decks you can use / days left, 5..30, free capped at 10 */
+function suggestGoal(dateStr){
+  const days=Math.round((new Date(dateStr+'T00:00')-today())/DAY);if(!(days>0))return null;
+  const total=CARDS.length,started=Object.keys(S.cs).filter(id=>unlocked(byId[id].deck)).length;
+  let g=Math.min(30,Math.max(5,Math.ceil((total-started)/days)));const capped=false;
+  return {g,days,total,capped};
+}
+$('#tripDate').oninput=e=>{const s=suggestGoal(e.target.value);if(!s)return;
+  $('#goalNum').textContent=s.g;
+  $('#goalWhy').textContent=`${s.days} days to go. You'll finish all ${s.total} signs before you land.`};
+$('#obFinish').onclick=()=>{const v=$('#tripDate').value;if(v&&suggestGoal(v)){S.trip=v;S.dailyNew=+$('#goalNum').textContent}finishOnboarding()};
+$('#obNoDate').onclick=finishOnboarding;
+const STYLES={
+  light:['가볍게','Missed signs come back once at the end of a session, then follow your normal schedule.'],
+  thorough:['꼼꼼히','Same, and signs you still miss go first in the next day’s review.'],
+  manual:['직접 고르기','Same, and signs you still miss are also collected in a list you can practice anytime.']};
+function renderStyleList(){$('#styleList').innerHTML=Object.entries(STYLES).map(([k,[n,d]])=>`<button class="opt two ${S.reviewStyle===k?'sel':''}" data-style="${k}">${n}<small>${d}</small></button>`).join('')}
+$('#styleList').onclick=e=>{const b=e.target.closest('[data-style]');if(!b)return;S.reviewStyle=b.dataset.style;save();renderStyleList()};
+$('#styleSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.reviewStyle=b.dataset.s;save();renderSettings();renderHome()};
+function finishOnboarding(){S.onboarded=true;save();go('home')}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+/* Due reviews ignore deck/difficulty filters (FR-DK-02a); filters only pick new cards. */
+function dueCards(){const t=today(),pr=id=>S.pri.includes(id)?0:1;return CARDS.filter(c=>unlocked(c.deck)&&S.cs[c.id]&&S.cs[c.id].due<=t).sort((a,b)=>pr(a.id)-pr(b.id)||S.cs[a.id].due-S.cs[b.id].due)}
+function newPool(){return CARDS.filter(c=>S.selected.includes(c.deck)&&unlocked(c.deck)&&S.diff.includes(c.d)&&!S.cs[c.id])}
+/* FR-SW-01: difficulty ascending, round-robin across selected decks inside a difficulty */
+function pickNew(n){
+  const out=[],pool=newPool();
+  for(const d of [1,2,3]){const byDeck=S.selected.map(k=>pool.filter(c=>c.deck===k&&c.d===d));
+    while(out.length<n&&byDeck.some(a=>a.length))for(const a of byDeck)if(a.length&&out.length<n)out.push(a.shift());}
+  return out;
+}
+function plan(){const due=dueCards(),nw=pickNew(Math.min(10,newLeftToday()));return {due:due.slice(0,30),nw,dueAll:due.length}}
+function deckStats(id){const cs=CARDS.filter(c=>c.deck===id);let m=0,l=0,g=0;
+  cs.forEach(c=>{const st=S.cs[c.id];if(!st)return;if(isMastered(st))m++;else if(isLearned(st))l++;else g++});return {n:cs.length,m,l,g,cs}}
+function applyDiff(){$$('#diffRow button').forEach(b=>b.classList.toggle('on',S.diff.includes(+b.dataset.d)))}
+function renderHome(){
+  $('#streakNum').textContent=S.streak;
+  const p=plan(),total=p.due.length+p.nw.length;
+  $('#todayTotal').textContent=total?`${total} cards`:'All caught up';
+  $('#todaySub').textContent=total?`${p.due.length} to review · ${p.nw.length} new · about ${Math.max(1,Math.round(total*5/60))} min`:'Nothing due. Try free practice.';
+  $('#startBtn').textContent=total?'Start swiping':'Free practice';
+  if(S.trip){const d=Math.round((new Date(S.trip+'T00:00')-today())/DAY);$('#tripRow').style.display='block';$('#tripText').innerHTML=d>0?`<b>${d} days</b> until Korea`:'You are in Korea. Keep spotting signs!'}else $('#tripRow').style.display='none';
+  const tr=S.tricky.filter(id=>byId[id]);$('#trickyRow').style.display=S.reviewStyle==='manual'||tr.length?'flex':'none';
+  $('#trickyRow').disabled=!tr.length;$('#trickySub').textContent=tr.length?`${tr.length} card${tr.length===1?'':'s'} you keep missing`:'Nothing here yet';
+  $('#deckGrid').innerHTML=DECKS.map(d=>{const s=deckStats(d.id),pct=v=>v/s.n*100;
+    return `<button class="deck ${S.selected.includes(d.id)?'sel':''}" data-deck="${d.id}">
+      <div class="thumb">${cropSvg(s.cs[0],170/104)}</div><span class="check">${I.check}</span>
+      <div class="body"><div class="name">${d.name}</div><div class="meta">${d.total} signs</div>
+      <div class="bar"><i class="m" style="width:${pct(s.m)}%"></i><i class="l" style="width:${pct(s.l)}%"></i><i class="g" style="width:${pct(s.g)}%"></i></div></div></button>`}).join('');
+}
+$('#deckGrid').onclick=e=>{const b=e.target.closest('[data-deck]');if(!b)return;const id=b.dataset.deck;
+  S.selected=S.selected.includes(id)?S.selected.filter(x=>x!==id):[...S.selected,id];
+  if(!S.selected.length){S.selected=[id];toast('Keep at least one deck')}save();renderHome()};
+$('#diffRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;
+  S.diff=S.diff.includes(d)?S.diff.filter(x=>x!==d):[...S.diff,d];if(!S.diff.length)S.diff=[d];save();applyDiff()};
+$('#searchBox').oninput=renderSearch;
+$('#openSearch').onclick=()=>{openSheet('searchSheet');renderSearch();setTimeout(()=>$('#searchBox').focus(),250)};
+function itemHTML(c){
+  return `<div class="item"><div class="th">${cropSvg(c,1)}</div><div style="flex:1;min-width:0"><div class="t">${c.ko}</div><div class="s">${c.rom+' · '+c.en}</div></div><button class="speak sm" data-play="${c.id}" aria-label="Play">${I.speaker}</button></div>`}
+const norm=s=>s.toLowerCase().replace(/[\s\-]/g,''); // FR-DK-04
+function renderSearch(){const q=norm($('#searchBox').value);
+  const list=q?CARDS.filter(c=>norm(c.ko+c.rom+c.en).includes(q)):[];
+  $('#searchList').innerHTML=q?(list.length?list.map(itemHTML).join(''):'<div class="empty">No signs match.</div>'):''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){play(b.dataset.play,'word',b);return}
+  });
+$('#trickyRow').onclick=()=>{const ids=S.tricky.filter(id=>byId[id]);if(!ids.length)return;startSession(ids.map(id=>byId[id]),true);sess.tricky=true};
+$('#startBtn').onclick=()=>{const p=plan();
+  if(p.due.length+p.nw.length)startSession([...p.due,...p.nw],false);
+  else startSession(shuffle(CARDS.filter(c=>unlocked(c.deck)&&S.selected.includes(c.deck))).slice(0,10),true,true)};
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* =========================================================
+   STUDY
+   ========================================================= */
+let sess=null;
+function startSession(cards,practice,nothingDue=false){hideChip();
+  sess={queue:cards.map(c=>c.id),seen:{},results:[],history:[],practice,nothingDue,start:Date.now(),done:0,flipped:false,awaiting:false,round:1,missed:[],rDone:0,rTotal:cards.length,intro:false,
+    newIds:new Set(cards.filter(c=>!S.cs[c.id]).map(c=>c.id))};
+  go('study');renderStack();
+}
+function signHTML(c){return c.sign?`<div class="onsign"><div class="lbl">On this sign</div><div class="sko">${c.sign.ko}</div><div class="srom">${c.sign.rom}</div><div class="sen">${c.sign.en}</div></div>`:''}
+function cardHTML(c,top){
+  return `<div class="card ${top?'':'behind'}" data-id="${c.id}"><div class="inner">
+    <div class="face front">${frontSvg(c)}${sess&&sess.round>1?'<span class="rvtag">복습</span>':''}
+      <div class="stamp know">${I.check}Know</div><div class="stamp dont">${I.x}Don't know</div><div class="stamp save">${I.bookmark}Saved</div>
+      <button class="peekbtn" data-peek>뜻 보기</button>
+    </div>
+    <div class="face back">
+      <div class="photo">${cropSvg(c,2)}</div>
+      <div class="info">
+        <div class="word-row"><div><div class="word">${c.ko}</div><div class="roman">${c.rom}</div></div><button class="speak" data-say="word" aria-label="Play pronunciation">${I.speaker}</button></div>
+        <div class="meaning">${c.en}</div>
+        ${signHTML(c)}
+        <div class="ex"><button class="speak sm" data-say="ex" aria-label="Play example">${I.speaker}</button><div><div class="ko">${c.exk}</div><div class="en">${c.exe}</div></div></div>
+        ${c.tip?`<p class="tip">${c.tip}</p>`:''}
+        <div class="credit"><span>${c.photo?(c.photo.private?`Private mock photo · <a href="${c.photo.page}" target="_blank" rel="noopener">source</a>`:`Photo: ${c.photo.author} · <a href="${c.photo.page}" target="_blank" rel="noopener">${c.photo.license}</a>`):'Photo'}</span><button data-report="${c.id}">${I.flag}Report</button></div>
+      </div>
+      <div class="next-bar"><button class="btn" data-next style="background:var(--accent)">Next</button></div>
+    </div></div></div>`;
+}
+function renderStack(){
+  const [a,b]=sess.queue;if(!a){if(sess.missed.length&&sess.round<2){roundIntro();return}endSession(true);return}
+  sess.intro=false;
+  $('#stage').innerHTML=(b?cardHTML(byId[b],false):'')+cardHTML(byId[a],true);
+  sess.flipped=false;sess.awaiting=false;bindDrag(topCard());
+  $('#progBar').style.width=(sess.rDone/sess.rTotal*100)+'%';$('#progCount').textContent=(sess.round>1?'복습 ':'')+`${sess.rDone}/${sess.rTotal}`;
+  $('#undoBtn').disabled=!sess.history.length;$('#saveBtn').classList.toggle('saved',S.bookmarks.includes(a));
+  if(S.settings.autoAudio)play(a,'word');
+}
+/* review round: after a full pass, the missed cards come back once, together, in their original order */
+function roundIntro(){
+  sess.intro=true;const n=sess.missed.length;hideChip();
+  $('#stage').innerHTML=`<div class="roundintro"><div class="ri-badge">First pass done</div><div class="ri-n">다시 볼 카드 ${n}장</div><p>These are the signs you missed. They come back once, one by one, in the same order. Any you still miss are saved for your next study day.</p><button class="btn" id="riGo">복습 시작</button></div>`;
+  $('#riGo').onclick=startRound;
+  $('#progBar').style.width='100%';$('#progCount').textContent=`${sess.rTotal}/${sess.rTotal}`;
+  $('#undoBtn').disabled=!sess.history.length;$('#saveBtn').classList.remove('saved');
+}
+function startRound(){if(!sess.intro)return;sess.queue=sess.missed;sess.missed=[];sess.round++;sess.rDone=0;sess.rTotal=sess.queue.length;renderStack()}
+const topCard=()=>$('#stage .card:last-child');
+const phoneRect=()=>$('#phone').getBoundingClientRect();
+function bindDrag(el){
+  let sx,sy,dx=0,dy=0,t0,drag=false,moved=false,axis=null;
+  const stamps=on=>{const p=Math.min(1,Math.abs(dx)/(el.offsetWidth*.3));el.querySelector('.stamp.know').style.opacity=on&&dx>0?p:0;el.querySelector('.stamp.dont').style.opacity=on&&dx<0?p:0;el.querySelector('.stamp.save').style.opacity=on&&!el.classList.contains('flipped')&&dy<-40&&Math.abs(dy)>Math.abs(dx)?Math.min(1,-dy/150):0};
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;moved=false;axis=null;dx=dy=0;sx=e.clientX;sy=e.clientY;t0=performance.now();el.setPointerCapture(e.pointerId);el.classList.remove('anim')});
+  el.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;dy=e.clientY-sy;
+    if(!axis&&Math.abs(dx)+Math.abs(dy)>8)axis=Math.abs(dx)>=Math.abs(dy)?'x':'y';
+    if(axis)moved=true;
+    // FR-SW-08: on the back, vertical drags scroll the content instead of moving the card
+    if(axis==='y'&&el.classList.contains('flipped')){drag=false;el.releasePointerCapture?.(e.pointerId);springBack(el);return}
+    el.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/20}deg)`;stamps(true);
+    // Leaving the phone screen finishes the gesture, like a finger running off a real device edge.
+    const r=phoneRect();if(e.clientX<=r.left+2||e.clientX>=r.right-2||e.clientY<=r.top+2||e.clientY>=r.bottom-2)finish(true);
+  });
+  function finish(edge=false){if(!drag)return;drag=false;stamps(false);
+    const vx=dx/Math.max(.016,(performance.now()-t0)/1000),flipped=el.classList.contains('flipped');
+    if(!moved){onTap(el);return}
+    if(!flipped&&-dy>140&&Math.abs(dy)>Math.abs(dx)*1.3){springBack(el);toggleSave();return}
+    if(Math.abs(dx)>el.offsetWidth*.3||(Math.abs(vx)>800&&Math.abs(dx)>30)||(edge&&axis==='x'))judge(dx>0?'know':'dont'); // FR-SW-03
+    else springBack(el);
+  }
+  el.addEventListener('pointerup',()=>finish());el.addEventListener('pointercancel',()=>finish(true));el.addEventListener('lostpointercapture',()=>finish(true));
+  window.addEventListener('blur',()=>finish(true),{once:true});
+  el.addEventListener('click',e=>{
+    const s=e.target.closest('[data-say]');if(s){play(el.dataset.id,s.dataset.say,s);return}
+    if(e.target.closest('[data-peek]')){onTap(el);return}
+    if(e.target.closest('[data-next]')){flyOut('dont');return}
+    if(e.target.closest('[data-report]'))openReport();
+  });
+}
+function springBack(el){el.classList.add('anim');el.style.transform=''}
+function onTap(el){if(sess.awaiting)return;if(!el.classList.contains('flipped'))sess.flipped=true;el.classList.toggle('flipped')}
+function judge(kind){
+  const el=topCard();if(!el)return;const id=el.dataset.id;
+  if(sess.awaiting){flyOut('dont');return}
+  haptic(kind==='know'?10:[8,40,8]);
+  sess.history=[{queue:[...sess.queue],seen:{...sess.seen},results:[...sess.results],done:sess.done,missed:[...sess.missed],round:sess.round,rDone:sess.rDone,rTotal:sess.rTotal,cs:structuredClone(S.cs[id]||null),missDays:structuredClone(S.missDays[id]||null),newDone:{...S.newDone},id}]; // FR-SW-09
+  // FR-SW-07: after peeking, "know" counts as hard; "don't know" stays Again
+  const rating=kind==='dont'?1:(sess.flipped?2:3);
+  const firstInSession=!sess.seen[id];
+  sess.results.push({id,rating,kind,firstInSession});sess.seen[id]=(sess.seen[id]||0)+1;
+  if(!sess.practice&&firstInSession){
+    const wasFirstToday=S.cs[id]?.firstDay!==today();
+    if(sess.newIds.has(id)){if(S.newDone.day!==today())S.newDone={day:today(),n:0};S.newDone.n++}
+    schedule(id,rating);
+    if(rating===1&&wasFirstToday){const d=(S.missDays[id]||[]).filter(t=>t>today()-30*DAY);if(!d.includes(today()))d.push(today());S.missDays[id]=d} // FR-BM-01
+  }
+  save();
+  if(kind==='dont'&&!sess.flipped){ // FR-SW-05: show the back, wait for "next"
+    springBack(el);el.classList.add('flipped','awaiting');sess.awaiting=true;
+    if(S.settings.autoAudio)setTimeout(()=>play(id,'word',el.querySelector('[data-say="word"]')),380); // FR-CB-03
+    $('#undoBtn').disabled=false;return;
+  }
+  flyOut(kind);
+  if(kind==='know')showChip(id);else hideChip();
+}
+function flyOut(kind){
+  const el=topCard(),id=el.dataset.id;
+  el.classList.remove('anim');el.style.transition='transform .42s cubic-bezier(.4,0,.6,1)';
+  const r=el.getBoundingClientRect(),dist=r.width*1.6;
+  el.style.transform=`translate(${kind==='know'?dist:-dist}px,40px) rotate(${kind==='know'?22:-22}deg)`;
+  sess.queue.shift();const last=sess.results.at(-1);
+  if(last&&last.kind==='dont')sess.missed.push(id); // review round, original order
+  sess.done++;sess.rDone++;
+  setTimeout(renderStack,260);
+}
+function toggleSave(){const id=sess.queue[0];
+  S.bookmarks=S.bookmarks.includes(id)?S.bookmarks.filter(x=>x!==id):[...S.bookmarks,id];save();
+  const on=S.bookmarks.includes(id);$('#saveBtn').classList.toggle('saved',on);toast(on?'Saved to bookmarks':'Removed from bookmarks');haptic(15)}
+function undo(){const h=sess.history.pop();if(!h)return;hideChip();
+  Object.assign(sess,{queue:h.queue,seen:h.seen,results:h.results,done:h.done,missed:h.missed,round:h.round,rDone:h.rDone,rTotal:h.rTotal,intro:false});
+  if(h.cs)S.cs[h.id]=h.cs;else delete S.cs[h.id];if(h.missDays)S.missDays[h.id]=h.missDays;else delete S.missDays[h.id];S.newDone=h.newDone;save();renderStack();toast('Undone')}
+let chipTimer=null;
+function hideChip(){clearTimeout(chipTimer);$('#knowChip').classList.remove('show')}
+function showChip(id){const c=byId[id];$('#knowChip').dataset.id=id;$('#knowChip').textContent=`뜻 보기 · ${c.ko}`;$('#knowChip').classList.add('show');clearTimeout(chipTimer);chipTimer=setTimeout(hideChip,4500)}
+$('#knowChip').onclick=()=>{const c=byId[$('#knowChip').dataset.id];if(!c)return;hideChip();
+  $('#msWord').textContent=c.ko;$('#msRoman').textContent=c.rom;$('#msMeaning').textContent=c.en;$('#msSign').innerHTML=signHTML(c);$('#msExKo').textContent=c.exk;$('#msExEn').textContent=c.exe;
+  $('#msSay').innerHTML=I.speaker;$('#msSayEx').innerHTML=I.speaker;$('#msSay').dataset.id=$('#msSayEx').dataset.id=c.id;openSheet('meaningSheet')};
+$('#msSay').onclick=e=>play(e.currentTarget.dataset.id,'word',e.currentTarget);
+$('#msSayEx').onclick=e=>play(e.currentTarget.dataset.id,'ex',e.currentTarget);
+$('#knowBtn').onclick=()=>judge('know');$('#dontBtn').onclick=()=>judge('dont');$('#undoBtn').onclick=undo;
+$('#saveBtn').onclick=()=>{const el=topCard();if(el&&!el.classList.contains('flipped'))toggleSave();else if(el)toggleSave()};
+$('#closeStudy').onclick=()=>{sess.results.length?endSession(false):go('home')};
+document.addEventListener('keydown',e=>{
+  if(!$('#s-study').classList.contains('active')||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')judge('know');else if(e.key==='ArrowLeft')judge('dont');
+  else if(e.key==='ArrowUp'){e.preventDefault();if(!topCard()?.classList.contains('flipped'))toggleSave()}
+  else if(e.key===' '){e.preventDefault();const el=topCard();if(el)onTap(el)}
+  else if(e.key==='Enter'&&sess.intro)startRound();
+  else if(e.key==='Enter'&&sess.awaiting)flyOut('dont');
+  else if(e.key.toLowerCase()==='z')undo();
+  else if(e.key.toLowerCase()==='m'&&$('#knowChip').classList.contains('show'))$('#knowChip').click();
+});
+
+/* =========================================================
+   SUMMARY (FR-PG-01, FR-PG-02)
+   ========================================================= */
+function endSession(completed){hideChip();
+  const r=sess.results,firsts=r.filter(x=>x.firstInSession);
+  const pct=firsts.length?Math.round(firsts.filter(x=>x.rating===3).length/firsts.length*100):0;
+  const learned=firsts.filter(x=>sess.newIds.has(x.id)&&x.rating>=2).length;
+  const lastK={};r.forEach(x=>lastK[x.id]=x.kind);
+  const missed=Object.keys(lastK).filter(id=>lastK[id]==='dont');
+  const recovered=firsts.filter(x=>x.kind==='dont'&&lastK[x.id]==='know').length;
+  /* review style: the schedule itself stays as is (first judgment of the day); the style only decides the extras for cards still missed after the review round */
+  if(completed&&!sess.practice){
+    firsts.filter(x=>x.kind==='dont').forEach(x=>{const st=S.cs[x.id];if(!st||st.firstDay!==today()||st.first!=='dont')return;
+      const left=lastK[x.id]==='dont',style=S.reviewStyle||'light';
+      if(left&&style==='thorough'&&!S.pri.includes(x.id))S.pri.push(x.id); // next study day: first in the review
+      if(left&&style==='manual'&&!S.tricky.includes(x.id))S.tricky.push(x.id)});
+    save()}
+  if(sess.tricky){S.tricky=S.tricky.filter(id=>lastK[id]!=='know');save()}
+  let streakUp=false;
+  if(completed&&(!sess.practice||sess.nothingDue)&&S.lastStreakDay!==today()){
+    S.streak=S.lastStreakDay===today()-DAY?S.streak+1:1;S.lastStreakDay=today();streakUp=true;save()}
+  go('summary');
+  $('#sumBadge').textContent=completed?'Session complete':'Session ended early';
+  const arc=$('#ringArc');arc.style.strokeDashoffset=270.2;requestAnimationFrame(()=>requestAnimationFrame(()=>arc.style.strokeDashoffset=270.2*(1-pct/100)));
+  $('#sumPct').textContent=pct+'%';$('#sumCards').textContent=r.length;$('#sumNew').textContent=sess.practice?'–':learned;
+  const s=Math.round((Date.now()-sess.start)/1000);$('#sumTime').textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`;
+  $('#streakRow').classList.toggle('off',!streakUp&&S.lastStreakDay!==today());
+  $('#sumStreak').textContent=`${S.streak}-day streak`;
+  $('#sumStreakSub').textContent=streakUp?'Come back tomorrow to keep it going.':S.lastStreakDay===today()?'Already counted for today.':'Finish a whole session to count today.';
+  $('#sumMissed').innerHTML=missed.length?missed.map(id=>`<div class="w">${byId[id].ko}<small>${byId[id].en}</small></div>`).join(''):'<p class="body">Nothing left to review. Nice work.</p>';
+  if(recovered)$('#sumMissed').insertAdjacentHTML('beforeend',`<p class="body" style="width:100%">${recovered} card${recovered===1?'':'s'} recovered in the review round.</p>`);
+  const tmr=CARDS.filter(c=>S.cs[c.id]&&S.cs[c.id].due<=today()+DAY).length;
+  $('#sumNext').textContent=sess.practice?'Practice mode, so your schedule stayed the same.':`${tmr} card${tmr===1?'':'s'} due tomorrow. Signs you knew come back in a few days, further apart each time.`;
+  const p=plan();$('#sumMore').style.display=p.due.length+p.nw.length?'flex':'none';
+}
+$('#sumDone').onclick=()=>go('home');
+$('#sumMore').onclick=()=>{const p=plan();startSession([...p.due,...p.nw],false)};
+
+/* =========================================================
+   SAVED / SETTINGS / REPORT
+   ========================================================= */
+let savedTab='bm';
+$('#savedSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;savedTab=b.dataset.k;$$('#savedSeg button').forEach(x=>x.classList.toggle('on',x===b));renderSaved()};
+const savedIds=()=>savedTab==='bm'?S.bookmarks:Object.keys(S.missDays).filter(id=>S.missDays[id].filter(t=>t>today()-30*DAY).length>=2);
+function renderSaved(){const ids=savedIds();
+  $('#savedList').innerHTML=ids.length?ids.map(id=>itemHTML(byId[id])).join(''):`<div class="empty">${savedTab==='bm'?'Swipe a card <b>up</b> to bookmark it.':'Signs you miss on two different days show up here.'}</div>`;
+  $('#practiceSaved').disabled=!ids.filter(id=>unlocked(byId[id].deck)).length}
+$('#practiceSaved').onclick=()=>startSession(savedIds().filter(id=>unlocked(byId[id].deck)).map(id=>byId[id]),true);
+
+function renderSettings(){
+  S.dailyNew=Math.min(S.dailyNew,goalMax());
+  $('#setGoal').textContent=S.dailyNew;
+  $('#setTrip').value=S.trip||'';$('#setTrip').min=new Date(Date.now()+DAY).toISOString().slice(0,10);$('#tripSmall').textContent=S.trip?'Changing it suggests a new daily goal':'Not set';
+  $('#retention').value=S.settings.retention;$('#retVal').textContent=S.settings.retention+'%';
+  $$('[data-set]').forEach(t=>t.classList.toggle('on',!!S.settings[t.dataset.set]));applyDiff();
+  $$('#styleSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.reviewStyle));$('#styleSmall').textContent=STYLES[S.reviewStyle][1];
+}
+$$('[data-set]').forEach(t=>t.onclick=()=>{const k=t.dataset.set;S.settings[k]=!S.settings[k];save();renderSettings();if(k==='reminder'&&S.settings[k])toast('Would ask for notification permission')});
+$$('[data-goal]').forEach(b=>b.onclick=()=>{const v=S.dailyNew+ +b.dataset.goal;if(v>goalMax())return;S.dailyNew=Math.max(5,v);save();renderSettings()});
+$('#setTrip').onchange=e=>{const s=suggestGoal(e.target.value);if(!s){toast('Pick a future date');return}S.trip=e.target.value;S.dailyNew=s.g;save();renderSettings();toast(`New goal: ${s.g} a day`)};
+$('#retention').oninput=e=>{S.settings.retention=+e.target.value;$('#retVal').textContent=e.target.value+'%';save()};
+$('#delAcc').onclick=()=>{if(!$('#delAcc').dataset.sure){$('#delAcc').dataset.sure='1';$('#delAcc').textContent='Tap again';setTimeout(()=>{$('#delAcc').dataset.sure='';$('#delAcc').textContent='Delete'},3000);return}
+  try{localStorage.removeItem('signswipe')}catch(e){}load();$('#delAcc').dataset.sure='';$('#delAcc').textContent='Delete';obShow(0);go('onboarding');toast('All data deleted')};
+
+const REASONS=['Wrong translation','Inappropriate image','Personal info visible','Copyright issue','Something else'];
+$('#reasonList').innerHTML=REASONS.map((r,i)=>`<button class="opt" data-r="${i}">${r}</button>`).join('');
+$('#reasonList').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;$$('#reasonList .opt').forEach(x=>x.classList.toggle('sel',x===b));$('#sendReport').disabled=false};
+function openSheet(id){$('#'+id).classList.add('show');$('#sheetBg').classList.add('show')}
+function openReport(){$$('#reasonList .opt').forEach(x=>x.classList.remove('sel'));$('#sendReport').disabled=true;$('#sheet').classList.add('show');$('#sheetBg').classList.add('show')}
+function closeSheet(){$$('.sheet').forEach(x=>x.classList.remove('show'));$('#sheetBg').classList.remove('show')}
+$('#sheetBg').onclick=closeSheet;
+$('#sendReport').onclick=()=>{closeSheet();toast('Thanks. An editor will review it.')};
+
+$('#jump').innerHTML=[['onboarding','Onboarding'],['home','Home'],['study','Swipe'],['saved','Saved'],['settings','Settings'],['gallery','Sign gallery']].map(([k,l])=>`<button data-j="${k}">${l}</button>`).join('')+'<button data-j="reset">Reset</button>';
+$('#jump').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const k=b.dataset.j;
+  if(k==='reset'){try{localStorage.removeItem('signswipe')}catch(e){}location.hash='';location.reload();return}
+  if(k==='gallery'){location.hash='gallery';location.reload()}else if(k==='onboarding'){obShow(0);go(k)}else if(k==='study')$('#startBtn').click();else go(k)};
+
+/* index.html#gallery shows every sign illustration */
+function showGallery(){
+  document.body.style.cssText='display:block;overflow:auto;background:#151515';
+  document.body.innerHTML=`<div style="padding:28px;color:#fff"><h1 style="margin:0 0 4px;font-weight:700;letter-spacing:-.02em">Sign photos</h1><p style="margin:0 0 8px;color:#8d8a85">${CARDS.length} scenes · blue outline = the word being learned · <a href="#" onclick="location.hash='';location.reload()" style="color:#ff8a70">back to app</a></p>
+  ${DECKS.map(d=>`<h2 style="font-size:15px;color:#bbb;margin:24px 0 10px;font-weight:600">${d.name} <span style="color:#666">${d.ko}</span></h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px">${CARDS.filter(c=>c.deck===d.id).map(c=>`<figure style="margin:0"><div class="front" style="aspect-ratio:3/4;border-radius:16px;overflow:hidden">${c.svg.replace('class="sign"','class="sign" style="width:100%;height:100%;display:block"')}</div><figcaption style="font-size:13px;margin-top:8px"><b>${c.ko}</b> <span style="color:#8d8a85">${c.en}</span></figcaption></figure>`).join('')}</div>`).join('')}</div>`;
+}
+
+/* index.html#study opens the swipe screen directly */
+if(location.hash==='#gallery')showGallery();
+else if(location.hash==='#study'){go('home');$('#startBtn').click()}
+else if(S.onboarded)go('home');else{obShow(0);go('onboarding')}
+</script>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search), t=p.get('theme')==='dark'?'dark':'light';
+  function set(v){document.documentElement.dataset.theme=v;
+    document.querySelectorAll('#themes button').forEach(function(b){b.classList.toggle('on',b.dataset.t===v)});
+    var q=new URLSearchParams(location.search); if(v==='dark')q.set('theme','dark');else q.delete('theme');
+    history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
+  document.querySelectorAll('#themes button').forEach(function(b){b.onclick=function(){set(b.dataset.t)}});
+  set(t);
+})();
+</script>
+</body>
+</html>
