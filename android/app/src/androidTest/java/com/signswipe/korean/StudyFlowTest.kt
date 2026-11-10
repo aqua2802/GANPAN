@@ -52,7 +52,7 @@ class StudyFlowTest {
         compose.onNodeWithText("Skip").performClick()
         waitFor("Start swiping")
         compose.onNodeWithText("Start swiping").performClick()
-        waitFor("뜻 보기")
+        waitFor("Show meaning")
         // before judging, the meaning is nowhere on screen (FR-SW-13)
         compose.onNodeWithText("Next").assertDoesNotExistSafe()
         compose.onNodeWithContentDescription("Don't know").performClick()
@@ -72,7 +72,7 @@ class StudyFlowTest {
         compose.onNodeWithText("Skip").performClick()
         waitFor("Start swiping")
         compose.onNodeWithText("Start swiping").performClick()
-        waitFor("뜻 보기")
+        waitFor("Show meaning")
     }
 
     /** the top card is the only node carrying the know / don't know / save accessibility actions */
@@ -133,7 +133,7 @@ class StudyFlowTest {
 
     @Test fun dragRightOnPeekedBackKnowsNotDontKnow() {
         startStudy()
-        compose.onNodeWithText("뜻 보기").performClick()
+        compose.onNodeWithText("Show meaning").performClick()
         compose.waitForIdle()
         // the flip must not mirror the gesture: right stays "know" on the back
         drag(0.45f, whileHeld = {

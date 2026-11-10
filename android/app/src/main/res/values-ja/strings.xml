@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Japanese (D-39, 2026-10-21). Written for Japanese travellers from the Korean source and the app's intent,
      not translated from the English line by line. Not yet reviewed by a native speaker.
-     Korean labels that are part of the learning (뜻 보기, 복습, 다시 볼 카드) stay in values/strings.xml. -->
+     The study labels (show meaning, review, look again) follow the screen language like the rest (2026-11-11). -->
 <resources>
     <!-- study -->
     <string name="close">閉じる</string>
     <string name="show_meaning_a11y">意味を見る。このカードは「あいまい」として記録されます。</string>
+    <string name="show_meaning">意味を見る</string>
+    <string name="chip_show_meaning">意味 · %1$s</string>
+    <string name="review_tag">復習</string>
+    <string name="progress_count_review">復習 %1$d/%2$d</string>
+    <string name="redo_title">もう一度見る: %1$d</string>
     <string name="know">わかる</string>
     <string name="dont_know">わからない</string>
     <string name="saved_stamp">保存済み</string>
@@ -86,7 +91,7 @@
     <string name="get_started">はじめる</string>
     <string name="continue_">次へ</string>
     <string name="ob_lang_title">何語で学びますか？</string>
-    <string name="ob_lang_body">意味や例文の訳がこの言語で表示されます。</string>
+    <string name="ob_lang_body">アプリの表示と、意味や例文の訳がこの言語になります。</string>
     <string name="coming_soon">準備中</string>
     <string name="ob_read_title">これ、声に出して読めますか？</string>
     <string name="ob_read_body">意味はまだわからなくて大丈夫。読み方だけでOKです。</string>
@@ -94,17 +99,10 @@
     <string name="ob_read_yes">はい、読めます</string>
     <string name="ob_read_no">まだ読めません</string>
     <string name="continue_anyway">このまま進む</string>
-    <string name="ob_trip_title">韓国へはいつ行きますか？</string>
-    <string name="ob_trip_body">出発までに覚えきれるよう、1日の目標を調整します。</string>
-    <string name="pick_date">日付を選ぶ</string>
-    <string name="daily_goal">1日の目標</string>
     <plurals name="new_signs_a_day">
         <item quantity="other">1日%d枚の新しい看板</item>
     </plurals>
-    <string name="goal_default">標準のペースです。旅行の日付を入れると自分に合わせられます。</string>
-    <string name="goal_trip">旅行までに終わるペースです。</string>
     <string name="start_learning">学習を始める</string>
-    <string name="ob_no_date">もう韓国にいる / まだ決めていない</string>
 
     <!-- saved -->
     <string name="saved_title">保存</string>
@@ -136,7 +134,7 @@
     <string name="theme_mode">画面テーマ</string>
     <string name="theme_dark">ダーク</string>
     <string name="theme_light">ライト</string>
-    <string name="meaning_language">意味の言語</string>
+    <string name="meaning_language">言語</string>
     <string name="delete_data">すべてのデータを削除</string>
     <string name="delete_hint">学習記録・復習の予定・ブックマーク・連続記録・設定</string>
     <string name="delete_sure">元に戻せません。もう一度タップすると削除します。</string>
@@ -162,7 +160,7 @@
     <string name="mode_body">ホーム画面からいつでも切り替えられます。</string>
     <string name="mode_free_desc">1回10枚。好きなだけ続けられます。</string>
     <string name="mode_essential_desc">もうすぐ出発？緊急時・移動・日常生活で必ず見る看板を一気に覚えます。</string>
-    <string name="mode_trip_desc">旅行の日付と範囲を選ぶと、毎日の計画に分けます。</string>
+    <string name="mode_trip_desc">旅行の日付を選ぶと、毎日の計画に分けます。</string>
     <string name="essential_title">必ず覚えたい看板</string>
     <string name="essential_groups">緊急・健康 → 移動 → 日常生活</string>
     <string name="essential_done">完了！必須の看板はすべて覚えました。</string>

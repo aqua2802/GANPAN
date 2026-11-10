@@ -15,6 +15,7 @@ import com.signswipe.korean.MainActivity
 import com.signswipe.korean.R
 import com.signswipe.korean.SignSwipeApp
 import com.signswipe.korean.core.StudyDay
+import com.signswipe.korean.core.UiLocale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -69,12 +70,13 @@ class ReminderReceiver : BroadcastReceiver() {
             ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel(Reminders.CHANNEL, context.getString(R.string.reminder_channel), NotificationManager.IMPORTANCE_DEFAULT))
+        val res = UiLocale.wrap(context) // the reminder speaks the language picked in the app (D-47)
+        nm.createNotificationChannel(NotificationChannel(Reminders.CHANNEL, res.getString(R.string.reminder_channel), NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(context, 1, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val n = NotificationCompat.Builder(context, Reminders.CHANNEL)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle(context.getString(R.string.reminder_title))
-            .setContentText(context.getString(R.string.reminder_text))
+            .setContentTitle(res.getString(R.string.reminder_title))
+            .setContentText(res.getString(R.string.reminder_text))
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()

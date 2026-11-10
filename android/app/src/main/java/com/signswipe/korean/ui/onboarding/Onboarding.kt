@@ -43,6 +43,8 @@ import androidx.lifecycle.viewModelScope
 import com.signswipe.korean.R
 import com.signswipe.korean.core.Clock
 import com.signswipe.korean.core.StudyDay
+import com.signswipe.korean.core.UiLocale
+import androidx.compose.ui.platform.LocalContext
 import com.signswipe.korean.data.media.ImageLoader
 import com.signswipe.korean.domain.model.Content
 import com.signswipe.korean.domain.model.Settings
@@ -117,6 +119,7 @@ class OnboardingViewModel(
 
 @Composable
 fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () -> Unit) {
+    val context = LocalContext.current
     var step by rememberSaveable { mutableIntStateOf(0) }
     var lang by rememberSaveable { mutableStateOf(defaultContentLanguage()) }
     var tripDay by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -124,7 +127,8 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
     var notYet by rememberSaveable { mutableStateOf(false) }
     var picking by rememberSaveable { mutableStateOf(false) }
     var mode by rememberSaveable { mutableStateOf(StudyMode.FREE) }
-    var range by rememberSaveable { mutableStateOf(TripRange.ALL) }
+    var modeBeforeTrip by rememberSaveable { mutableStateOf(StudyMode.FREE) }
+    val range = TripRange.ALL // the trip range is changed later in settings
     val finish = { vm.finish(lang, trip, onDone, mode, range) }
     // system back goes to the previous step instead of leaving the app (QA Q08)
     BackHandler(enabled = step > 0) { step-- }
@@ -133,7 +137,7 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             if (step > 0) {
                 Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    repeat(4) { i -> Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(9.dp)).background(if (i < step) Palette.accentText else Palette.line2)) }
+                    repeat(3) { i -> Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(9.dp)).background(if (i < step) Palette.accentText else Palette.line2)) }
                 }
             } else Spacer(Modifier.weight(1f))
             TextButton(onClick = { vm.finish(defaultContentLanguage(), null, onDone) }) { Text(stringResource(R.string.skip), color = Palette.ink3) }
@@ -157,7 +161,8 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
                         Row(
                             Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(Radius.medium)).background(Palette.surface)
                                 .border(if (lang == l.code) 2.dp else 0.dp, if (lang == l.code) Palette.accentText else Color.Transparent, RoundedCornerShape(Radius.medium))
-                                .clickable(enabled = l.ready) { lang = l.code }.padding(18.dp),
+                                // the screens switch to the picked language at once (D-47); the steps survive the redraw
+                                .clickable(enabled = l.ready) { lang = l.code; UiLocale.apply(context, l.code) }.padding(18.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(l.label, fontWeight = FontWeight.SemiBold, color = if (l.ready) Palette.ink else Palette.ink3, modifier = Modifier.weight(1f))
@@ -192,36 +197,26 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
                         Column(
                             Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(Radius.medium)).background(Palette.surface)
                                 .border(if (mode == m) 2.dp else 0.dp, if (mode == m) Palette.accentText else Color.Transparent, RoundedCornerShape(Radius.medium))
-                                .clickable { mode = m }.padding(16.dp),
+                                .clickable {
+                                    // the trip plan asks for its date right here, so there is no separate date step
+                                    if (m == StudyMode.TRIP) {
+                                        if (mode != StudyMode.TRIP) modeBeforeTrip = mode
+                                        mode = m
+                                        picking = true
+                                    } else mode = m
+                                }.padding(16.dp),
                         ) {
                             Text(stringResource(t), fontWeight = FontWeight.SemiBold, color = Palette.ink)
                             Text(stringResource(d), fontSize = 13.sp, color = Palette.ink2)
-                        }
-                    }
-                }
-                4 -> {
-                    Text(stringResource(R.string.ob_trip_title), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
-                    Text(stringResource(R.string.ob_trip_body), fontSize = 15.sp, color = Palette.ink2)
-                    Spacer(Modifier.height(18.dp))
-                    Box(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.medium)).background(Palette.surface).clickable { picking = true }.padding(18.dp),
-                    ) { Text(trip?.let { formatDate(it) } ?: stringResource(R.string.pick_date), color = if (trip == null) Palette.ink3 else Palette.ink, fontWeight = FontWeight.SemiBold) }
-                    Spacer(Modifier.height(14.dp))
-                    if (mode == StudyMode.TRIP) {
-                        Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            listOf(TripRange.ESSENTIAL to R.string.range_essential, TripRange.CORE to R.string.range_core, TripRange.ALL to R.string.range_all).forEach { (r, l) ->
+                            if (m == StudyMode.TRIP && mode == StudyMode.TRIP && trip != null) {
+                                val goal = vm.goal(trip, mode, range) ?: Settings.DEFAULT_DAILY_NEW
+                                Spacer(Modifier.height(8.dp))
                                 Text(
-                                    stringResource(l), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = if (range == r) Color.White else Palette.ink2,
-                                    modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(if (range == r) Palette.accent else Palette.sunken).clickable { range = r }.padding(horizontal = 12.dp, vertical = 7.dp),
+                                    formatDate(trip) + " · " + pluralStringResource(R.plurals.new_signs_a_day, goal, goal),
+                                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.accentText,
                                 )
                             }
                         }
-                    }
-                    val goal = trip?.let { vm.goal(it, mode, range) } ?: Settings.DEFAULT_DAILY_NEW
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.medium)).background(Palette.accentSoft).padding(16.dp)) {
-                        Text(stringResource(R.string.daily_goal), fontSize = 12.sp, color = Palette.ink3, fontWeight = FontWeight.SemiBold)
-                        Text(pluralStringResource(R.plurals.new_signs_a_day, goal, goal), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Palette.ink)
-                        Text(stringResource(if (trip == null) R.string.goal_default else R.string.goal_trip), fontSize = 13.sp, color = Palette.ink2)
                     }
                 }
             }
@@ -233,16 +228,15 @@ fun OnboardingScreen(vm: OnboardingViewModel, images: ImageLoader, onDone: () ->
                 if (!notYet) TextButton(onClick = { notYet = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ob_read_no), color = Palette.ink3) }
                 else TextButton(onClick = { step = 3 }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.continue_anyway), color = Palette.ink3) }
             }
-            3 -> PrimaryButton(stringResource(R.string.continue_)) { if (mode == StudyMode.ESSENTIAL) finish() else step = 4 }
-            4 -> {
-                PrimaryButton(stringResource(R.string.start_learning), onClick = finish)
-                TextButton(onClick = { tripDay = null; vm.finish(lang, null, onDone, if (mode == StudyMode.TRIP) StudyMode.FREE else mode) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.ob_no_date), color = Palette.ink3)
-                }
-            }
+            // the mode step is the last one (SRS 5.6, D-29)
+            3 -> PrimaryButton(stringResource(R.string.start_learning), onClick = finish)
             else -> PrimaryButton(stringResource(if (step == 0) R.string.get_started else R.string.continue_)) { step++ }
         }
     }
 
-    if (picking) TripDatePickerDialog(vm.today, trip, onPick = { tripDay = it.toEpochDay() }, onDismiss = { picking = false })
+    if (picking) TripDatePickerDialog(vm.today, trip, onPick = { tripDay = it.toEpochDay() }, onDismiss = {
+        picking = false
+        // closing the calendar without a date keeps the mode picked before
+        if (tripDay == null && mode == StudyMode.TRIP) mode = modeBeforeTrip
+    })
 }

@@ -1,7 +1,6 @@
 package com.signswipe.korean
 
 import android.content.Context
-import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -18,27 +17,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import com.signswipe.korean.core.UiLocale
 import com.signswipe.korean.ui.navigation.AppNav
 import com.signswipe.korean.ui.theme.Palette
 import com.signswipe.korean.ui.theme.SignSwipeTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import java.util.Locale
 
 class MainActivity : ComponentActivity() {
-    /**
-     * The screens exist in English and Japanese. When the phone's language is another one (Korean, say), Android
-     * falls back to the English strings but keeps that language's plural rules and calendar, which gave
-     * "1 cards" and a Korean date picker on an English screen (QA Q05). Use the first supported language
-     * from the phone's list, or English, for the whole activity.
-     */
+    /** the screens use the language picked in the app, see [UiLocale] (QA Q05, D-47) */
     override fun attachBaseContext(newBase: Context) {
-        val locales = newBase.resources.configuration.locales
-        val first = locales[0]
-        val supported = (0 until locales.size()).map { locales[it] }.firstOrNull { it.language in UI_LANGUAGES } ?: Locale.ENGLISH
-        if (first.language == supported.language) return super.attachBaseContext(newBase)
-        val config = Configuration(newBase.resources.configuration).apply { setLocale(supported) }
-        super.attachBaseContext(newBase.createConfigurationContext(config))
+        super.attachBaseContext(UiLocale.wrap(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,6 +41,9 @@ class MainActivity : ComponentActivity() {
                 val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
+            // menus and settings switch with the language picked in the app, right away (D-47)
+            val lang by remember { container.settingsRepository.observe().map { if (it.onboarded) it.contentLanguage else null } }.collectAsState(initial = null)
+            LaunchedEffect(lang) { lang?.let { UiLocale.apply(this@MainActivity, it) } }
             SignSwipeTheme(dark) {
                 var onboarded by remember { mutableStateOf<Boolean?>(null) }
                 LaunchedEffect(Unit) { onboarded = container.settingsRepository.observe().first().onboarded }
@@ -62,6 +54,3 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
-/** languages with their own values-* strings; keep in step with res/xml/locales_config.xml */
-private val UI_LANGUAGES = setOf("en", "ja")
