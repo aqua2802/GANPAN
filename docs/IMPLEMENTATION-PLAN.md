@@ -1,4 +1,4 @@
-# SignSwipe Korean 구현계획서 (Android, Kotlin)
+# GANPAN 구현계획서 (Android, Kotlin)
 
 | 항목 | 내용 |
 |---|---|

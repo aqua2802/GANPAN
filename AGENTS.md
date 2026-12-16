@@ -1,4 +1,4 @@
-# AGENTS.md: SignSwipe Korean 작업 규칙
+# AGENTS.md: GANPAN 작업 규칙
 
 이 저장소에서 작업하는 AI 에이전트가 단계마다 지키는 규칙입니다. 단계별 지시문은 [docs/APP-DEVELOPMENT-PROMPTS.md](docs/APP-DEVELOPMENT-PROMPTS.md), 현재 진행 상태는 [docs/PROGRESS.md](docs/PROGRESS.md)에 있습니다.
 

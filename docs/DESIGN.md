@@ -1,4 +1,4 @@
-# SignSwipe Korean 설계서 (Android, Kotlin)
+# GANPAN 설계서 (Android, Kotlin)
 
 | 항목 | 내용 |
 |---|---|

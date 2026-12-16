@@ -1,4 +1,4 @@
-# SignSwipe Korean: PRD + SRS 통합 문서
+# GANPAN: PRD + SRS 통합 문서
 
 | 항목 | 내용 |
 |---|---|

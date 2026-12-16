@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- English is the default and complete language for the MVP (SRS D-37). -->
 <resources>
-    <string name="app_name">SignSwipe Korean</string>
+    <string name="app_name">GANPAN</string>
 
     <!-- study -->
     <string name="close">Close</string>
@@ -34,7 +34,7 @@
     <string name="redo_later">Later</string>
     <string name="loading">Loading…</string>
 
-    <string name="app_short">SignSwipe</string>
+    <string name="app_short">GANPAN</string>
     <string name="search">Search</string>
     <string name="search_hint">Korean, romanization or meaning</string>
     <string name="no_results">No signs found.</string>

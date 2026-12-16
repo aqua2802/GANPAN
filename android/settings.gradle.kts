@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "SignSwipeKorean"
+rootProject.name = "GANPAN"
 include(":app")
