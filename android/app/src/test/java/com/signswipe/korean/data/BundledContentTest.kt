@@ -26,8 +26,11 @@ class BundledContentTest {
         for (c in content.cards) {
             val dir = dirs.getValue(c.assetRoot)
             assertTrue("image ${c.id}", File(dir, c.image.path).exists())
-            assertTrue("word audio ${c.id}", File(dir, c.audioWord).exists())
-            assertTrue("example audio ${c.id}", File(dir, c.audioExample).exists())
+            // Typecast MP3s are not in the public repository (license); check them only when they are present.
+            if (File(dir, "audio").listFiles()?.any { it.extension == "mp3" } == true) {
+                assertTrue("word audio ${c.id}", File(dir, c.audioWord).exists())
+                assertTrue("example audio ${c.id}", File(dir, c.audioExample).exists())
+            }
         }
     }
 

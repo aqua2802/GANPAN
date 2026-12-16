@@ -20,6 +20,10 @@
 - [design/CLAUDE_DESIGN_BRIEF.md](design/CLAUDE_DESIGN_BRIEF.md): 간판 이미지 28장 제작 요청서
 - [tools/generate_audio.py](tools/generate_audio.py): Typecast "부끄" 음성으로 단어·예문 발음을 미리 생성하는 스크립트
 
+## 음성 파일에 대하여
+
+발음 음성(MP3)은 Typecast "부끄" 목소리로 생성한 파일이라 이용 조건 문제로 공개 저장소에서는 제외했습니다(저장소 전체 이력에서 제거). 음성 파일이 없으면 앱은 기기의 한국어 TTS로 대신 읽어 줍니다. 원래 음성을 쓰려면 아래 방법으로 직접 다시 만드세요.
+
 ## 음성 다시 만들기
 
 `.env.example`을 `.env`로 복사해 `TYPECAST_API_KEY`를 넣은 뒤 실행합니다. `.env`는 커밋되지 않습니다.
